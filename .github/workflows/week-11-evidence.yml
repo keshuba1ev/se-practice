@@ -1,0 +1,51 @@
+name: Week 11 verify and capture localhost
+on:
+  push:
+    branches: [week-11]
+    paths:
+      - 'week-11/app/**'
+      - 'week-11/evidence/capture-ui.mjs'
+      - '.github/workflows/week-11-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: week-11/app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: week-11/app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Isolated browser tooling outside application dependencies
+        run: |
+          npm install --prefix /tmp/week11-visual-tools --no-audit --no-fund playwright@1.56.1
+          /tmp/week11-visual-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify and capture the local build without deployment
+        env:
+          PLAYWRIGHT_PACKAGE: /tmp/week11-visual-tools/node_modules/playwright/index.js
+        run: node ../evidence/capture-ui.mjs 2>&1 | tee ../evidence/browser-ci.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week-11-browser-evidence
+          path: |
+            week-11/evidence/explain-available.png
+            week-11/evidence/explain-fallback.png
+            week-11/evidence/capture-manifest.json
+            week-11/evidence/browser-ci.txt
+          if-no-files-found: warn
+          retention-days: 7
