@@ -1,0 +1,19 @@
+Week 11 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and week                                          schema 1, week 11
+PASS   D2   student.name                                             student.name: Keshubayev Abylay
+PASS   D3   student.student_id                                       student.student_id: 24B031847
+PASS   D4   student.github                                           student.github: keshuba1ev
+PASS   D5   assistant.tool                                           assistant.tool: Codex in ChatGPT Work
+PASS   D6   assistant.model is an exact model name or not displayed  assistant.model: not displayed
+PASS   D7   environment, reviewer, project and feature               chat, week-10, ts, Vitest 3.2.4, mock adapter
+PASS   D8   checker numbers add up                                   pass + fail + error = 27
+PASS   D9   checker numbers match a run made now                     declared 27/0/0, a run now gives 27/0/0
+PASS   D10  checker.commit                                           checker.commit: 8328cecd137ae9271e3a1ae5da413a67e7dc5fdc
+PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: []
+PASS   D12  counts match the files and lab-report.md                 counts filled and match
+PASS   D13  decision matches lab-report.md                           fixed V1, V2, demo ready: yes
+FAIL   D14  review_findings: three, each naming what it is about     review_findings needs 3 or more lines, each naming a finding ID (V1), a test case (E1-E9), a criterion (F1-F5, AC1-AC6), a reason code or a file (found 8, 1 too thin)
+PASS   D15  honesty block answered                                   honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=14 fail=1 error=0   (15 checks)

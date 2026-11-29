@@ -44,7 +44,7 @@ review_findings:
   - F1 original 21-test booking suite and shared rule policy are byte-identical to checkpoint; all 38 tests pass.
   - F5 actual Chromium available and fallback captures show separate generated labels and unchanged confirmed statuses.
   - F2 conservative controlled wording may reject safe real-model paraphrases; mock only and no key or provider URL in src.
-  - README Part 8 unaided reflection authorship is not asserted; the supplied reflection was factually edited with AI and the original is preserved.
+  - lab-report.md section 10 unaided reflection authorship is not asserted; the supplied reflection was factually edited with AI and the original is preserved.
 honesty:
   changes_reviewed_by_me: no
   no_key_in_browser: yes

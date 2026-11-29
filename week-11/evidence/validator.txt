@@ -13,7 +13,7 @@ PASS   D10  checker.commit                                           checker.com
 PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: []
 PASS   D12  counts match the files and lab-report.md                 counts filled and match
 PASS   D13  decision matches lab-report.md                           fixed V1, V2, demo ready: yes
-FAIL   D14  review_findings: three, each naming what it is about     review_findings needs 3 or more lines, each naming a finding ID (V1), a test case (E1-E9), a criterion (F1-F5, AC1-AC6), a reason code or a file (found 8, 1 too thin)
+PASS   D14  review_findings: three, each naming what it is about     8 review findings
 PASS   D15  honesty block answered                                   honesty block answered
 ------------------------------------------------------------------------------
-SUMMARY pass=14 fail=1 error=0   (15 checks)
+SUMMARY pass=15 fail=0 error=0   (15 checks)
