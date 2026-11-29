@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Clock, Building2, CalendarClock } from 'lucide-react';
 import { RoomCard } from '@/components/RoomCard';
 import { TimeField } from '@/components/TimeField';
@@ -6,7 +6,8 @@ import { ResultBanner } from '@/components/ResultBanner';
 import { SAMPLE_BOOKINGS, SAMPLE_ROOMS } from '@/lib/sampleData';
 import { checkAvailability, fmt, parseTime } from '@/lib/availability';
 import type { Decision } from '@/lib/types';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
+import { explainAvailability, mockAdapter, type ExplainInput } from './explain';
 
 function App() {
   const [roomId, setRoomId] = useState<string>('');
@@ -17,7 +18,41 @@ function App() {
   const [startError, setStartError] = useState<string | undefined>();
   const [endError, setEndError] = useState<string | undefined>();
 
+  const [explainInput, setExplainInput] = useState<ExplainInput | null>(null);
+  const [explanation, setExplanation] = useState('');
+  const [explaining, setExplaining] = useState(false);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const requestId = useRef(0);
+  useEffect(() => () => { requestId.current += 1; }, []);
+
+  function cancelExplanation() {
+    requestId.current += 1;
+    setExplanation('');
+    setExplaining(false);
+  }
+  function invalidateDecision() {
+    cancelExplanation();
+    setExplainInput(null);
+    setDecision(null);
+  }
+  async function handleExplain() {
+    if (!explainInput || explaining) return;
+    const id = ++requestId.current;
+    setExplaining(true);
+    setExplanation('');
+    try {
+      const adapter = simulateFailure ? async () => { throw new Error('Simulated failure'); } : mockAdapter;
+      const result = await explainAvailability(explainInput, adapter);
+      if (id === requestId.current) setExplanation(result.explanation);
+    } catch {
+      if (id === requestId.current) setExplanation('Invalid explanation input. Please check the form again.');
+    } finally {
+      if (id === requestId.current) setExplaining(false);
+    }
+  }
+
   function handleCheck(e: React.FormEvent) {
+    invalidateDecision();
     e.preventDefault();
     setStartError(undefined);
     setEndError(undefined);
@@ -45,13 +80,16 @@ function App() {
     }
 
     const room = SAMPLE_ROOMS.find((item) => item.id === roomId);
-    const available = canBook({
+    const request = {
       start,
       end,
       now: currentTime,
       blocked: room?.blocked ?? true,
       bookings: SAMPLE_BOOKINGS.filter((booking) => booking.roomId === roomId),
-    });
+    };
+    const available = canBook(request);
+    setExplainInput({ roomLabel: room?.name ?? 'Fictional room', start: startStr, end: endStr,
+      isAvailable: available, reasonCode: availabilityReason(request) });
     // The page keeps the existing human-readable reasons; the predicate owns the decision.
     const details = checkAvailability(
       { roomId, start, end, currentTime }, SAMPLE_ROOMS, SAMPLE_BOOKINGS
@@ -63,6 +101,7 @@ function App() {
   }
 
   function reset() {
+    invalidateDecision();
     setRoomId('');
     setStartStr('');
     setEndStr('');
@@ -110,6 +149,7 @@ function App() {
                   bookings={SAMPLE_BOOKINGS}
                   selected={room.id === roomId}
                   onSelect={() => {
+                    invalidateDecision();
                     setRoomId(room.id);
                     setDecision(null);
                   }}
@@ -139,14 +179,14 @@ function App() {
                 <TimeField
                   label="Start"
                   value={startStr}
-                  onChange={setStartStr}
+                  onChange={(value) => { invalidateDecision(); setStartStr(value); }}
                   hint="Must be after current time"
                   error={startError}
                 />
                 <TimeField
                   label="End"
                   value={endStr}
-                  onChange={setEndStr}
+                  onChange={(value) => { invalidateDecision(); setEndStr(value); }}
                   hint="Max 120 min after start"
                   error={endError}
                 />
@@ -162,7 +202,7 @@ function App() {
                   value={fmt(currentTime)}
                   onChange={(e) => {
                     const m = parseTime(e.target.value);
-                    if (!Number.isNaN(m)) setCurrentTime(m);
+                    if (!Number.isNaN(m)) { invalidateDecision(); setCurrentTime(m); }
                   }}
                   className="rounded-md border border-slate-300 px-2 py-1 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-400"
                 />
@@ -185,6 +225,18 @@ function App() {
               </div>
 
               <ResultBanner decision={decision} />
+              <div className="mt-5 border-t border-slate-200 pt-4">
+                <label className="flex items-center gap-2 text-sm text-slate-600">
+                  <input type="checkbox" checked={simulateFailure} onChange={(e) => { cancelExplanation(); setSimulateFailure(e.target.checked); }} />
+                  Simulate API failure
+                </label>
+                <button type="button" disabled={!explainInput || explaining} onClick={handleExplain}
+                  className="mt-3 w-full rounded-lg border border-sky-600 px-4 py-2 text-sky-700 disabled:opacity-50">
+                  {explaining ? 'Explaining…' : 'Explain availability'}
+                </button>
+                <p className="mt-2 text-xs text-slate-500">Generated explanation (mock or fallback), not a booking decision</p>
+                {explanation && <p role="status" aria-label="Generated explanation" className="mt-2 text-sm text-slate-700">{explanation}</p>}
+              </div>
 
               <p className="mt-4 text-xs text-slate-400">
                 Checking does not create or modify any booking.
