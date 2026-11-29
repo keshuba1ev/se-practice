@@ -1,0 +1,52 @@
+{
+  "sourceCommit": "8ea1a9e034ea1be86e3945a14fe7e15b2e45dba1",
+  "capturedAt": "2026-11-29T18:23:51.585Z",
+  "browser": "141.0.7390.37",
+  "checks": [
+    "F1/F2/F5: real mock explanation is separate/generated and never changes the Available decision.",
+    "Edited time clears both old decision and old explanation; a new deterministic check is required. This is not a delayed-adapter race test.",
+    "E9/F4/F5: simulated rejection shows deterministic overlap fallback with unchanged Unavailable status at 390px and no horizontal overflow.",
+    "Reset clears explanation and disables explain until the next checked request.",
+    "No page errors and no external application requests."
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    {
+      "name": "explain-available.png",
+      "width": 1440,
+      "height": 1100,
+      "sha256": "384064b4ac2bac12d318d5cf45dca72415ce2b6969214f5bbc8b882ad564c914",
+      "state": {
+        "start": "10:00",
+        "end": "11:00",
+        "currentTime": "09:00",
+        "isAvailable": true,
+        "reasonCode": "available",
+        "source": "mock"
+      }
+    },
+    {
+      "name": "explain-fallback.png",
+      "width": 390,
+      "height": 1228,
+      "sha256": "353c2b66cf1c94139ec1f15c4d8017a09e239126ad05cf556697953685b98d8b",
+      "state": {
+        "start": "09:30",
+        "end": "10:30",
+        "currentTime": "09:00",
+        "isAvailable": false,
+        "reasonCode": "overlap",
+        "source": "fallback",
+        "layout": {
+          "width": 390,
+          "client": 390,
+          "scroll": 390
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  ]
+}

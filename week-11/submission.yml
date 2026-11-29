@@ -1,0 +1,53 @@
+schema: 1
+week: "11"
+student:
+  name: Keshubayev Abylay
+  student_id: 24B031847
+  github: keshuba1ev
+assistant:
+  tool: Codex in ChatGPT Work
+  model: not displayed
+  environment: chat
+reviewer:
+  tool: Codex fresh-context read-only review conversation
+  model: not displayed
+  same_model_as_builder: yes
+project:
+  starting_point: week-10
+  baseline_commit: 305939e028fdb3106bc69b67e10f5e6cd860dcca
+  language: ts
+  vitest: 3.2.4
+feature:
+  adapter: mock
+  timeout_ms: 1000
+  prompt_chosen: B
+counts:
+  tests_baseline: 21
+  tests_final: 38
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 3
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 8328cecd137ae9271e3a1ae5da413a67e7dc5fdc
+  known_fails: []
+review_findings:
+  - V1 impossible available intervals reproduced red before the fix and now rejected before adapter invocation; E4 invalid_time explanations remain supported.
+  - V2 changing output getter reproduced contradictory unvalidated text; the fixed validator returns a single checked string snapshot.
+  - V3 absence of mounted delayed-request UI regression is confirmed; ordinary browser edit and reset checks do not close that gap.
+  - E8 fake-timer timeout returns fallback exactly at its deadline and cleans up timer and abort signal; E9 rejects safely without changing the decision.
+  - F1 original 21-test booking suite and shared rule policy are byte-identical to checkpoint; all 38 tests pass.
+  - F5 actual Chromium available and fallback captures show separate generated labels and unchanged confirmed statuses.
+  - F2 conservative controlled wording may reject safe real-model paraphrases; mock only and no key or provider URL in src.
+  - lab-report.md section 10 unaided reflection authorship is not asserted; the supplied reflection was factually edited with AI and the original is preserved.
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

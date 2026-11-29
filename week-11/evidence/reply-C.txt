@@ -1,0 +1,5 @@
+{"explanation":"Fictional Room is available from 11:00 to 12:00."}
+
+{"explanation":"Fictional Room is unavailable due to an overlapping booking."}
+
+{"explanation":"Fictional Room is unavailable because the room is blocked."}

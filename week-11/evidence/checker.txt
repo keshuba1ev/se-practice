@@ -1,0 +1,32 @@
+Week 11 - explain availability: the feature, the tests, the review, the report
+
+PASS   B1   project in app/: package.json and canBook                                     app/src/booking.ts, canBook
+PASS   B2   export is clean: no node_modules, no .env, under 5 MB                         clean
+PASS   X1   src/explain.ts: explainAvailability and a mock adapter                        app/src/explain.ts: explainAvailability, mock adapter
+PASS   X2   the six reason codes come from the code                                       six reason codes
+PASS   X3   explain.ts has a timeout and a fallback                                       timeout and fallback in app/src/explain.ts
+PASS   X4   no API key and no VITE_ secret in src/                                        no key or VITE_ secret in 12 source files
+PASS   X5   no provider SDK and no provider URL in src/                                   no provider SDK or URL in src/
+PASS   X6   the page labels the explanation as generated (F5)                             label in src/App.tsx
+PASS   S1   booking suite imports vitest and the real canBook, nothing mocked or skipped  app/src/booking.test.ts: 21 tests, real canBook
+PASS   S2   explain.test.ts: 5+ of E1-E9 in its titles, E8 or E9 among them               app/src/explain.test.ts: E1 E2 E3 E4 E5 E6 E7 E8 E9
+PASS   E1   screenshot: evidence/explain-available.png                                    evidence/explain-available.png
+PASS   E2   screenshot: evidence/explain-fallback.png                                     evidence/explain-fallback.png
+PASS   R1   report 2.2: the baseline Vitest run                                           21 passed, 0 failed (21)
+PASS   R2   report 6.2: the run after the feature, more tests than the baseline           36 passed, 0 failed (36)
+PASS   R3   report 8.3: the final run, all passing, same suite                            38 passed (38)
+PASS   L1   report 1: builder, reviewer, models, starting point, checkpoint, Vitest       setup recorded
+PASS   L2   report 2.1, 2.3: baseline commands; what you located                          three commands recorded, three things located
+PASS   L3   report 3.1-3.3: user story, contract, F1-F5, failure behaviour                user story, six fields, F1-F5, four failures
+PASS   L4   report 3.4: the flow names the checker and the adapter                        checker and adapter, who decides
+PASS   L5   report 4: the implementation prompt as sent, the answer, every file decided   prompt as sent, answer, 7 files decided
+PASS   L6   report 5: three prompts, compared, one chosen                                 three prompts compared, B chosen
+PASS   L7   report 6.1: 8+ of E1-E9 run, and the UI row                                   9 of 9 cases run, the UI row checked
+PASS   L8   report 7.1-7.2: reviewer context, read-only, the prompt as sent, the answer   context, read-only, prompt as sent, answer
+PASS   L9   report 7.3-7.4: 3+ findings verified, 2 confirmed; your own inspection        3 findings, 3 confirmed, own inspection
+PASS   L10  report 8.1-8.2: two confirmed findings fixed, with why and the diff           V1 and V2 fixed
+PASS   L11  report 8.4: ready for demonstration, and what remains                         ready: yes, what remains named
+PASS   L12  report 10: reflection, 80-150 words, a finding ID and a test ID               137 words
+------------------------------------------------------------------------------
+SUMMARY pass=27 fail=0 error=0   (27 checks)
+Files and shape are clean. Whether your explanations and fixes are good is the grader's reading, not this.

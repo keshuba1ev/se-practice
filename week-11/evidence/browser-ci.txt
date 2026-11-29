@@ -1,0 +1,8 @@
+PASS F1/F2/F5: real mock explanation is separate/generated and never changes the Available decision.
+CAPTURE explain-available 1440 1100
+PASS Edited time clears both old decision and old explanation; a new deterministic check is required. This is not a delayed-adapter race test.
+PASS E9/F4/F5: simulated rejection shows deterministic overlap fallback with unchanged Unavailable status at 390px and no horizontal overflow.
+CAPTURE explain-fallback 390 1228
+PASS Reset clears explanation and disables explain until the next checked request.
+PASS No page errors and no external application requests.
+SUMMARY: 5 browser checks; 2 actual screenshots. Automated interaction; student manual testing is not claimed.

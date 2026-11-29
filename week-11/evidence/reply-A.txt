@@ -1,0 +1,5 @@
+{"explanation":"The requested time slot is available."}
+
+{"explanation":"The requested time slot is unavailable because it overlaps with another booking."}
+
+{"explanation":"The requested time slot is unavailable because the room is blocked."}
