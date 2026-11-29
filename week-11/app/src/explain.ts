@@ -42,6 +42,11 @@ function validateInput(value: unknown): Readonly<ExplainInput> {
     || input.isAvailable !== (input.reasonCode === 'available')) {
     throw new Error('Invalid explanation input. Check the room label, times and deterministic result.');
   }
+  const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+  const duration = minutes(input.end) - minutes(input.start);
+  if (input.isAvailable && (duration <= 0 || duration > 120)) {
+    throw new Error('Invalid explanation input: available interval contradicts the deterministic contract.');
+  }
   // Explicit whitelist: no unexpected caller fields reach the adapter.
   return Object.freeze({ roomLabel: input.roomLabel.trim(), start: input.start, end: input.end,
     isAvailable: input.isAvailable, reasonCode: input.reasonCode as AvailabilityReason });

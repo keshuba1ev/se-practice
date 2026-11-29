@@ -1,0 +1,34 @@
+diff --git a/week-11/app/src/explain.test.ts b/week-11/app/src/explain.test.ts
+index 22f8e8d..2354ac4 100644
+--- a/week-11/app/src/explain.test.ts
++++ b/week-11/app/src/explain.test.ts
+@@ -106,3 +106,13 @@ describe('explanation contract and deterministic decisions', () => {
+     expect(result.explanation).not.toContain('Fallback:');
+   });
+ });
++
++
++test('V1 F3: impossible available intervals reject before adapter invocation', async () => {
++  let calls = 0;
++  const adapter = async () => { calls++; return {}; };
++  await expect(explainAvailability({ ...inputFor(), start: '12:30', end: '12:00' }, adapter)).rejects.toThrow();
++  await expect(explainAvailability({ ...inputFor(), start: '12:00', end: '12:00' }, adapter)).rejects.toThrow();
++  await expect(explainAvailability({ ...inputFor(), start: '12:00', end: '14:01' }, adapter)).rejects.toThrow();
++  expect(calls).toBe(0);
++});
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 3a86360..103bdf3 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -42,6 +42,11 @@ function validateInput(value: unknown): Readonly<ExplainInput> {
+     || input.isAvailable !== (input.reasonCode === 'available')) {
+     throw new Error('Invalid explanation input. Check the room label, times and deterministic result.');
+   }
++  const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
++  const duration = minutes(input.end) - minutes(input.start);
++  if (input.isAvailable && (duration <= 0 || duration > 120)) {
++    throw new Error('Invalid explanation input: available interval contradicts the deterministic contract.');
++  }
+   // Explicit whitelist: no unexpected caller fields reach the adapter.
+   return Object.freeze({ roomLabel: input.roomLabel.trim(), start: input.start, end: input.end,
+     isAvailable: input.isAvailable, reasonCode: input.reasonCode as AvailabilityReason });

@@ -106,3 +106,13 @@ describe('explanation contract and deterministic decisions', () => {
     expect(result.explanation).not.toContain('Fallback:');
   });
 });
+
+
+test('V1 F3: impossible available intervals reject before adapter invocation', async () => {
+  let calls = 0;
+  const adapter = async () => { calls++; return {}; };
+  await expect(explainAvailability({ ...inputFor(), start: '12:30', end: '12:00' }, adapter)).rejects.toThrow();
+  await expect(explainAvailability({ ...inputFor(), start: '12:00', end: '12:00' }, adapter)).rejects.toThrow();
+  await expect(explainAvailability({ ...inputFor(), start: '12:00', end: '14:01' }, adapter)).rejects.toThrow();
+  expect(calls).toBe(0);
+});
