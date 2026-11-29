@@ -116,3 +116,14 @@ test('V1 F3: impossible available intervals reject before adapter invocation', a
   await expect(explainAvailability({ ...inputFor(), start: '12:00', end: '14:01' }, adapter)).rejects.toThrow();
   expect(calls).toBe(0);
 });
+
+
+test('V2 F2: changing getter is read once and only validated text is returned', async () => {
+  let reads = 0;
+  const good = 'The requested room is available from 11:00 to 12:00.';
+  const result = await explainAvailability(inputFor(), async () => ({
+    get explanation() { return ++reads === 1 ? good : 'This room is unavailable because someone booked it at 15:00.'; },
+  }));
+  expect(result).toEqual({ explanation: good });
+  expect(reads).toBe(1);
+});

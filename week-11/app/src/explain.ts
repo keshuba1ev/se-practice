@@ -53,16 +53,16 @@ function validateInput(value: unknown): Readonly<ExplainInput> {
 }
 export const mockAdapter: ExplainAdapter = async (input) => ({ explanation: explanationText(input) });
 
-function validateOutput(value: unknown, input: Readonly<ExplainInput>): value is ExplainOutput {
-  if (!value || typeof value !== 'object') return false;
+function validateOutput(value: unknown, input: Readonly<ExplainInput>): string | null {
+  if (!value || typeof value !== 'object') return null;
   const text = (value as Partial<ExplainOutput>).explanation;
-  if (typeof text !== 'string' || !text.trim() || text.length > 280 || (hasControl(text) || /[<>]/.test(text))) return false;
-  if ((text.match(/[.!?]+(?:\s|$)/g) ?? []).length > 2) return false;
+  if (typeof text !== 'string' || !text.trim() || text.length > 280 || (hasControl(text) || /[<>]/.test(text))) return null;
+  if ((text.match(/[.!?]+(?:\s|$)/g) ?? []).length > 2) return null;
   const times = text.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
-  if (times.some(time => time !== input.start && time !== input.end)) return false;
+  if (times.some(time => time !== input.start && time !== input.end)) return null;
   // Conservative controlled wording proves agreement and excludes invented facts.
   // A future real adapter's paraphrases may fall back; we do not claim general NLU validation.
-  return text === explanationText(input);
+  return text === explanationText(input) ? text : null;
 }
 export async function explainAvailability(
   value: unknown,
@@ -78,7 +78,8 @@ export async function explainAvailability(
       Promise.resolve().then(() => adapter(input, controller.signal)),
       new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('Explanation timeout')), timeoutMs); }),
     ]);
-    return validateOutput(output, input) ? { explanation: output.explanation } : fallback(input);
+    const explanation = validateOutput(output, input);
+    return explanation !== null ? { explanation } : fallback(input);
   } catch {
     return fallback(input);
   } finally {
