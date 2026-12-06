@@ -14,6 +14,7 @@ export function availabilityReason(request: BookingRequest): AvailabilityReason 
   if (result.ok) return 'available';
   switch (result.reason) {
     case 'invalid-interval':
+    case 'invalid-bookings':
     case 'reversed-interval': return 'invalid_time';
     case 'past-start': return 'past_time';
     case 'too-long': return 'too_long';

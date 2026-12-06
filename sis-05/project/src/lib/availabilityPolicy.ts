@@ -13,7 +13,7 @@ export interface BookingRequest {
 
 export type AvailabilityEvaluation =
   | { ok: true }
-  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' }
+  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' | 'invalid-bookings' }
   | { ok: false; reason: 'overlap'; booking: BookingInterval };
 
 /** Single pure rule owner; adapters keep their existing public return shapes. */
@@ -24,6 +24,11 @@ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingR
   if (start <= now) return { ok: false, reason: 'past-start' };
   if (end - start > 120) return { ok: false, reason: 'too-long' };
   if (blocked) return { ok: false, reason: 'room-blocked' };
+  // Reject corrupt schedule data before selecting any overlap; never silently skip or repair it.
+  if (bookings.some(booking => !Number.isFinite(booking.start) || !Number.isFinite(booking.end)
+    || booking.start < 0 || booking.end > 1440 || booking.start >= booking.end)) {
+    return { ok: false, reason: 'invalid-bookings' };
+  }
   for (const booking of bookings) {
     if (start < booking.end && booking.start < end) return { ok: false, reason: 'overlap', booking };
   }

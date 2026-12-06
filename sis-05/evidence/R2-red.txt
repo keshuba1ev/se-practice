@@ -1,0 +1,147 @@
+$ npm test -- src/risk-R2.test.ts
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/risk-R2.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ❯ src/risk-R2.test.ts (12 tests | 10 failed) 16ms
+   × R2 existing-booking boundary > R2 rejects corrupt interval 0 without mutating data 8ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 1 without mutating data 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 2 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 3 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 4 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 5 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 6 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 7 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 validates the entire list before choosing an overlap 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback 1ms
+     → expected { ok: true, …(1) } to deeply equal { ok: false, …(2) }
+   ✓ R2 existing-booking boundary > R2 preserves request-error and blocked-room precedence 0ms
+   ✓ R2 existing-booking boundary > R2 accepts valid day endpoints and preserves touching/overlap decisions 0ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  14:28:50
+   Duration  433ms (transform 52ms, setup 0ms, collect 59ms, tests 16ms, environment 0ms, prepare 115ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 0 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 1 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 4 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 5 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 6 without mutating data
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "invalid-bookings",
++   "ok": true,
+  }
+
+ ❯ src/risk-R2.test.ts:17:54
+     15|       const bookings = Object.freeze([Object.freeze(booking)]);
+     16|       const before = structuredClone(bookings);
+     17|       expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: fal…
+       |                                                      ^
+     18|       expect(canBook({ ...base, bookings })).toBe(false);
+     19|       expect(availabilityReason({ ...base, bookings })).toBe('invalid_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 2 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 3 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 7 without mutating data
+AssertionError: expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
++   "booking": {
++     "end": 900,
++     "start": -Infinity,
++   },
+    "ok": false,
+-   "reason": "invalid-bookings",
++   "reason": "overlap",
+  }
+
+ ❯ src/risk-R2.test.ts:17:54
+     15|       const bookings = Object.freeze([Object.freeze(booking)]);
+     16|       const before = structuredClone(bookings);
+     17|       expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: fal…
+       |                                                      ^
+     18|       expect(canBook({ ...base, bookings })).toBe(false);
+     19|       expect(availabilityReason({ ...base, bookings })).toBe('invalid_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 validates the entire list before choosing an overlap
+AssertionError: expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
++   "booking": {
++     "end": 730,
++     "start": 700,
++   },
+    "ok": false,
+-   "reason": "invalid-bookings",
++   "reason": "overlap",
+  }
+
+ ❯ src/risk-R2.test.ts:25:8
+     23|   it('R2 validates the entire list before choosing an overlap', () => {
+     24|     expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 73…
+     25|       .toEqual({ ok: false, reason: 'invalid-bookings' });
+       |        ^
+     26|   });
+     27|   it('R2 legacy adapter gives clear existing-data feedback', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "message": "Existing booking data is invalid. Availability cannot be determined.",
+-   "ok": false,
+-   "reason": "invalid-bookings",
++   "message": "Room A-101 is available from 11:30 to 12:30.",
++   "ok": true,
+  }
+
+ ❯ src/risk-R2.test.ts:31:20
+     29|       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity…
+     30|       [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fict…
+     31|     expect(result).toEqual({ ok: false, reason: 'invalid-bookings', me…
+       |                    ^
+     32|   });
+     33|   it('R2 preserves request-error and blocked-room precedence', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+
+exit=1

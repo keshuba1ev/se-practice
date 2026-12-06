@@ -1,0 +1,99 @@
+diff --git a/sis-05/project/src/booking.ts b/sis-05/project/src/booking.ts
+index 0df3e9a..b7b199d 100644
+--- a/sis-05/project/src/booking.ts
++++ b/sis-05/project/src/booking.ts
+@@ -14,6 +14,7 @@ export function availabilityReason(request: BookingRequest): AvailabilityReason
+   if (result.ok) return 'available';
+   switch (result.reason) {
+     case 'invalid-interval':
++    case 'invalid-bookings':
+     case 'reversed-interval': return 'invalid_time';
+     case 'past-start': return 'past_time';
+     case 'too-long': return 'too_long';
+diff --git a/sis-05/project/src/lib/availability.ts b/sis-05/project/src/lib/availability.ts
+index 81082e7..29d24c4 100644
+--- a/sis-05/project/src/lib/availability.ts
++++ b/sis-05/project/src/lib/availability.ts
+@@ -27,6 +27,8 @@ export function checkAvailability(
+         return fail('invalid-interval', Number.isFinite(start) && Number.isFinite(end)
+           ? 'Times must fall within the same day (00:00 to 24:00).'
+           : 'Please enter valid start and end times.');
++      case 'invalid-bookings':
++        return fail('invalid-bookings', 'Existing booking data is invalid. Availability cannot be determined.');
+       case 'reversed-interval':
+         return fail('reversed-interval', 'End time must be after the start time.');
+       case 'past-start':
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 8af3c88..51ea303 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -13,7 +13,7 @@ export interface BookingRequest {
+ 
+ export type AvailabilityEvaluation =
+   | { ok: true }
+-  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' }
++  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' | 'invalid-bookings' }
+   | { ok: false; reason: 'overlap'; booking: BookingInterval };
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+@@ -24,6 +24,11 @@ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingR
+   if (start <= now) return { ok: false, reason: 'past-start' };
+   if (end - start > 120) return { ok: false, reason: 'too-long' };
+   if (blocked) return { ok: false, reason: 'room-blocked' };
++  // Reject corrupt schedule data before selecting any overlap; never silently skip or repair it.
++  if (bookings.some(booking => !Number.isFinite(booking.start) || !Number.isFinite(booking.end)
++    || booking.start < 0 || booking.end > 1440 || booking.start >= booking.end)) {
++    return { ok: false, reason: 'invalid-bookings' };
++  }
+   for (const booking of bookings) {
+     if (start < booking.end && booking.start < end) return { ok: false, reason: 'overlap', booking };
+   }
+diff --git a/sis-05/project/src/risk-R2.test.ts b/sis-05/project/src/risk-R2.test.ts
+new file mode 100644
+index 0000000..4a7f877
+--- /dev/null
++++ b/sis-05/project/src/risk-R2.test.ts
+@@ -0,0 +1,43 @@
++import { describe, expect, it } from 'vitest';
++import { availabilityReason, canBook } from './booking';
++import { checkAvailability } from './lib/availability';
++import { evaluateBooking } from './lib/availabilityPolicy';
++const base = { start: 690, end: 750, now: 540, blocked: false };
++const badIntervals = [
++  { start: NaN, end: 900 }, { start: 720, end: NaN },
++  { start: -Infinity, end: 900 }, { start: 720, end: Infinity },
++  { start: -1, end: 600 }, { start: 840, end: 1441 },
++  { start: 800, end: 700 }, { start: 720, end: 720 },
++];
++describe('R2 existing-booking boundary', () => {
++  for (const [index, booking] of badIntervals.entries()) {
++    it(`R2 rejects corrupt interval ${index} without mutating data`, () => {
++      const bookings = Object.freeze([Object.freeze(booking)]);
++      const before = structuredClone(bookings);
++      expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: false, reason: 'invalid-bookings' });
++      expect(canBook({ ...base, bookings })).toBe(false);
++      expect(availabilityReason({ ...base, bookings })).toBe('invalid_time');
++      expect(bookings).toEqual(before);
++    });
++  }
++  it('R2 validates the entire list before choosing an overlap', () => {
++    expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 730 }, { start: NaN, end: 900 }] }))
++      .toEqual({ ok: false, reason: 'invalid-bookings' });
++  });
++  it('R2 legacy adapter gives clear existing-data feedback', () => {
++    const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: 540 },
++      [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }],
++      [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fictional fixture' }]);
++    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', message: 'Existing booking data is invalid. Availability cannot be determined.' });
++  });
++  it('R2 preserves request-error and blocked-room precedence', () => {
++    expect(evaluateBooking({ ...base, now: NaN, bookings: badIntervals })).toEqual({ ok: false, reason: 'invalid-interval' });
++    expect(evaluateBooking({ ...base, now: 700, bookings: badIntervals })).toEqual({ ok: false, reason: 'past-start' });
++    expect(evaluateBooking({ ...base, blocked: true, bookings: badIntervals })).toEqual({ ok: false, reason: 'room-blocked' });
++  });
++  it('R2 accepts valid day endpoints and preserves touching/overlap decisions', () => {
++    expect(canBook({ ...base, bookings: [{ start: 0, end: 600 }, { start: 840, end: 1440 }] })).toBe(true);
++    expect(canBook({ ...base, start: 780, end: 840, bookings: [{ start: 840, end: 900 }] })).toBe(true);
++    expect(availabilityReason({ ...base, bookings: [{ start: 700, end: 720 }] })).toBe('overlap');
++  });
++});
