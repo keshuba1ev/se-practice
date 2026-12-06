@@ -1,0 +1,6 @@
+{
+  "commit": "69ee3026c2708401b8eb3824983c2f82484893c0",
+  "utc": "2026-12-06T08:35:44.671Z",
+  "browser": "141.0.7390.37",
+  "text": "Smart Campus Room Availability\n\nCheck whether a campus room is free for your proposed time slot.\n\nROOMS\n1 rooms\nAthena 101\n\nEngineering Block\n\nOpen\nCapacity 40\nIntro to Circuits\n09:00–10:00\nSignals Lab\n12:00–13:00\nCheck a slot\nSelected room: None\nStart\nMust be after current time\nEnd\nMax 120 min after start\nCurrent time\nCheck availability\nReset\nSimulate API failure\nExplain availability\n\nGenerated explanation (mock or fallback), not a booking decision\n\nChecking does not create or modify any booking."
+}
