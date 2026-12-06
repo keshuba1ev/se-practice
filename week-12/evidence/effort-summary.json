@@ -1,0 +1,17 @@
+{
+  "rounding": "Ceiling of aggregated seconds per build/phase; zero if no recorded work. Exclusive timed subset, not total elapsed effort.",
+  "minutes": {
+    "code": {
+      "setup": 7,
+      "implementation": 2,
+      "debugging": 1,
+      "testing": 2
+    },
+    "lowcode": {
+      "setup": 2,
+      "implementation": 8,
+      "debugging": 0,
+      "testing": 6
+    }
+  }
+}

@@ -1,0 +1,23 @@
+Week 12 - code-based vs low-code: one contract, two builds
+
+PASS   A1   app/: source files with the six reason codes                                                 22 source files, all six reason codes
+PASS   A2   app/ and lowcode/ are clean: no .env, dependencies, nested .git or keys; app/ under 10 MB    clean
+PASS   A3   lowcode/: an export, or a README saying why there is none                                    2 export file(s), e.g. lowcode/configuration.tsv
+PASS   E1   evidence/: a real baseline screenshot (baseline.png)                                         evidence/baseline.png
+PASS   E2   evidence/: the code build at desktop and narrow width (code-desktop, code-narrow)            desktop and narrow screenshots
+PASS   E3   evidence/: a real screenshot of the low-code build (lowcode-...)                             evidence/lowcode-available.jpg
+PASS   L1   report 1: starting point, baseline commit, stack, builder, assistant, model                  setup recorded
+PASS   L2   report 2: version, booking data, expected behaviour, the existing checks                     baseline frozen, existing checks run
+PASS   L3   report 3: user story, SC1-SC6 for both builds, inputs and outputs                            user story, SC1-SC6 for both builds, eight fields
+PASS   L4   report 4: three parts in app/ files, run commands, the prompt as sent, files decided         three parts located, the prompt as sent, 9 file(s) decided
+PASS   L5   report 5: a free plan, the configuration, what it cannot do, what is simulated               free plan, configuration recorded, 3 row(s) on what it cannot do
+PASS   L6   report 6: T1-T8 on both sides, expected as in the README, honest verdicts                    T1-T8 on both sides; code 8/8, low-code 8/8 PASS
+PASS   L7   report 7: minutes per phase, counts as in 6, review and versioning, measured and impression  four phases timed, counts match, measured kept apart from impressions
+PASS   L8   report 8: six security rows on both builds, own systems only                                 six rows on both builds, own systems only
+PASS   L9   report 9.1: the six-row matrix, N/8 as in 6, build and repair time as in 7.1                 six rows with evidence, counts and minutes match
+PASS   L10  report 9.2-9.3: the comparison prompt as sent, the answer, 3+ claims labelled                prompt as sent, answer pasted, 4 claims labelled
+PASS   L11  report 9.4: the recommendation, 40+ words                                                    code-based recommended, 105 words
+PASS   L12  report 10: the reflection, 80-150 words, naming a test case                                  113 words, a test case named
+------------------------------------------------------------------------------
+SUMMARY pass=18 fail=0 error=0   (18 checks)
+Files and shape are clean. Whether your verdicts and your recommendation are right is the grader's reading, not this.

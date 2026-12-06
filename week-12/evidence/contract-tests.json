@@ -1,0 +1,182 @@
+[
+  {
+    "id": "T1",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": true,
+      "reasonCode": "available"
+    }
+  },
+  {
+    "id": "T2",
+    "input": {
+      "start": "10:30",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": false,
+      "reasonCode": "overlap"
+    }
+  },
+  {
+    "id": "T3",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 60,
+      "roomBlocked": "yes",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": false,
+      "reasonCode": "room_blocked"
+    }
+  },
+  {
+    "id": "T4",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 0,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": false,
+      "reasonCode": "invalid_time"
+    }
+  },
+  {
+    "id": "T5",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 121,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": false,
+      "reasonCode": "too_long"
+    }
+  },
+  {
+    "id": "T6",
+    "input": {
+      "start": "08:00",
+      "durationMinutes": 30,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": false,
+      "reasonCode": "past_time"
+    }
+  },
+  {
+    "id": "T7",
+    "input": {
+      "start": "13:00",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00",
+      "bookings": [
+        {
+          "id": "B1",
+          "start": 600,
+          "end": 660
+        },
+        {
+          "id": "B2",
+          "start": 840,
+          "end": 900
+        }
+      ]
+    },
+    "expected": {
+      "isAvailable": true,
+      "reasonCode": "available"
+    }
+  },
+  {
+    "id": "T8",
+    "input": "Inspect original B1/B2 after T1\u2013T7",
+    "expected": "unchanged"
+  }
+]

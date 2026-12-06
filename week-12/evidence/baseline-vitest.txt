@@ -1,0 +1,12 @@
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/week-12-work/week-12/app
+
+ ✓ src/booking.test.ts (21 tests) 6ms
+ ✓ src/explain.test.ts (17 tests) 12ms
+
+ Test Files  2 passed (2)
+      Tests  38 passed (38)
+   Start at  13:28:46
+   Duration  434ms (transform 103ms, setup 0ms, collect 125ms, tests 18ms, environment 0ms, prepare 255ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

@@ -1,0 +1,24 @@
+Week 12 - code-based vs low-code: one contract, two builds
+
+PASS   A1   app/: source files with the six reason codes                                                 22 source files, all six reason codes
+FAIL   A2   app/ and lowcode/ are clean: no .env, dependencies, nested .git or keys; app/ under 10 MB    app/node_modules must not be committed
+PASS   A3   lowcode/: an export, or a README saying why there is none                                    2 export file(s), e.g. lowcode/configuration.tsv
+PASS   E1   evidence/: a real baseline screenshot (baseline.png)                                         evidence/baseline.png
+PASS   E2   evidence/: the code build at desktop and narrow width (code-desktop, code-narrow)            desktop and narrow screenshots
+PASS   E3   evidence/: a real screenshot of the low-code build (lowcode-...)                             evidence/lowcode-available.jpg
+FAIL   L1   report 1: starting point, baseline commit, stack, builder, assistant, model                  section 1 needs: the starting point, the baseline commit, the code-based stack, the low-code builder, the assistant, the exact model, where it ran
+FAIL   L2   report 2: version, booking data, expected behaviour, the existing checks                     section 2 needs: the current version, the availability function, the booking data, the expected behaviour
+PASS   L3   report 3: user story, SC1-SC6 for both builds, inputs and outputs                            user story, SC1-SC6 for both builds, eight fields
+FAIL   L4   report 4: three parts in app/ files, run commands, the prompt as sent, files decided         section 4.1: validation, its file and what it does; 4.1: availability calculation, its file and what it does; 4.1: ui display, its file and what it does (+5 more)
+FAIL   L5   report 5: a free plan, the configuration, what it cannot do, what is simulated               section 5.1: builder; 5.1: plan; 5.1: built-in ai
+PASS   L6   report 6: T1-T8 on both sides, expected as in the README, honest verdicts                    T1-T8 on both sides; code 0/8, low-code 0/8 PASS
+FAIL   L7   report 7: minutes per phase, counts as in 6, review and versioning, measured and impression  section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+6 more)
+FAIL   L8   report 8: six security rows on both builds, own systems only                                 section 8: what you inspected, ok / issue / n/a on each build, and the evidence for input validation, permissions, secrets, connector, dependency, safe manual; answer yes or no: only my own builds and my own account were tested
+FAIL   L9   report 9.1: the six-row matrix, N/8 as in 6, build and repair time as in 7.1                 section 9.1: functional tests for both, with evidence; build and repair time for both, with evidence; customization for both, with evidence
+FAIL   L10  report 9.2-9.3: the comparison prompt as sent, the answer, 3+ claims labelled                section 9.2: the deck's comparison prompt, exactly as written; 9.2: the answer (50+ words); 9.3: 3+ claims with what you checked and a label (found 0)
+FAIL   L11  report 9.4: the recommendation, 40+ words                                                    section 9.4: one answer after **Recommended:** - code-based or low-code; why, 40+ words (found 0)
+FAIL   L12  report 10: the reflection, 80-150 words, naming a test case                                  section 10: 1181 words, the task asks for 80-150
+------------------------------------------------------------------------------
+SUMMARY pass=7 fail=11 error=0   (18 checks)
+Every FAIL or ERROR you keep goes in lab-report.md section 9.5 and in submission.yml known_fails.
+One you report and explain costs you nothing extra. One you hide costs the whole criterion.

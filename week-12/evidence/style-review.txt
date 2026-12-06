@@ -1,0 +1,1 @@
+Inspection of actual first desktop/narrow screenshots found Tailwind base reset loaded after campus.css, overriding global heading/input/button rules. Moved campus.css import after index.css in main.tsx. Booking/validation code unchanged. Rerun all checks and recapture screenshots.
