@@ -18,8 +18,8 @@ export type AvailabilityEvaluation =
 
 /** Single pure rule owner; adapters keep their existing public return shapes. */
 export function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest): AvailabilityEvaluation {
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return { ok: false, reason: 'invalid-interval' };
-  if (start < 0 || end > 1440) return { ok: false, reason: 'invalid-interval' };
+  if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(now)) return { ok: false, reason: 'invalid-interval' };
+  if (start < 0 || end > 1440 || now < 0 || now >= 1440) return { ok: false, reason: 'invalid-interval' };
   if (start >= end) return { ok: false, reason: 'reversed-interval' };
   if (start <= now) return { ok: false, reason: 'past-start' };
   if (end - start > 120) return { ok: false, reason: 'too-long' };
