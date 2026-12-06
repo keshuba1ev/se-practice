@@ -213,91 +213,152 @@ exit=0
 
 ### 5.1 The review
 
-How you made sure the assistant could not modify files, and what it was given:
-
-<!-- Write below this line -->
+The user authorized a separate fresh-context reviewer. It received only pasted source excerpts, relevant AGENTS instructions and explicitly identified implementer-reported baseline results, in a chat-only request forbidding all tools, commands, writes and delegation. It returned text only; no filesystem access or command execution was performed by that reviewer. Project file hashes and git status matched before/after the initial review (review-integrity.txt). This is a protocol-constrained chat-only review, not a claim of OS-enforced tool-capability isolation. The implementing agent separately reproduced/verified claims; student opinions and reported checks are disclosed. The prompt was AI-assisted, not claimed to be independently authored by the student.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+You are the separately authorized read-only AI reviewer for SIS 05. CHAT-ONLY review of pasted code: DO NOT call any tools, do not read/write filesystem, do not execute commands, do not delegate. Return plain text only. No files may be modified. Do not invent test results. Propose at least five concrete findings spanning >=3 categories (correctness, maintainability, security, dependency, agent operations); distinguish confirmed-from-source from plausible and unsupported. Cite pasted file/line/function evidence and a reproduction/verification method. Context: Smart Campus local-only fictional Room A-101. Existing UI validates strict HH:MM, positive whole duration and yes/no status; passes a frozen B1 600–660/B2 840–900 list into shared policy. No real data, login/database/remote AI. Baseline 60 tests/typecheck/lint/build passed (reported evidence supplied by implementer, you did not run them). New baseline npm audit reports24 findings:2low/7moderate/12high/3critical; production-only audit0 findings. Dependency exploitability NOT assessed. No project README existed at baseline; fresh README now documents Node22/npm ci/test/typecheck/lint/build/dev loopback and modules. No SIS-specific CI yet. All old source/tests unchanged so far.
+
+Instructions supplied to you (AGENTS.md): Purpose local-only fictional checker; Architecture src/App.tsx UI -> src/validation.ts -> src/campusAvailability.ts -> src/booking.ts / src/lib/availabilityPolicy.ts; src/lib/availability.ts also uses the same policy; src/explain.ts mock retained but not called by current UI. Setup Node22, npm ci --ignore-scripts with lockfile. Safe commands npm test, npm run typecheck/lint/build, npm audit --json, npm audit --omit=dev --json; npm run dev -- --host127.0.0.1 and preview on127.0.0.1:4173. Conventions strict TS, pure rules, no DOM/network/clock reads/mutations, React text rendering, preserve valid return shapes. Test expectations retain60 baseline tests, risk-ID regressions fail before fix, rerun all four checks, record skipped checks and audit failures. Forbidden: commit secrets/personal data/.env; production/external deployments/public dev servers; destructive commands/history rewriting; unreviewed dependency changes (no npm audit fix/update/new deps without human review). Human approval before merge; coursework PR stays open. Your review is narrower: NO TOOLS, NO WRITES, NO EXECUTION.
+
+Pasted src/lib/availabilityPolicy.ts (line20 function; lines21–30 body):
+export interface BookingInterval { start:number; end:number }
+export interface BookingRequest {start:number;end:number;now:number;blocked:boolean;bookings:readonly BookingInterval[]}
+export type AvailabilityEvaluation = {ok:true}|{ok:false;reason:'invalid-interval'|'reversed-interval'|'past-start'|'too-long'|'room-blocked'}|{ok:false;reason:'overlap';booking:BookingInterval};
+export function evaluateBooking({start,end,now,blocked,bookings}:BookingRequest):AvailabilityEvaluation {
+ if(!Number.isFinite(start)||!Number.isFinite(end)) return {ok:false,reason:'invalid-interval'};
+ if(start<0||end>1440)return {ok:false,reason:'invalid-interval'};
+ if(start>=end)return {ok:false,reason:'reversed-interval'};
+ if(start<=now)return {ok:false,reason:'past-start'};
+ if(end-start>120)return {ok:false,reason:'too-long'};
+ if(blocked)return {ok:false,reason:'room-blocked'};
+ for(const booking of bookings){if(start<booking.end&&booking.start<end)return {ok:false,reason:'overlap',booking};}
+ return {ok:true};
+}
+Pasted src/booking.ts:
+import {evaluateBooking,type BookingRequest} from './lib/availabilityPolicy';
+export function canBook(request:BookingRequest):boolean{return evaluateBooking(request).ok;}
+export type AvailabilityReason='available'|'invalid_time'|'past_time'|'too_long'|'room_blocked'|'overlap';
+export function availabilityReason(request:BookingRequest):AvailabilityReason{const result=evaluateBooking(request);if(result.ok)return 'available';switch(result.reason){case 'invalid-interval':case 'reversed-interval':return 'invalid_time';case 'past-start':return 'past_time';case 'too-long':return 'too_long';case 'room-blocked':return 'room_blocked';case 'overlap':return 'overlap';}}
+Pasted src/validation.ts:
+export interface FormInput {start:unknown;durationMinutes:unknown;roomBlocked:unknown;now:unknown}
+export function clockMinutes(value:unknown):number|null{if(typeof value!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return null;return Number(value.slice(0,2))*60+Number(value.slice(3));}
+export function validateInput(input:FormInput){const start=clockMinutes(input.start),now=clockMinutes(input.now),raw=input.durationMinutes;if(typeof raw!=='number'&&(typeof raw!=='string'||!/^\d+$/.test(raw)))return null;const duration=Number(raw);if(start===null||now===null||!Number.isSafeInteger(duration)||duration<=0||start+duration>1440)return null;if(input.roomBlocked!=='yes'&&input.roomBlocked!=='no')return null;return{start,end:start+duration,now,blocked:input.roomBlocked==='yes'};}
+Other relevant source facts: UI <input duration maxLength80> then checkCampusAvailability validates input and calls availabilityReason with frozen fixtures. Result is React text {result.message}; no dangerouslySetInnerHTML. Old lib/availability.ts parseTime accepts trimmed H:MM/HH:MM 00–23; explain.ts accepts HH:MM or24:00 for explanation endpoints; optional explain implementation validates output against controlled exact prose and snapshots output string. Existing Adapter already separates presentation from pure policy.
+
+Please review current source, not earlier Week10/11 worksheets. Return >=5 findings, no claim of personally running code, and clarify UI reachability limitations of the numeric API.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+Read-only review of the pasted current source. I did not run commands, inspect files, or modify anything. The 60 passing tests and successful typecheck/lint/build are implementer-reported evidence.
+
+1. Correctness — non-finite `now` bypasses time validation.
+Confirmed from source: `evaluateBooking`, lines 21–30, checks finiteness of `start` and `end`, but not `now`. With `now: NaN`, `start <= now` is false; `now: -Infinity` also allows an otherwise valid request.
+Verification: assert that `{start: 700, end: 760, now: NaN, blocked: false, bookings: []}` returns an invalid-input result. The pasted implementation instead reaches `{ok:true}`.
+Reachability: direct numeric API only; the current UI validates `now` through strict `clockMinutes`.
+Recommendation: define and validate the numeric `now` contract before comparing it.
+
+2. Correctness — fractional minutes are accepted by the shared numeric API.
+Confirmed from source: `evaluateBooking` validates finite numbers and interval ordering, but never checks integer values. For example, `start: 700.5, end: 760.5, now: 600` can succeed.
+Verification: add a regression for fractional `start`, `end`, and `now`, with the expected behavior explicitly documented.
+Reachability: current UI produces integer minutes, so this is not a demonstrated UI defect. Whether fractional minutes are a bug depends on the intended numeric API contract.
+Recommendation: require integers if policy inputs represent whole campus clock minutes.
+
+3. Correctness — malformed existing bookings can silently bypass conflict detection.
+Confirmed from source: the overlap loop in `evaluateBooking` reads `booking.start` and `booking.end` without validating them. A booking containing `NaN` produces false comparisons; a reversed booking can also fail to block an interval it was intended to represent.
+Verification: evaluate a request for 700–760 against `[{start: 720, end: NaN}]` and separately `[{start: 750, end: 710}]`; verify the documented invalid-booking behavior.
+Reachability: the current frozen B1/B2 fixtures are valid. No malformed-booking path through the current UI is demonstrated.
+Recommendation: validate booking data at an explicit boundary, or document the shared policy’s trusted-input precondition and enforce it in every caller.
+
+4. Maintainability — time parsing has three distinct contracts.
+Confirmed from supplied source facts: `validation.ts::clockMinutes` requires exact `HH:MM`; `lib/availability.ts::parseTime` accepts trimmed `H:MM`/`HH:MM`; `explain.ts` also permits `24:00` for explanation endpoints.
+Risk is plausible: future callers may assume these parsers are interchangeable and receive inconsistent acceptance behavior. Current UI breakage is not established.
+Verification: build a parser contract table covering `9:00`, `09:00`, ` 09:00 `, and `24:00`, and compare each module’s intended outcomes.
+Recommendation: document intentional differences and add boundary tests. Preserve endpoint-only support for `24:00` if that distinction is required.
+
+5. Dependency security — development dependency audit findings require triage.
+Confirmed from reported evidence: the baseline audit reports 24 findings: 2 low, 7 moderate, 12 high, and 3 critical. The production-only audit reports zero findings.
+Exploitability is unassessed. These counts do not establish a remotely exploitable application vulnerability, and production-only zero does not establish that development tooling is safe.
+Verification: inspect the audit’s affected packages, dependency paths, advisory prerequisites, and proposed fixes; compare these with actual local development/build usage.
+Recommendation: record the triage and proposed dependency changes for human review. Do not run automatic dependency fixes under the supplied project rules.
+
+6. Agent operations — required validation currently lacks SIS-specific CI enforcement.
+Confirmed from supplied project context: there is no SIS-specific CI, while project instructions require retaining baseline tests, demonstrating regressions before fixes, rerunning all four checks, and recording skipped checks and audit failures.
+Risk is plausible: a later agent or contributor could omit checks without an automated failure. No actual omitted check in this change is established.
+Verification: review the eventual PR for recorded regression evidence and all required check results; confirm whether repository-level workflows already cover any requirements.
+Recommendation: add appropriate CI checks and keep human approval before merge. Audit findings should be recorded transparently with an explicit disposition.
+
+Security assessment boundary: the supplied current UI renders React text, uses fixed fictional fixtures, and has no described remote execution, authentication, database, or remote AI path. The pasted evidence does not support an XSS, prompt-injection, personal-data exposure, or network-exploitation finding. Numeric API robustness findings above should not be presented as currently reachable UI attacks.
 ```
 
 ### 5.2 The findings, investigated
 
-At least **five**, across at least **three** categories: `correctness`, `maintainability`, `security`,
-`dependency`, `agent operations`. **Label:** `confirmed`, `plausible` or `unsupported`.
+The reviewer gave source-level candidates, not executed tests. The implementing agent performed the checks below; the student's stated priorities/score decisions are preserved in evidence/student-decisions.txt. Independent student repetition of every command is not claimed.
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-
----
+| 1 | Non-finite now can bypass future-time check | correctness | Opened baseline availabilityPolicy.ts:21–24; strict-compiled numeric probe and R1 red regression | confirmed | NaN/-Infinity now reported available; current UI rejects such clocks, so this is a numeric API defect |
+| 2 | Fractional numeric minutes imply a bug | correctness | Strict-compiled probe accepts700.5–760.5; inspected declared API and existing tests | unsupported | Acceptance is real, but no public numeric integer-only precondition was established; form normalization is stricter by design. Do not silently invent a new restriction |
+| 3 | Corrupt stored intervals silently bypass conflict checks | correctness | Opened policy:27–28; baseline-probes.txt NaN/reversed endpoints | confirmed | Invalid data can disappear from conflict evaluation; current frozen UI fixtures are valid |
+| 4 | Three parsers may be confused by future maintainers | maintainability | Read validation.ts:10, availability.ts:64, explain.ts:37; parser-probes.txt checks9:00/09:00/spaces/24:00 | plausible | Different intended contracts confirmed; no current scenario breaks, so future confusion is unverified |
+| 5 | Dev dependency advisories need triage | dependency | Fresh npm audit and omit-dev audit; dependency-triage.md; read Vite/Vitest advisories | confirmed | 24 reported findings,0 omit-dev; remote exploitability not claimed. Localhost alone is not a complete Vite control |
+| 6 | Missing SIS CI may allow a future agent to omit checks | agent operations | Inspected baseline/root workflow paths and package scripts | plausible | CI absence is a fact; actual future omission is not reproduced. Added later as governance verification support, not claimed as an observed incident |
 
 ## 6. Task 5 — risk register
 
 ### 6.1 The register
 
-At least five risks, at least two `confirmed`. **Component:** a path in `project/`, or
-`missing: <check>`. **Score = L × I.**
+Likelihood1 unlikely/2 possible/3 likely; impact1 minor/2 moderate/3 serious; score=L×I. Student selected R1/R2 first at tied6, raised plausible R4 to6, and after advisory discussion retained R3=6. These are context-bound judgments, not vulnerability CVSS values.
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R1 | correctness | Unvalidated now → NaN comparison is false → public API falsely reports available | src/lib/availabilityPolicy.ts | baseline-probes.txt, R1-red.txt | confirmed | 2 | 3 | 6 | Reject nonfinite/out-of-day now before comparisons | Student maintainer; agent patch | R1 regressions plus all60 baseline tests and types/lint/build |
+| R2 | correctness | Unvalidated stored endpoints → corrupt booking skipped → false availability | src/lib/availabilityPolicy.ts | NaN/reversed probe, later R2 red tests | confirmed | 2 | 3 | 6 | Validate entire list, fail closed; preserve clear reason through adapters | Student maintainer; agent patch | R2 red/green; endpoints/order/nonmutation; all baseline checks |
+| R3 | dependency | Vulnerable dev tool → advisory preconditions may occur → source/build integrity or confidentiality harmed | package-lock.json | fresh audit24, omit-dev0; dependency-triage.md | confirmed | 2 | 3 | 6 | No production release; isolated verification; human-reviewed exposure/upgrade task | Student maintainer | Assess affected paths/prerequisites and upgrade diff; rerun audit and complete suite |
+| R4 | agent operations | Missing automation → future change may skip checks → regression enters review | missing: SIS CI in baseline | baseline lacks workflow; no actual omitted-check incident | plausible | 2 | 3 | 6 | Add root CI for this project; keep raw logs and human gate | Student maintainer | Successful run on push/PR; inspect workflow permissions and commands |
+| R5 | maintainability | Parser contracts differ → future substitution may broaden input → boundary regression | src/validation.ts; src/lib/availability.ts; src/explain.ts | parser-probes.txt; no current failing scenario | plausible | 2 | 1 | 2 | Document distinctions; retain existing Adapter; no pattern refactor | Student maintainer | Revisit if new formats/client introduced; rerun parser boundaries |
+
+Component paths are relative to project/. R3 confirms reported vulnerable packages, not proven exploitation. R4 and R5 remain plausible events even though their structural causes can be inspected. The current UI does not expose the direct malformed R1/R2 requests.
 
 ### 6.2 The top two for action
 
-Two confirmed risks, highest score first, each with the evidence that justifies its score.
+1. **R1** — confirmed2×3=6. Baseline NaN/-Infinity now returns true. Uncertain current time invalidates the future-start decision, so false availability has serious integrity impact for numeric API reuse.
+2. **R2** — confirmed2×3=6. NaN/reversed stored intervals disappear from conflict checking. Validity of existing schedule data is essential to a trustworthy result.
 
-1. **R?** —
-2. **R?** —
-
----
+R3 is also confirmed6. The student explicitly prioritised reproducible business-rule integrity fixes R1/R2 at the tie, while keeping R3 as a release blocker. R4 is plausible6 and therefore is not selected as a top-two confirmed risk. This does not mean development-tool advisories are harmless.
 
 ## 7. Task 6 — agent-readiness audit
 
 ### 7.1 The rows
 
-`yes` or `no`, and the evidence (README §10).
+Audit snapshot before the two patches. A later CI addition is identified separately; do not claim a configured workflow is successful before its actual run.
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command | yes | npm test:60/60 baseline tests |
+| 1b | Lint or type check | yes | npm run lint and typecheck both exit0 |
+| 1c | Build or run from a clean copy | yes | npm ci --ignore-scripts from copied lockfile, build exit0, preview HTTP200 |
+| 1d | Pinned dependencies | yes | Committed package-lock.json; pins do not imply no advisories |
+| 2a | README accurate | yes | New project/README.md commands were run; explains current architecture and limitations |
+| 2b | Reproducible setup | yes | README requires Node22 and locked npm ci; clean copy installation and four checks succeeded |
+| 2c | AGENTS.md with safe commands and forbidden actions | yes | project/AGENTS.md seven headings; four explicit prohibitions |
+| 3a | CI | no | No SIS workflow at this audit snapshot; later CI support must be verified by a real run |
+| 3b | Logging an agent can read | yes | Vitest/typecheck/lint/build/audit stdout and exit codes in evidence/ |
+| 3c | Security safeguards | no | Input validation/audit exist, but no configured project secret scan or complete dependency disposition; partial controls do not earn yes |
+| 3d | Review gate before merge | yes | AGENTS.md requires human review; no verified GitHub branch-protection enforcement is claimed |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 2
+
+Level1:4/4=100%; Level2:3/3=100%; Level3:2/4=50%, so80% is not met. With four rows,80% requires4/4, not3/4. Lower levels are reached first. Adding successful CI later raises Level3 to3/4=75%, still Level2.
 
 **Missing evidence for the next level:**
-
-<!-- Name the rows and what would have to exist. -->
--
-
----
+- 3a at snapshot: actual SIS CI checks on every push; later evidence is recorded after execution.
+- 3c: configured secret scanning and a documented dependency security disposition/upgrade verification; passing tests and a lockfile alone are insufficient.
 
 ## 8. Task 7 — two mitigations and verification
 

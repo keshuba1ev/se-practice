@@ -2,3 +2,6 @@ Student statement, 2026-12-06:
 Group: кода нет есть время 16:00-19:00
 Separate reviewer: Да, отдельный агент-ревьюер
 Pattern: Новый паттерн не нужен: оставить существующий Adapter
+Main weaknesses selected: invalid now, silently skipped corrupted bookings, missing SIS CI; also missing README. Student accepts fixing R1/R2 first among tied risks; raises plausible R4 to 2x3=6.
+Student initially suggested lowering R3 because production-only audit0; agent challenged this with advisory evidence. Final student response: R3=6, NO-GO для продакшена.
+Additional authorization: разрешаю.
