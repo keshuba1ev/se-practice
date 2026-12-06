@@ -1,8 +1,8 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Keshubayev Abylay
+**Group:** not supplied
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -53,33 +53,33 @@ The command you ran and its **real** output, before any change. A project with n
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check fictional Room A-101 for a start time and duration, so that I can see whether it is available without creating or changing a booking.
+
+Frozen data: B1 10:00–11:00 (600–660), B2 14:00–15:00 (840–900). Default now 09:00. No real timetable. Rule order: invalid_time (non-integer or non-positive duration, malformed clock, end beyond 24:00), past_time (start <= now), too_long (>120), room_blocked, overlap (start < booking.end AND end > booking.start), available. Endpoint touching is allowed.
 
 ### 3.2 SC1–SC6, for both builds
 
-How each build will **show** the criterion: the field, the message, the rule.
-
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | Explicit now field; past_time output | Now input cell; ordered formula emits past_time |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Whole-number validation and too_long | ISNUMBER/integer validation and too_long formula |
+| SC3 | Overlapping bookings are unavailable. | Shared pure overlap policy; overlap code | Strict inequalities against B1/B2 |
+| SC4 | Blocked room is unavailable. | Room blocked select; room_blocked | Yes/no input; room_blocked |
+| SC5 | Display a clear decision without changing existing bookings. | Boolean, reasonCode, message; readonly fixtures | Three output cells; formulas read fixed booking cells |
+| SC6 | Invalid input receives understandable feedback. | invalid_time with readable message | invalid_time with readable message |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | HH:MM, 00:00–23:59 | Labelled text input | Start input cell, plain text |
+| `durationMinutes` | Whole number, >0, <=120; invalid data rejected | Labelled text input, inputMode numeric | Duration cell; formula validates |
+| `roomBlocked` | yes / no | Labelled select | Yes/no input cell |
+| `now` | HH:MM, explicit; default 09:00 | Labelled text input | Now cell, plain text |
+| `bookings` | Fixed readonly B1/B2 list | Frozen data constant, visible list | Fixed booking cells, separate from inputs |
+| `isAvailable` | boolean | Result output | Formula output cell |
+| `reasonCode` | available, invalid_time, past_time, too_long, room_blocked, overlap | Deterministic result | Ordered formula output |
+| `message` | Readable decision/feedback | Text content, never HTML | Plain text formula output |
 
 ---
 
@@ -176,14 +176,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60, no | available | pending | NOT RUN | pending | NOT RUN |
+| T2 | 10:30, 60, no | overlap | pending | NOT RUN | pending | NOT RUN |
+| T3 | 11:30, 60, yes | room_blocked | pending | NOT RUN | pending | NOT RUN |
+| T4 | 11:30, 0, no | invalid_time | pending | NOT RUN | pending | NOT RUN |
+| T5 | 11:30, 121, no | too_long | pending | NOT RUN | pending | NOT RUN |
+| T6 | 08:00, 30, no | past_time | pending | NOT RUN | pending | NOT RUN |
+| T7 | 13:00, 60, no; ends at B2 start | available | pending | NOT RUN | pending | NOT RUN |
+| T8 | Inspect B1/B2 after T1–T7 | unchanged | pending | NOT RUN | pending | NOT RUN |
 
 ---
 

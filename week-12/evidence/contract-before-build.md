@@ -1,0 +1,1 @@
+Contract and expected T1–T8 are frozen in lab-report.md sections 3 and 6 before edits to app/src or creation of the spreadsheet. Observations intentionally NOT RUN. Both builds will use Room A-101, B1 600–660, B2 840–900, now 09:00.
