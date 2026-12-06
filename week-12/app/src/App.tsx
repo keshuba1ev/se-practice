@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { checkCampusAvailability, CONTRACT_BOOKINGS, ROOM_LABEL, type AvailabilityOutput } from './campusAvailability';
-import './campus.css';
 
 export default function App() {
   const [start, setStart] = useState('11:30');
