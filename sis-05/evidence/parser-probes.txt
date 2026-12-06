@@ -1,0 +1,6 @@
+{"value":"9:00","form":null,"legacy":"540"}
+{"value":"09:00","form":540,"legacy":"540"}
+{"value":" 09:00 ","form":null,"legacy":"540"}
+{"value":"24:00","form":null,"legacy":"NaN"}
+explain endpoint24:00 => {"explanation":"The requested room is available from 23:30 to 24:00."}
+fractional numeric API => true

@@ -1,0 +1,43 @@
+schema: 1
+assignment: "sis-05"
+student:
+  name: Keshubayev Abylay
+  student_id: 24B031847
+  group: 16:00–19:00 (no group code provided)
+  github: keshuba1ev
+assistant:
+  tool: Codex in ChatGPT Work Mode
+  model: not displayed
+project:
+  name: Smart Campus
+  language: typescript
+  origin: smart-campus
+  baseline_commit: 7af43ad702a422ea979708dfc4927e93e512a41f
+counts:
+  findings: 6
+  risks: 5
+  risks_confirmed: 3
+  exchanges: 3
+decision:
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: no-go
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: 0b706b7d3225388f12af04b6edb924fc9b7f7635
+  known_fails: []
+review_findings:
+  - R1 accepted NaN now before the guard; six regression failures became green without a new fractional-minute restriction.
+  - R2 skipped corrupted bookings; whole-list validation and a distinct needs_review status now fail closed, with red-green evidence.
+  - R3 remains confirmed6 despite production-only audit0 because development tooling exposure has not been fully resolved.
+  - Readiness row 3c still lacks complete security-safeguard evidence, so even successful CI gives only Level2 under the 80-percent rule.
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

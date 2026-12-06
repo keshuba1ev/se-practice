@@ -1,0 +1,46 @@
+name: SIS 05 verification
+on:
+  push:
+    branches: [sis-05]
+  pull_request:
+    paths: ['sis-05/**', '.github/workflows/sis05-checks.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the unchanged locked graph
+        run: npm ci --ignore-scripts
+        working-directory: sis-05/project
+      - name: Tests, types, lint and build
+        run: npm test && npm run typecheck && npm run lint && npm run build
+        working-directory: sis-05/project
+      - name: Record audit results without automatic fixes
+        working-directory: sis-05/project
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > /tmp/sis05-audit-all.json
+          audit_status=$?
+          npm audit --omit=dev --json > /tmp/sis05-audit-production.json
+          production_status=$?
+          printf 'all audit exit=%s\nproduction audit exit=%s\n' "$audit_status" "$production_status" > /tmp/sis05-audit-exits.txt
+          cat /tmp/sis05-audit-exits.txt
+          python - <<'PY'
+          import json
+          for name in ('all', 'production'):
+              d = json.load(open('/tmp/sis05-audit-' + name + '.json'))
+              assert 'metadata' in d, d
+              print(name, d['metadata']['vulnerabilities'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sis05-audit-evidence
+          path: /tmp/sis05-audit-*

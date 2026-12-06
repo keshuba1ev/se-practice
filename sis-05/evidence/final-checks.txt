@@ -1,0 +1,61 @@
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ✓ src/risk-R1.test.ts (7 tests) 5ms
+ ✓ src/campusAvailability.test.ts (22 tests) 7ms
+ ✓ src/risk-R2.test.ts (13 tests) 8ms
+ ✓ src/booking.test.ts (21 tests) 9ms
+ ✓ src/explain.test.ts (17 tests) 13ms
+
+ Test Files  5 passed (5)
+      Tests  80 passed (80)
+   Start at  14:34:36
+   Duration  510ms (transform 325ms, setup 0ms, collect 529ms, tests 41ms, environment 1ms, prepare 578ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:  0.31 kB
+dist/assets/index-CWVDURS7.css   12.79 kB │ gzip:  3.36 kB
+dist/assets/index-CpspxzEl.js   147.78 kB │ gzip: 47.78 kB
+✓ built in 955ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+exit=0

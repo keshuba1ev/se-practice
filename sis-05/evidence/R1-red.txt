@@ -1,0 +1,100 @@
+$ npm test -- src/risk-R1.test.ts
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/risk-R1.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ❯ src/risk-R1.test.ts (7 tests | 6 failed) 13ms
+   × R1 current-time boundary > R1 rejects invalid now=NaN through both numeric APIs 8ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=Infinity through both numeric APIs 1ms
+     → expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=-Infinity through both numeric APIs 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=-1 through both numeric APIs 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=1440 through both numeric APIs 1ms
+     → expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 legacy adapter cannot return available for unknown current time 1ms
+     → expected true to be false // Object.is equality
+   ✓ R1 current-time boundary > R1 preserves valid midnight and fractional numeric contract 0ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  14:24:32
+   Duration  424ms (transform 52ms, setup 0ms, collect 51ms, tests 13ms, environment 0ms, prepare 214ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=NaN through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=-Infinity through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=-1 through both numeric APIs
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "invalid-interval",
++   "ok": true,
+  }
+
+ ❯ src/risk-R1.test.ts:9:49
+      7|   for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
+      8|     it(`R1 rejects invalid now=${String(now)} through both numeric API…
+      9|       expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, r…
+       |                                                 ^
+     10|       expect(canBook({ ...base, now })).toBe(false);
+     11|       expect(availabilityReason({ ...base, now })).toBe('invalid_time'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=Infinity through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=1440 through both numeric APIs
+AssertionError: expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "reason": "invalid-interval",
++   "reason": "past-start",
+  }
+
+ ❯ src/risk-R1.test.ts:9:49
+      7|   for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
+      8|     it(`R1 rejects invalid now=${String(now)} through both numeric API…
+      9|       expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, r…
+       |                                                 ^
+     10|       expect(canBook({ ...base, now })).toBe(false);
+     11|       expect(availabilityReason({ ...base, now })).toBe('invalid_time'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 legacy adapter cannot return available for unknown current time
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/risk-R1.test.ts:17:23
+     15|     const result = checkAvailability({ roomId: 'r1', start: 690, end: …
+     16|       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity…
+     17|     expect(result.ok).toBe(false);
+       |                       ^
+     18|   });
+     19|   it('R1 preserves valid midnight and fractional numeric contract', ()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+exit=1

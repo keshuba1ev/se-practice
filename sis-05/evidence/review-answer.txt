@@ -1,0 +1,39 @@
+Read-only review of the pasted current source. I did not run commands, inspect files, or modify anything. The 60 passing tests and successful typecheck/lint/build are implementer-reported evidence.
+
+1. Correctness — non-finite `now` bypasses time validation.
+Confirmed from source: `evaluateBooking`, lines 21–30, checks finiteness of `start` and `end`, but not `now`. With `now: NaN`, `start <= now` is false; `now: -Infinity` also allows an otherwise valid request.
+Verification: assert that `{start: 700, end: 760, now: NaN, blocked: false, bookings: []}` returns an invalid-input result. The pasted implementation instead reaches `{ok:true}`.
+Reachability: direct numeric API only; the current UI validates `now` through strict `clockMinutes`.
+Recommendation: define and validate the numeric `now` contract before comparing it.
+
+2. Correctness — fractional minutes are accepted by the shared numeric API.
+Confirmed from source: `evaluateBooking` validates finite numbers and interval ordering, but never checks integer values. For example, `start: 700.5, end: 760.5, now: 600` can succeed.
+Verification: add a regression for fractional `start`, `end`, and `now`, with the expected behavior explicitly documented.
+Reachability: current UI produces integer minutes, so this is not a demonstrated UI defect. Whether fractional minutes are a bug depends on the intended numeric API contract.
+Recommendation: require integers if policy inputs represent whole campus clock minutes.
+
+3. Correctness — malformed existing bookings can silently bypass conflict detection.
+Confirmed from source: the overlap loop in `evaluateBooking` reads `booking.start` and `booking.end` without validating them. A booking containing `NaN` produces false comparisons; a reversed booking can also fail to block an interval it was intended to represent.
+Verification: evaluate a request for 700–760 against `[{start: 720, end: NaN}]` and separately `[{start: 750, end: 710}]`; verify the documented invalid-booking behavior.
+Reachability: the current frozen B1/B2 fixtures are valid. No malformed-booking path through the current UI is demonstrated.
+Recommendation: validate booking data at an explicit boundary, or document the shared policy’s trusted-input precondition and enforce it in every caller.
+
+4. Maintainability — time parsing has three distinct contracts.
+Confirmed from supplied source facts: `validation.ts::clockMinutes` requires exact `HH:MM`; `lib/availability.ts::parseTime` accepts trimmed `H:MM`/`HH:MM`; `explain.ts` also permits `24:00` for explanation endpoints.
+Risk is plausible: future callers may assume these parsers are interchangeable and receive inconsistent acceptance behavior. Current UI breakage is not established.
+Verification: build a parser contract table covering `9:00`, `09:00`, ` 09:00 `, and `24:00`, and compare each module’s intended outcomes.
+Recommendation: document intentional differences and add boundary tests. Preserve endpoint-only support for `24:00` if that distinction is required.
+
+5. Dependency security — development dependency audit findings require triage.
+Confirmed from reported evidence: the baseline audit reports 24 findings: 2 low, 7 moderate, 12 high, and 3 critical. The production-only audit reports zero findings.
+Exploitability is unassessed. These counts do not establish a remotely exploitable application vulnerability, and production-only zero does not establish that development tooling is safe.
+Verification: inspect the audit’s affected packages, dependency paths, advisory prerequisites, and proposed fixes; compare these with actual local development/build usage.
+Recommendation: record the triage and proposed dependency changes for human review. Do not run automatic dependency fixes under the supplied project rules.
+
+6. Agent operations — required validation currently lacks SIS-specific CI enforcement.
+Confirmed from supplied project context: there is no SIS-specific CI, while project instructions require retaining baseline tests, demonstrating regressions before fixes, rerunning all four checks, and recording skipped checks and audit failures.
+Risk is plausible: a later agent or contributor could omit checks without an automated failure. No actual omitted check in this change is established.
+Verification: review the eventual PR for recorded regression evidence and all required check results; confirm whether repository-level workflows already cover any requirements.
+Recommendation: add appropriate CI checks and keep human approval before merge. Audit findings should be recorded transparently with an explicit disposition.
+
+Security assessment boundary: the supplied current UI renders React text, uses fixed fictional fixtures, and has no described remote execution, authentication, database, or remote AI path. The pasted evidence does not support an XSS, prompt-injection, personal-data exposure, or network-exploitation finding. Numeric API robustness findings above should not be presented as currently reachable UI attacks.

@@ -1,0 +1,6 @@
+Compiled unmodified policy with TypeScript strict mode into /tmp/sis05-policy-probe.
+valid control => true
+NaN now => true
+negative infinity now => true
+NaN booking => true
+reversed booking => true

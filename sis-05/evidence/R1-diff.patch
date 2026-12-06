@@ -1,0 +1,44 @@
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 17e03af..8af3c88 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -18,8 +18,8 @@ export type AvailabilityEvaluation =
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest): AvailabilityEvaluation {
+-  if (!Number.isFinite(start) || !Number.isFinite(end)) return { ok: false, reason: 'invalid-interval' };
+-  if (start < 0 || end > 1440) return { ok: false, reason: 'invalid-interval' };
++  if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(now)) return { ok: false, reason: 'invalid-interval' };
++  if (start < 0 || end > 1440 || now < 0 || now >= 1440) return { ok: false, reason: 'invalid-interval' };
+   if (start >= end) return { ok: false, reason: 'reversed-interval' };
+   if (start <= now) return { ok: false, reason: 'past-start' };
+   if (end - start > 120) return { ok: false, reason: 'too-long' };
+diff --git a/sis-05/project/src/risk-R1.test.ts b/sis-05/project/src/risk-R1.test.ts
+new file mode 100644
+index 0000000..776b3c9
+--- /dev/null
++++ b/sis-05/project/src/risk-R1.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import { availabilityReason, canBook } from './booking';
++import { evaluateBooking } from './lib/availabilityPolicy';
++import { checkAvailability } from './lib/availability';
++const base = { start: 690, end: 750, now: 540, blocked: false, bookings: [] };
++describe('R1 current-time boundary', () => {
++  for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
++    it(`R1 rejects invalid now=${String(now)} through both numeric APIs`, () => {
++      expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, reason: 'invalid-interval' });
++      expect(canBook({ ...base, now })).toBe(false);
++      expect(availabilityReason({ ...base, now })).toBe('invalid_time');
++    });
++  }
++  it('R1 legacy adapter cannot return available for unknown current time', () => {
++    const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: NaN },
++      [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }], []);
++    expect(result.ok).toBe(false);
++  });
++  it('R1 preserves valid midnight and fractional numeric contract', () => {
++    expect(canBook({ ...base, now: 0 })).toBe(true);
++    expect(canBook({ ...base, now: 540.5 })).toBe(true);
++  });
++});
