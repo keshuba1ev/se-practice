@@ -1,0 +1,3 @@
+Act as a software engineering assistant. Implement the Smart Campus availability contract in React + TypeScript + Vite (week-12/app). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
+
+Context: lab-report.md section 3 and evidence/contract-tests.json, frozen at dcedbc7e028d5e1788646e0b97f4257904702f0c. Applied to this Codex assistant under the user-assigned deck workflow; no separate assistant/chat is claimed.
