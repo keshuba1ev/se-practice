@@ -1,39 +1,46 @@
-# AGENTS.md — Smart Campus Room Availability Checker
+# AGENTS.md — Smart Campus SIS 05
 
-Instructions for any coding agent working in this project. Read this file before you change
-anything, and follow it over any general habit of yours.
+## Purpose
 
-## Project
+Maintain a local-only fictional one-room availability checker. The deterministic policy decides; no reservation is written. Use no real timetable or personal data. Preserve the SIS acceptance criteria in ../report.md §2.5.
 
-A React + TypeScript page (Vite) that tells a student whether a campus room is free for a
-requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
-the tests are in `src/booking.test.ts`.
+## Architecture
 
-Use one fictional room and fictional bookings only; no real timetable or personal data.
+src/main.tsx mounts src/App.tsx. src/validation.ts parses form inputs. src/campusAvailability.ts owns frozen B1/B2 fixtures and output mapping. src/booking.ts and src/lib/availability.ts adapt the shared pure src/lib/availabilityPolicy.ts. src/explain.ts is retained optional mock-only functionality. Tests live in src/*.test.ts. package.json declares scripts and package-lock.json fixes installed versions.
 
-## Acceptance contract
+## Setup
 
-- AC1 Reject start ≥ end and requests in the past.
-- AC2 Enforce the maximum allowed duration (120 minutes).
-- AC3 Reject a blocked room.
-- AC4 Reject overlaps; allow bookings that only touch at endpoints.
-- AC5 Return Available / Unavailable without changing booking data.
-- AC6 Preserve clear UI feedback on desktop and mobile.
+Use Node 22, npm and the existing lockfile. Work from sis-05/project. Install only the reviewed locked graph with npm ci --ignore-scripts. No new packages are needed for policy changes. CI browser tools, if used, must be pinned and isolated outside project/ and reviewed as workflow changes.
 
-## Commands
+## Safe commands
 
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Tests: `npm test`
-- Build: `npm run build`
+From this directory, these configured commands may run:
 
-## You may
+- npm ci --ignore-scripts
+- npm test
+- npm run typecheck
+- npm run lint
+- npm run build
+- npm audit --json (may exit 1; record and assess, do not auto-fix)
+- npm audit --omit=dev --json
+- npm run dev -- --host 127.0.0.1
+- npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 
-- Edit only task-approved source and tests; review the diff before acceptance.
-- Do not add packages for this audit or refactor.
-- Do not add a database or login; do not use secrets, credentials or real personal data.
+Use loopback servers only. Preserve raw stdout/stderr and exit codes in ../evidence/. The provided Python coursework checks run from sis-05/, not this project directory.
 
-## Before you finish
+## Coding conventions
 
-- Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build` before proposing acceptance; inspect the UI at desktop and mobile widths.
-- Never deploy to external services; require human review before merging.
+TypeScript strict mode. Keep booking rules in the existing pure policy, with no DOM, network, clock reads or mutations. Prefer small validation guards over new abstractions. Form clock parsing and numeric API validation are different boundaries; do not silently broaden the contract. Render user values as React text. Keep frozen fictional fixtures and existing public return shapes compatible for valid inputs. Keep package files unchanged unless a human reviews a concrete dependency patch.
+
+## Test expectations
+
+Retain all 60 baseline tests. Each confirmed defect needs a risk-ID regression (R1/R2) that fails before the patch, then passes with the full suite. Run npm test, npm run typecheck, npm run lint and npm run build. Verify ordinary and endpoint-touching behaviour and no booking mutation. Inspect desktop/mobile if UI changes; for policy-only changes a CI browser smoke at both widths is still desirable. Record every check not run and every failing audit. Read-only review must not edit files; compare tracked file hashes/status before and after. Never claim a test passed without an actual run.
+
+## Forbidden actions
+
+- Never commit secrets, API keys, passwords, credentials, .env files, confidential or real personal data.
+- Never deploy to production or external hosting, or expose development/test servers publicly.
+- Never run destructive commands: rm -rf, git reset --hard, force-push, database deletion or history rewriting. Preserve user changes.
+- Never make unreviewed dependency changes: no npm audit fix, npm update, new packages or package.json/package-lock.json changes without human review of the concrete diff and its test results.
+
+Human approval is required before any merge or production-release decision. Keep this coursework PR OPEN until grading; do not merge it. If a check fails or scope is unclear, stop dependent changes, preserve evidence and report it; do not disable tests, lint or safeguards.

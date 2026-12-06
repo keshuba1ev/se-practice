@@ -1,0 +1,4 @@
+Chat-only fresh reviewer instructed not to use tools or modify files; source excerpts pasted. No OS-enforced tool-capability isolation is claimed.
+Project SHA256 maps equal before/after: True
+Git status equal before/after: True
+Reviewer reports no commands or writes.

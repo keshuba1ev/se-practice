@@ -1,8 +1,8 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Keshubayev Abylay
+**Group:** 16:00–19:00; no group code supplied
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,71 +13,93 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Smart Campus — fictional Room A-101 availability checker; no booking writes |
+| Language and stack | TypeScript, React 18, Vite 5.4.8, Vitest 3.2.4 |
+| Where it comes from (my own / Smart Campus / other: say what) | Smart Campus; current Week 12 app tree 6eecc794786f9e3b25acbc75c4557fb82c90619a from 679afc8 |
+| Baseline commit — the project brought in unchanged (§3 of the README) | 7af43ad702a422ea979708dfc4927e93e512a41f |
+| Assistant (tool) | Codex in ChatGPT Work Mode; separately authorized chat-only reviewer |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | ChatGPT execution workspace; later CI runs on GitHub Actions Ubuntu 24.04 |
 
----
+Project files were imported byte-for-byte without .git, node_modules, virtual environments or generated dist. This is a new SIS-specific map, audit, register and decision; no Week 10/11 worksheet was copied. Technical tests/verification were executed by the implementing agent. Student-supplied judgments and later review are identified separately; independent student command execution is not inferred.
 
 ## 2. Task 1 — baseline and context
 
 ### 2.1 Repository map
 
-Real paths in `project/`.
-
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | index.html, src/main.tsx mounts src/App.tsx; labelled start/duration/status/now controls |
+| Modules | src/validation.ts strict form parser; src/campusAvailability.ts immutable B1/B2 plus result adapter; src/booking.ts public boolean/reason adapters; src/lib/availabilityPolicy.ts pure shared rules; src/lib/availability.ts legacy UI adapter; src/explain.ts retained mock explanations |
+| Dependencies (and where they are declared) | package.json scripts and React/Vite/TypeScript/Vitest packages; package-lock.json fixes graph; no new application packages in SIS |
+| Tests | src/booking.test.ts 21, src/explain.test.ts 17, src/campusAvailability.test.ts 22: 60 baseline tests |
+| Build / run scripts | package.json test/typecheck/lint/build/dev/preview; Vite builds static dist; all runs from project/ |
+
+The project had no README at baseline; this is documented rather than silently changing the imported baseline.
 
 ### 2.2 Commands
 
-At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** `yes` / `no`.
-**Result:** `pass`, `fail`, `missing` or `not run` (say why in the note).
-
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| npm test | test | yes | pass | 60/60 baseline tests; baseline-tests.txt |
+| npm run typecheck | type | yes | pass | exit 0, strict project tsconfig; baseline-type.txt |
+| npm run lint | lint | yes | pass | exit 0; baseline-lint.txt |
+| npm run build | build | yes | pass | exit 0; baseline-build.txt |
+| npm run preview -- --host 127.0.0.1 --port 4175 --strictPort | run | yes | pass | Direct Vite entry for same configured command, HTTP 200 and React root; baseline-run.txt; not a mounted-browser test |
+| npm audit --json | lint | yes | fail | Security audit exit 1: 24 findings (2 low,7 moderate,12 high,3 critical); not ESLint, classified lint as checker vocabulary has no audit kind |
+| npm audit --omit=dev --json | lint | yes | pass | exit 0, zero reported runtime dependency advisories; not proof of overall safety |
+
+All evidence is from new SIS runs. An exploratory standalone TypeScript compile omitted --strict and failed; it was not treated as the configured typecheck. The probe was recompiled successfully with --strict before recording results.
 
 ### 2.3 Baseline output
 
-The **real** output of the baseline test run (or of running the program, if there were no tests):
-
 ```text
-(paste here)
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ✓ src/campusAvailability.test.ts (22 tests) 6ms
+ ✓ src/booking.test.ts (21 tests) 6ms
+ ✓ src/explain.test.ts (17 tests) 10ms
+
+ Test Files  3 passed (3)
+      Tests  60 passed (60)
+   Start at  14:13:23
+   Duration  484ms (transform 217ms, setup 0ms, collect 288ms, tests 22ms, environment 1ms, prepare 513ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 ```
+
+Additional exact outputs: evidence/baseline-type.txt, baseline-lint.txt, baseline-build.txt, baseline-run.txt, baseline-audit.txt and baseline-audit-production.txt. No old worksheet output was reused.
 
 ### 2.4 Weaknesses and missing checks
 
-At least three. **Evidence:** a file and line, or a command and its output. **Kind:** `fact` (you saw
-it) or `assumption` (not yet shown).
+Student selected the first three priorities in their own response: invalid now, corrupted bookings and missing CI; they also called for the missing README. The agent reproduced/inspected the following facts.
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Non-finite now can make the public numeric checker report available | src/lib/availabilityPolicy.ts:21–24 validates start/end but not now; baseline-probes.txt shows NaN now => true | fact |
+| 2 | Corrupt existing booking endpoints can silently disappear from conflict checks | src/lib/availabilityPolicy.ts:27–28; baseline-probes.txt shows NaN/reversed booking => true | fact |
+| 3 | No SIS-specific CI at the analysis checkpoint | baseline tree has no root workflow for sis-05/project; no automatic evidence gate on pushes | fact |
+| 4 | Baseline lacks a project README | git ls-tree baseline:sis-05/project contains no README.md; added only after freeze | fact |
+| 5 | Different clock parsers may be confused by future maintainers | validation.ts:10 strict HH:MM; lib/availability.ts:64 trimmed H:MM; explain.ts:37 allows24:00 endpoint; no current UI regression demonstrated | assumption |
+
+The first two are API robustness defects, not demonstrated current UI attacks: current form parsing and frozen fixtures block these values. No reservation write exists.
 
 ### 2.5 Acceptance criteria
 
-Three to five things that must still be true after every change, and how you check each one.
-
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | Valid numeric requests obey same-day interval, future start and at most120-minute duration | Existing booking.test.ts; campusAvailability.test.ts T4–T6 and boundary cases |
+| AC2 | Blocked and overlapping requests are unavailable; touching endpoints is available | Existing booking.test.ts; campusAvailability.test.ts T2/T3/T7 |
+| AC3 | Checking does not mutate rooms/bookings or create a reservation | Existing AC5 tests and T8 unchanged fixture test |
+| AC4 | Form validation reports invalid_time for malformed clocks/noninteger or nonpositive duration and returns clear text | campusAvailability.test.ts SC6 cases; outputs in src/App.tsx are React text |
+| AC5 | All60 baseline tests and valid-input public boolean/reason/legacy return shapes remain compatible | Full npm test plus existing adapter parity tests; typecheck/lint/build |
 
----
+The two new regressions add fail-closed behavior for invalid numeric API inputs; they do not change valid booking semantics or fictional fixtures.
 
 ## 3. Task 2 — agent instructions
 
@@ -85,51 +107,107 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | project/AGENTS.md |
+| Created or improved? | Improved inherited instructions after unchanged baseline; project README also created |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no, I pasted it — implementing agent manually read the file; the separate chat-only reviewer received relevant instructions inline, not an assumed automatic load |
+
+The new file adds findable headings, precise commands, explicit destructive/dependency prohibitions and recorded verification expectations. Human review before merge remains mandatory. Same task authorization covers editing these repository instructions, not production deployment or dependency upgrades.
 
 ### 3.2 What it covers
 
-Where each topic is in the file (the heading, or the line).
-
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | ## Purpose |
+| Architecture | ## Architecture |
+| Setup | ## Setup |
+| Safe commands | ## Safe commands; scripts exist in package.json |
+| Coding conventions | ## Coding conventions |
+| Test expectations | ## Test expectations |
+| Forbidden actions | ## Forbidden actions; secrets, production deploys, destructive commands, unreviewed dependency changes |
 
----
+Agent instructions are process rules, not OS isolation or verified GitHub branch protection. Such protection is not claimed.
 
 ## 4. Task 3 — a focused pattern decision
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+The maintainability concern is that time parsing is spread across project/src/validation.ts:10, src/lib/availability.ts:64 and src/explain.ts:37–45. A maintainer could incorrectly substitute one parser for another. The input contracts differ: exact HH:MM for the form, trimmed H:MM in the legacy adapter, and24:00 only as an explanation endpoint. This is an observed structural difference; actual regression from it is not demonstrated.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+An additional Adapter could unify entry points, while Strategy could choose interchangeable clock formats at runtime. Neither need is shown: src/campusAvailability.ts already adapts validated form data into a single pure policy. A universal parser would either broaden strict input acceptance or remove legitimate24:00 endpoint support. Keeping boundary-specific parsing documented is smaller than adding dispatch or another layer.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+The student chose: «Новый паттерн не нужен: оставить существующий Adapter». No refactoring is performed for the pattern task. Before and after are identical: App -> validation -> campusAvailability/booking adapter -> pure availabilityPolicy; the legacy availability adapter also calls that policy. This is a deliberate rejection of unnecessary abstraction. The later two validation patches are correctness mitigations, not additional pattern refactorings. Reconsider Strategy only if one caller genuinely needs selectable parsing policies.
 
 ### 4.4 The acceptance criteria still hold
 
-The real output of the same checks, run after the decision:
+All four checks were rerun after the documentation/pattern decision; source code was unchanged.
 
 ```text
-(paste here)
-```
+$ npm test
 
----
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ✓ src/campusAvailability.test.ts (22 tests) 5ms
+ ✓ src/booking.test.ts (21 tests) 6ms
+ ✓ src/explain.test.ts (17 tests) 11ms
+
+ Test Files  3 passed (3)
+      Tests  60 passed (60)
+   Start at  14:18:17
+   Duration  474ms (transform 229ms, setup 0ms, collect 297ms, tests 21ms, environment 1ms, prepare 220ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:  0.31 kB
+dist/assets/index-CWVDURS7.css   12.79 kB │ gzip:  3.36 kB
+dist/assets/index-Dqh2ORhg.js   147.56 kB │ gzip: 47.71 kB
+✓ built in 872ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+exit=0
+```
 
 ## 5. Task 4 — read-only AI risk review
 

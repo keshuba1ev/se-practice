@@ -1,0 +1,10 @@
+ M sis-05/project/AGENTS.md
+?? sis-05/evidence/baseline-audit-production.txt
+?? sis-05/evidence/baseline-audit.txt
+?? sis-05/evidence/baseline-build.txt
+?? sis-05/evidence/baseline-lint.txt
+?? sis-05/evidence/baseline-probes.txt
+?? sis-05/evidence/baseline-tests.txt
+?? sis-05/evidence/baseline-type.txt
+?? sis-05/evidence/review-before-hashes.json
+?? sis-05/project/README.md
