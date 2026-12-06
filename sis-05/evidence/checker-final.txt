@@ -1,0 +1,28 @@
+SIS #05 - repository customization, agent readiness and risk governance
+
+PASS   P1   project/: source files and a README                                                   24 source files, project/README.md
+PASS   P2   project/ is clean: no .env, dependencies, nested .git or keys; under 10 MB            clean
+PASS   P3   project/AGENTS.md or CLAUDE.md exists                                                 project/AGENTS.md
+PASS   P4   AGENTS.md covers the seven topics                                                     seven topics under headings
+PASS   P5   AGENTS.md forbids secrets, deployment, destructive commands, unreviewed dependencies  the four forbidden actions are stated
+PASS   P6   project/ has at least one test file                                                   5 test file(s), e.g. project/src/booking.test.ts
+PASS   R1   report 2.3: the baseline output                                                       baseline output pasted
+PASS   R2   report 8.3: the final output                                                          final output pasted
+PASS   L1   report 1: project, stack, origin, baseline commit, assistant, model                   setup recorded
+PASS   L2   report 2.1-2.2: the repository map and 3+ commands with results                       map filled, 7 commands
+PASS   L3   report 2.4: 3+ weaknesses with evidence, fact or assumption                           5 weaknesses with evidence
+PASS   L4   report 2.5: 3-5 acceptance criteria with how each is checked                          5 acceptance criteria
+PASS   L5   report 3: the file, how the assistant reads it, where each topic is                   file, loading, seven topics located
+PASS   L6   report 4: the problem, the pattern, the decision, the checks after                    problem, pattern, not warranted, checks after
+PASS   L7   report 5: read-only, the prompt, the answer, 5+ findings in 3+ categories             read-only, prompt, answer, 6 findings in 4 categories
+PASS   L8   report 6: 5+ risks, 2 confirmed, scores = L x I; the top two                          5 risks, 3 confirmed, 4 categories, top two R1, R2
+PASS   L9   report 7: eleven audit rows; the level by the 80% rule; gaps                          eleven rows, Level 2, gaps named
+PASS   L10  report 8.1-8.2, 8.4: two confirmed risks mitigated, diffs, residual scores            R1 and R2 mitigated, scores revised
+PASS   L11  report 8.3: what was not run                                                          tests not run listed
+PASS   L12  report 9.1: the eight safeguards                                                      eight safeguards
+PASS   L13  report 9.2: the decision, 80-150 words, two risk IDs                                  NO-GO, 110 words, R1, R2, R3, R4
+PASS   L14  report 10: the reflection, 200-300 words                                              209 words
+PASS   L15  report 11: 3+ complete AI exchanges                                                   3 complete exchanges
+------------------------------------------------------------------------------
+SUMMARY pass=23 fail=0 error=0   (23 checks)
+Files and shape are clean. Whether your risks and decisions are right is the grader's reading, not this.

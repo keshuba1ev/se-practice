@@ -4,8 +4,7 @@
 **Group:** 16:00–19:00; no group code supplied
 **Date:** 2026-12-06
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+Prepared with disclosed technical assistance. The student supplied project judgments, revised release decision and reflection; the implementing agent executed commands and formatted the report. No unaided report authorship or independent student rerun is inferred.
 
 ---
 
@@ -334,7 +333,7 @@ R3 is also confirmed6. The student explicitly prioritised reproducible business-
 
 ### 7.1 The rows
 
-Audit snapshot before the two patches. A later CI addition is identified separately; do not claim a configured workflow is successful before its actual run.
+Audit snapshot before the two patches. A later CI addition is identified separately; the frozen rows below describe the audit checkpoint, not an inflated final level.
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
@@ -354,7 +353,9 @@ Audit snapshot before the two patches. A later CI addition is identified separat
 
 **Level:** 2
 
-Level1:4/4=100%; Level2:3/3=100%; Level3:2/4=50%, so80% is not met. With four rows,80% requires4/4, not3/4. Lower levels are reached first. Adding successful CI later raises Level3 to3/4=75%, still Level2.
+Level1:4/4=100%; Level2:3/3=100%; Level3:2/4=50%, so80% is not met. With four rows,80% requires4/4, not3/4. Lower levels are reached first. Successful SIS CI run47633704077 (push at76159e6) raises Level3 to3/4=75%, still Level2. The refined source passed run47633968994 at0b706b7:80/80 plus types/lint/build. See evidence/ci-refined-head.txt and https://github.com/keshuba1ev/se-practice/actions/runs/47633968994 .
+
+CI evidence: https://github.com/keshuba1ev/se-practice/actions/runs/47633704077 . Root .github/workflows/sis05-checks.yml runs tests/types/lint/build on every sis-05 push and relevant PR; audits are retained as explicit known-risk evidence, not an approval to release.
 
 **Missing evidence for the next level:**
 - 3a at snapshot: actual SIS CI checks on every push; later evidence is recorded after execution.
@@ -364,64 +365,715 @@ Level1:4/4=100%; Level2:3/3=100%; Level3:2/4=50%, so80% is not met. With four ro
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+Added finite and within-day validation for now in the existing policy's first two guards. No separate module, integer restriction, parser unification or dependency change. The implementing agent reviewed the full diff (evidence/R1-diff.patch); independent student full-file review is not inferred. A new fractional-minute prohibition was rejected because no numeric-API precondition established it. Valid midnight and fractional now are explicitly preserved. Correction is isolated in commit184ce8a.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+$ npm test -- src/risk-R1.test.ts
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/risk-R1.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ❯ src/risk-R1.test.ts (7 tests | 6 failed) 13ms
+   × R1 current-time boundary > R1 rejects invalid now=NaN through both numeric APIs 8ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=Infinity through both numeric APIs 1ms
+     → expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=-Infinity through both numeric APIs 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=-1 through both numeric APIs 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 rejects invalid now=1440 through both numeric APIs 1ms
+     → expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+   × R1 current-time boundary > R1 legacy adapter cannot return available for unknown current time 1ms
+     → expected true to be false // Object.is equality
+   ✓ R1 current-time boundary > R1 preserves valid midnight and fractional numeric contract 0ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  14:24:32
+   Duration  424ms (transform 52ms, setup 0ms, collect 51ms, tests 13ms, environment 0ms, prepare 214ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=NaN through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=-Infinity through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=-1 through both numeric APIs
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "invalid-interval",
++   "ok": true,
+  }
+
+ ❯ src/risk-R1.test.ts:9:49
+      7|   for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
+      8|     it(`R1 rejects invalid now=${String(now)} through both numeric API…
+      9|       expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, r…
+       |                                                 ^
+     10|       expect(canBook({ ...base, now })).toBe(false);
+     11|       expect(availabilityReason({ ...base, now })).toBe('invalid_time'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=Infinity through both numeric APIs
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 rejects invalid now=1440 through both numeric APIs
+AssertionError: expected { ok: false, reason: 'past-start' } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "reason": "invalid-interval",
++   "reason": "past-start",
+  }
+
+ ❯ src/risk-R1.test.ts:9:49
+      7|   for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
+      8|     it(`R1 rejects invalid now=${String(now)} through both numeric API…
+      9|       expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, r…
+       |                                                 ^
+     10|       expect(canBook({ ...base, now })).toBe(false);
+     11|       expect(availabilityReason({ ...base, now })).toBe('invalid_time'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/risk-R1.test.ts > R1 current-time boundary > R1 legacy adapter cannot return available for unknown current time
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/risk-R1.test.ts:17:23
+     15|     const result = checkAvailability({ roomId: 'r1', start: 690, end: …
+     16|       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity…
+     17|     expect(result.ok).toBe(false);
+       |                       ^
+     18|   });
+     19|   it('R1 preserves valid midnight and fractional numeric contract', ()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+exit=1
 ```
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 17e03af..8af3c88 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -18,8 +18,8 @@ export type AvailabilityEvaluation =
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest): AvailabilityEvaluation {
+-  if (!Number.isFinite(start) || !Number.isFinite(end)) return { ok: false, reason: 'invalid-interval' };
+-  if (start < 0 || end > 1440) return { ok: false, reason: 'invalid-interval' };
++  if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(now)) return { ok: false, reason: 'invalid-interval' };
++  if (start < 0 || end > 1440 || now < 0 || now >= 1440) return { ok: false, reason: 'invalid-interval' };
+   if (start >= end) return { ok: false, reason: 'reversed-interval' };
+   if (start <= now) return { ok: false, reason: 'past-start' };
+   if (end - start > 120) return { ok: false, reason: 'too-long' };
+diff --git a/sis-05/project/src/risk-R1.test.ts b/sis-05/project/src/risk-R1.test.ts
+new file mode 100644
+index 0000000..776b3c9
+--- /dev/null
++++ b/sis-05/project/src/risk-R1.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import { availabilityReason, canBook } from './booking';
++import { evaluateBooking } from './lib/availabilityPolicy';
++import { checkAvailability } from './lib/availability';
++const base = { start: 690, end: 750, now: 540, blocked: false, bookings: [] };
++describe('R1 current-time boundary', () => {
++  for (const now of [NaN, Infinity, -Infinity, -1, 1440]) {
++    it(`R1 rejects invalid now=${String(now)} through both numeric APIs`, () => {
++      expect(evaluateBooking({ ...base, now })).toEqual({ ok: false, reason: 'invalid-interval' });
++      expect(canBook({ ...base, now })).toBe(false);
++      expect(availabilityReason({ ...base, now })).toBe('invalid_time');
++    });
++  }
++  it('R1 legacy adapter cannot return available for unknown current time', () => {
++    const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: NaN },
++      [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }], []);
++    expect(result.ok).toBe(false);
++  });
++  it('R1 preserves valid midnight and fractional numeric contract', () => {
++    expect(canBook({ ...base, now: 0 })).toBe(true);
++    expect(canBook({ ...base, now: 540.5 })).toBe(true);
++  });
++});
 ```
+
+After patch, the full suite passed67/67, then types/lint/build exited0; exact output in evidence/R1-green.txt.
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+Added a complete-list guard after request/blocked checks and before selecting overlap. Every stored interval must have finite endpoints, start>=0, end<=1440 and start<end. Invalid data returns a distinct invalid-bookings reason; booking.ts maps it to the existing public invalid_time code, and the legacy adapter explains that schedule data is invalid. Rejected silent swapping, clipping, skipping records, a sort/mutation, and dependency upgrades. The implementing agent reviewed evidence/R2-diff.patch. Fail-closed can block an otherwise usable list because of one corrupt record; that explicit integrity trade-off is preferable to false availability. Correction is isolated in commitd53c655.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+$ npm test -- src/risk-R2.test.ts
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/risk-R2.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ❯ src/risk-R2.test.ts (12 tests | 10 failed) 16ms
+   × R2 existing-booking boundary > R2 rejects corrupt interval 0 without mutating data 8ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 1 without mutating data 1ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 2 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 3 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 4 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 5 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 6 without mutating data 0ms
+     → expected { ok: true } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 rejects corrupt interval 7 without mutating data 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 validates the entire list before choosing an overlap 1ms
+     → expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+   × R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback 1ms
+     → expected { ok: true, …(1) } to deeply equal { ok: false, …(2) }
+   ✓ R2 existing-booking boundary > R2 preserves request-error and blocked-room precedence 0ms
+   ✓ R2 existing-booking boundary > R2 accepts valid day endpoints and preserves touching/overlap decisions 0ms
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  14:28:50
+   Duration  433ms (transform 52ms, setup 0ms, collect 59ms, tests 16ms, environment 0ms, prepare 115ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 0 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 1 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 4 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 5 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 6 without mutating data
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "invalid-bookings",
++   "ok": true,
+  }
+
+ ❯ src/risk-R2.test.ts:17:54
+     15|       const bookings = Object.freeze([Object.freeze(booking)]);
+     16|       const before = structuredClone(bookings);
+     17|       expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: fal…
+       |                                                      ^
+     18|       expect(canBook({ ...base, bookings })).toBe(false);
+     19|       expect(availabilityReason({ ...base, bookings })).toBe('invalid_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 2 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 3 without mutating data
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 rejects corrupt interval 7 without mutating data
+AssertionError: expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
++   "booking": {
++     "end": 900,
++     "start": -Infinity,
++   },
+    "ok": false,
+-   "reason": "invalid-bookings",
++   "reason": "overlap",
+  }
+
+ ❯ src/risk-R2.test.ts:17:54
+     15|       const bookings = Object.freeze([Object.freeze(booking)]);
+     16|       const before = structuredClone(bookings);
+     17|       expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: fal…
+       |                                                      ^
+     18|       expect(canBook({ ...base, bookings })).toBe(false);
+     19|       expect(availabilityReason({ ...base, bookings })).toBe('invalid_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 validates the entire list before choosing an overlap
+AssertionError: expected { ok: false, reason: 'overlap', …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
++   "booking": {
++     "end": 730,
++     "start": 700,
++   },
+    "ok": false,
+-   "reason": "invalid-bookings",
++   "reason": "overlap",
+  }
+
+ ❯ src/risk-R2.test.ts:25:8
+     23|   it('R2 validates the entire list before choosing an overlap', () => {
+     24|     expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 73…
+     25|       .toEqual({ ok: false, reason: 'invalid-bookings' });
+       |        ^
+     26|   });
+     27|   it('R2 legacy adapter gives clear existing-data feedback', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "message": "Existing booking data is invalid. Availability cannot be determined.",
+-   "ok": false,
+-   "reason": "invalid-bookings",
++   "message": "Room A-101 is available from 11:30 to 12:30.",
++   "ok": true,
+  }
+
+ ❯ src/risk-R2.test.ts:31:20
+     29|       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity…
+     30|       [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fict…
+     31|     expect(result).toEqual({ ok: false, reason: 'invalid-bookings', me…
+       |                    ^
+     32|   });
+     33|   it('R2 preserves request-error and blocked-room precedence', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+
+exit=1
 ```
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/src/booking.ts b/sis-05/project/src/booking.ts
+index 0df3e9a..b7b199d 100644
+--- a/sis-05/project/src/booking.ts
++++ b/sis-05/project/src/booking.ts
+@@ -14,6 +14,7 @@ export function availabilityReason(request: BookingRequest): AvailabilityReason
+   if (result.ok) return 'available';
+   switch (result.reason) {
+     case 'invalid-interval':
++    case 'invalid-bookings':
+     case 'reversed-interval': return 'invalid_time';
+     case 'past-start': return 'past_time';
+     case 'too-long': return 'too_long';
+diff --git a/sis-05/project/src/lib/availability.ts b/sis-05/project/src/lib/availability.ts
+index 81082e7..29d24c4 100644
+--- a/sis-05/project/src/lib/availability.ts
++++ b/sis-05/project/src/lib/availability.ts
+@@ -27,6 +27,8 @@ export function checkAvailability(
+         return fail('invalid-interval', Number.isFinite(start) && Number.isFinite(end)
+           ? 'Times must fall within the same day (00:00 to 24:00).'
+           : 'Please enter valid start and end times.');
++      case 'invalid-bookings':
++        return fail('invalid-bookings', 'Existing booking data is invalid. Availability cannot be determined.');
+       case 'reversed-interval':
+         return fail('reversed-interval', 'End time must be after the start time.');
+       case 'past-start':
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 8af3c88..51ea303 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -13,7 +13,7 @@ export interface BookingRequest {
+ 
+ export type AvailabilityEvaluation =
+   | { ok: true }
+-  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' }
++  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' | 'invalid-bookings' }
+   | { ok: false; reason: 'overlap'; booking: BookingInterval };
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+@@ -24,6 +24,11 @@ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingR
+   if (start <= now) return { ok: false, reason: 'past-start' };
+   if (end - start > 120) return { ok: false, reason: 'too-long' };
+   if (blocked) return { ok: false, reason: 'room-blocked' };
++  // Reject corrupt schedule data before selecting any overlap; never silently skip or repair it.
++  if (bookings.some(booking => !Number.isFinite(booking.start) || !Number.isFinite(booking.end)
++    || booking.start < 0 || booking.end > 1440 || booking.start >= booking.end)) {
++    return { ok: false, reason: 'invalid-bookings' };
++  }
+   for (const booking of bookings) {
+     if (start < booking.end && booking.start < end) return { ok: false, reason: 'overlap', booking };
+   }
+diff --git a/sis-05/project/src/risk-R2.test.ts b/sis-05/project/src/risk-R2.test.ts
+new file mode 100644
+index 0000000..4a7f877
+--- /dev/null
++++ b/sis-05/project/src/risk-R2.test.ts
+@@ -0,0 +1,43 @@
++import { describe, expect, it } from 'vitest';
++import { availabilityReason, canBook } from './booking';
++import { checkAvailability } from './lib/availability';
++import { evaluateBooking } from './lib/availabilityPolicy';
++const base = { start: 690, end: 750, now: 540, blocked: false };
++const badIntervals = [
++  { start: NaN, end: 900 }, { start: 720, end: NaN },
++  { start: -Infinity, end: 900 }, { start: 720, end: Infinity },
++  { start: -1, end: 600 }, { start: 840, end: 1441 },
++  { start: 800, end: 700 }, { start: 720, end: 720 },
++];
++describe('R2 existing-booking boundary', () => {
++  for (const [index, booking] of badIntervals.entries()) {
++    it(`R2 rejects corrupt interval ${index} without mutating data`, () => {
++      const bookings = Object.freeze([Object.freeze(booking)]);
++      const before = structuredClone(bookings);
++      expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: false, reason: 'invalid-bookings' });
++      expect(canBook({ ...base, bookings })).toBe(false);
++      expect(availabilityReason({ ...base, bookings })).toBe('invalid_time');
++      expect(bookings).toEqual(before);
++    });
++  }
++  it('R2 validates the entire list before choosing an overlap', () => {
++    expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 730 }, { start: NaN, end: 900 }] }))
++      .toEqual({ ok: false, reason: 'invalid-bookings' });
++  });
++  it('R2 legacy adapter gives clear existing-data feedback', () => {
++    const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: 540 },
++      [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }],
++      [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fictional fixture' }]);
++    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', message: 'Existing booking data is invalid. Availability cannot be determined.' });
++  });
++  it('R2 preserves request-error and blocked-room precedence', () => {
++    expect(evaluateBooking({ ...base, now: NaN, bookings: badIntervals })).toEqual({ ok: false, reason: 'invalid-interval' });
++    expect(evaluateBooking({ ...base, now: 700, bookings: badIntervals })).toEqual({ ok: false, reason: 'past-start' });
++    expect(evaluateBooking({ ...base, blocked: true, bookings: badIntervals })).toEqual({ ok: false, reason: 'room-blocked' });
++  });
++  it('R2 accepts valid day endpoints and preserves touching/overlap decisions', () => {
++    expect(canBook({ ...base, bookings: [{ start: 0, end: 600 }, { start: 840, end: 1440 }] })).toBe(true);
++    expect(canBook({ ...base, start: 780, end: 840, bookings: [{ start: 840, end: 900 }] })).toBe(true);
++    expect(availabilityReason({ ...base, bookings: [{ start: 700, end: 720 }] })).toBe('overlap');
++  });
++});
 ```
 
-### 8.3 The final checks
+The final suite includes whole-list ordering, clear legacy feedback, no mutation, valid day boundaries and error-priority controls. Ten red tests became green; two control tests were green before and after.
 
-The real output of the final test run (and any other check you ran):
+
+The student requested a refinement: a separate «нужна проверка данных» status, not ordinary Unavailable for corrupted records. Added `status: needs_review` to the invalid-bookings policy variant and the detailed legacy result; boolean canBook still returns false for safety. Public valid-input shapes and the current immutable-fixture UI are unchanged. The low-level availabilityReason remains the existing invalid_time code; consumers needing the distinction use the detailed result. No bit record is silently skipped or repaired.
+
+New status regression before this refinement:
 
 ```text
-(paste here)
+$ npm test -- src/risk-R2.test.ts
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/risk-R2.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ❯ src/risk-R2.test.ts (13 tests | 2 failed) 15ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 0 without mutating data 2ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 1 without mutating data 1ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 2 without mutating data 0ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 3 without mutating data 0ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 4 without mutating data 0ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 5 without mutating data 1ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 6 without mutating data 0ms
+   ✓ R2 existing-booking boundary > R2 rejects corrupt interval 7 without mutating data 0ms
+   ✓ R2 existing-booking boundary > R2 validates the entire list before choosing an overlap 0ms
+   × R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback 8ms
+     → expected { ok: false, …(2) } to deeply equal { ok: false, …(3) }
+   × R2 existing-booking boundary > R2 exposes a distinct data-review state from the shared policy 1ms
+     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }
+   ✓ R2 existing-booking boundary > R2 preserves request-error and blocked-room precedence 0ms
+   ✓ R2 existing-booking boundary > R2 accepts valid day endpoints and preserves touching/overlap decisions 0ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  14:34:19
+   Duration  571ms (transform 62ms, setup 0ms, collect 64ms, tests 15ms, environment 0ms, prepare 206ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 legacy adapter gives clear existing-data feedback
+AssertionError: expected { ok: false, …(2) } to deeply equal { ok: false, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "message": "Needs data review: existing booking data is invalid.",
++   "message": "Existing booking data is invalid. Availability cannot be determined.",
+    "ok": false,
+    "reason": "invalid-bookings",
+-   "status": "needs_review",
+  }
+
+ ❯ src/risk-R2.test.ts:31:20
+     29|       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity…
+     30|       [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fict…
+     31|     expect(result).toEqual({ ok: false, reason: 'invalid-bookings', st…
+       |                    ^
+     32|   });
+     33|   it('R2 exposes a distinct data-review state from the shared policy',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/risk-R2.test.ts > R2 existing-booking boundary > R2 exposes a distinct data-review state from the shared policy
+AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+    "reason": "invalid-bookings",
+-   "status": "needs_review",
+  }
+
+ ❯ src/risk-R2.test.ts:35:8
+     33|   it('R2 exposes a distinct data-review state from the shared policy',…
+     34|     expect(evaluateBooking({ ...base, bookings: [{ start: NaN, end: 90…
+     35|       .toEqual({ ok: false, reason: 'invalid-bookings', status: 'needs…
+       |        ^
+     36|   });
+     37|   it('R2 preserves request-error and blocked-room precedence', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+exit=1
+```
+
+Reviewed refinement diff:
+
+```diff
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index 70d6e2c..cd0a383 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -34,3 +34,7 @@ Room A-101, B1 10:00–11:00, B2 14:00–15:00, explicit now 09:00. Start 11:30
+ ## Safety and verification
+ 
+ Read AGENTS.md first. Dependency versions are locked, not necessarily safe: `npm audit` reports inherited development-tool advisories; an audit failure must be disclosed, never automatically fixed. The fresh production-only audit has no reported advisories, which is not proof of absence of all vulnerabilities. No production release is authorized. Changes require tests, typecheck, lint, build and human diff review before merge.
++
++## Data-review state
++
++For corrupt stored intervals the detailed policy and legacy checkAvailability API return status `needs_review` with reason `invalid-bookings`. This is a data integrity error, not a claim that the room is normally occupied. No record is silently skipped, swapped or clipped. Boolean canBook still returns false to fail closed; its simple return shape cannot represent uncertainty. Consumers needing the distinction must use the detailed result. The current UI's immutable fixtures are valid and do not create this state.
+diff --git a/sis-05/project/src/lib/availability.ts b/sis-05/project/src/lib/availability.ts
+index 29d24c4..07f28fa 100644
+--- a/sis-05/project/src/lib/availability.ts
++++ b/sis-05/project/src/lib/availability.ts
+@@ -28,7 +28,8 @@ export function checkAvailability(
+           ? 'Times must fall within the same day (00:00 to 24:00).'
+           : 'Please enter valid start and end times.');
+       case 'invalid-bookings':
+-        return fail('invalid-bookings', 'Existing booking data is invalid. Availability cannot be determined.');
++        return { ok: false, reason: 'invalid-bookings', status: 'needs_review',
++          message: 'Needs data review: existing booking data is invalid.' };
+       case 'reversed-interval':
+         return fail('reversed-interval', 'End time must be after the start time.');
+       case 'past-start':
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 51ea303..c7bbbe9 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -13,8 +13,9 @@ export interface BookingRequest {
+ 
+ export type AvailabilityEvaluation =
+   | { ok: true }
+-  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' | 'invalid-bookings' }
+-  | { ok: false; reason: 'overlap'; booking: BookingInterval };
++  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' }
++  | { ok: false; reason: 'overlap'; booking: BookingInterval }
++  | { ok: false; reason: 'invalid-bookings'; status: 'needs_review' };
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest): AvailabilityEvaluation {
+@@ -27,7 +28,7 @@ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingR
+   // Reject corrupt schedule data before selecting any overlap; never silently skip or repair it.
+   if (bookings.some(booking => !Number.isFinite(booking.start) || !Number.isFinite(booking.end)
+     || booking.start < 0 || booking.end > 1440 || booking.start >= booking.end)) {
+-    return { ok: false, reason: 'invalid-bookings' };
++    return { ok: false, reason: 'invalid-bookings', status: 'needs_review' };
+   }
+   for (const booking of bookings) {
+     if (start < booking.end && booking.start < end) return { ok: false, reason: 'overlap', booking };
+diff --git a/sis-05/project/src/lib/types.ts b/sis-05/project/src/lib/types.ts
+index f4e7e9b..362f061 100644
+--- a/sis-05/project/src/lib/types.ts
++++ b/sis-05/project/src/lib/types.ts
+@@ -16,7 +16,7 @@ export interface Booking {
+ 
+ export type Decision =
+   | { ok: true; message: string }
+-  | { ok: false; reason: string; message: string };
++  | { ok: false; reason: string; message: string; status?: 'needs_review' };
+ 
+ export interface CheckInput {
+   roomId: string;
+diff --git a/sis-05/project/src/risk-R2.test.ts b/sis-05/project/src/risk-R2.test.ts
+index 4a7f877..f460f7c 100644
+--- a/sis-05/project/src/risk-R2.test.ts
++++ b/sis-05/project/src/risk-R2.test.ts
+@@ -14,7 +14,7 @@ describe('R2 existing-booking boundary', () => {
+     it(`R2 rejects corrupt interval ${index} without mutating data`, () => {
+       const bookings = Object.freeze([Object.freeze(booking)]);
+       const before = structuredClone(bookings);
+-      expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: false, reason: 'invalid-bookings' });
++      expect(evaluateBooking({ ...base, bookings })).toMatchObject({ ok: false, reason: 'invalid-bookings' });
+       expect(canBook({ ...base, bookings })).toBe(false);
+       expect(availabilityReason({ ...base, bookings })).toBe('invalid_time');
+       expect(bookings).toEqual(before);
+@@ -22,13 +22,17 @@ describe('R2 existing-booking boundary', () => {
+   }
+   it('R2 validates the entire list before choosing an overlap', () => {
+     expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 730 }, { start: NaN, end: 900 }] }))
+-      .toEqual({ ok: false, reason: 'invalid-bookings' });
++      .toMatchObject({ ok: false, reason: 'invalid-bookings' });
+   });
+   it('R2 legacy adapter gives clear existing-data feedback', () => {
+     const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: 540 },
+       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }],
+       [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fictional fixture' }]);
+-    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', message: 'Existing booking data is invalid. Availability cannot be determined.' });
++    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', status: 'needs_review', message: 'Needs data review: existing booking data is invalid.' });
++  });
++  it('R2 exposes a distinct data-review state from the shared policy', () => {
++    expect(evaluateBooking({ ...base, bookings: [{ start: NaN, end: 900 }] }))
++      .toEqual({ ok: false, reason: 'invalid-bookings', status: 'needs_review' });
+   });
+   it('R2 preserves request-error and blocked-room precedence', () => {
+     expect(evaluateBooking({ ...base, now: NaN, bookings: badIntervals })).toEqual({ ok: false, reason: 'invalid-interval' });
+```
+
+Both status regressions became green; final total is80/80. Original R2 mitigation is d53c655; the user-requested refinement is0b706b7. The student reported reading the R1/R2 diffs in their reflection. The implementing agent separately inspected both diffs; this does not imply the student independently executed tests.
+### 8.3 The final checks
+
+The final application check output below is an exact fresh run after both fixes; no original test file or dependency manifest changed. Audits were rerun separately: all dependencies24 findings/exit1, omit-dev0/exit0. They remain security evidence, not a green release gate.
+
+```text
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/sis05-work/sis-05/project
+
+ ✓ src/risk-R1.test.ts (7 tests) 5ms
+ ✓ src/campusAvailability.test.ts (22 tests) 7ms
+ ✓ src/risk-R2.test.ts (13 tests) 8ms
+ ✓ src/booking.test.ts (21 tests) 9ms
+ ✓ src/explain.test.ts (17 tests) 13ms
+
+ Test Files  5 passed (5)
+      Tests  80 passed (80)
+   Start at  14:34:36
+   Duration  510ms (transform 325ms, setup 0ms, collect 529ms, tests 41ms, environment 1ms, prepare 578ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+exit=0
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:  0.31 kB
+dist/assets/index-CWVDURS7.css   12.79 kB │ gzip:  3.36 kB
+dist/assets/index-CpspxzEl.js   147.78 kB │ gzip: 47.78 kB
+✓ built in 955ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+exit=0
 ```
 
 Tests and checks I did not run, and why:
 
-<!-- Write below this line. "None" only if it is true. -->
+- No new mounted-browser or visual UI test: UI files/fixtures are unchanged and these fixes target the numeric API; HTTP baseline smoke is not presented as a visual check. AGENTS marks browser smoke desirable for policy-only changes, not mandatory.
+- No exploit, penetration test, external deployment, real timetable or live-user test: out of scope and forbidden.
+- No remediation/upgrade verification for all24 dependency findings: dependency edits need a separately reviewed patch; R3 remains6.
+- No GitHub branch-protection enforcement test: only the AGENTS human gate is evidenced.
+- No concurrency, hostile Proxy/getter or arbitrary JavaScript caller-shape suite: the numeric API is typed and the new guards cover identified scalar/interval failures; runtime schema validation of every object shape is not claimed.
+- No OS-enforced reviewer tool isolation: review was chat-only by explicit instruction, with no tool calls and matching hashes/status.
 
 ### 8.4 Updated scores and what remains
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R1 | 2 | 3 | 6 | 1 | 3 | 3 | Seven R1 cases; six initially fail; after finite/range guards all pass, plus full80 final tests |
+| R2 | 2 | 3 | 6 | 1 | 3 | 3 | Thirteen final R2 cases; ten initially failed, then two status requirements failed before refinement; list-wide guard and adapter feedback pass with frozen-input and order controls |
+| R4 | 2 | 3 | 6 | 1 | 3 | 3 | Additional governance improvement: workflow checks every sis-05 push; real refined-head CI run47633968994 passed. No separate R4 red test: this verifies previously missing automation, not an executable pre-existing workflow |
 
 **Remaining limitations and trade-offs:**
 
-<!-- Write below this line -->
-
----
+Impact is unchanged: a future false-availability defect would still be serious. Lower likelihood is an evidence-based judgment bounded by targeted tests, not proof of correctness for every caller shape. R3 remains confirmed6: packages are still vulnerable, despite production-only audit0. R4 was plausible6 in the frozen register and is provisionally reduced to3 after successful CI; this addresses missing automation, not proven protected merge enforcement. It is additional governance support, not a substitute for the two mandatory R1/R2 red-green mitigations. R5 remains plausible2. The student chose NO-GO for production after reconsidering dependency exposure. No silent data repair or dependency churn was introduced.
 
 ## 9. Tasks 8–9 — background-agent safeguards and the release decision
 
@@ -429,42 +1081,33 @@ Tests and checks I did not run, and why:
 
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | Hypothetical agent adds one regression for malformed stored intervals, without changing policy behavior or any dependency; not an agent actually scheduled |
+| Isolation (branch or worktree) | Separate sis05-agent-regression branch/worktree from the reviewed head; never main or the graded PR branch directly |
+| Allowed files | project/src/risk-R2.test.ts and evidence for that single test; policy/fixtures/package files read-only unless a new task is approved |
+| Commands | npm test -- src/risk-R2.test.ts, then npm test/typecheck/lint/build; no network task except reviewed locked setup; capture stdout/stderr/exits |
+| Time limit | Stop after20 minutes or two failed attempts; preserve branch/diff/logs and report uncertainty, never weaken assertions |
+| Prohibited operations | No secrets, personal data, production deploys, public servers, destructive commands, dependency edits, force-push, merge or deletion |
+| Required artifacts | Change summary, exact diff, failed-before evidence when applicable, complete test logs, build/type/lint result, risk notes and skipped-check list |
+| Human approval, failure and rollback | Student reviews diff, outputs and limits before merge; if checks fail do not merge or deploy. Retain isolated branch for diagnosis; abandon unmerged changes as rollback, preserving main and user edits |
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
-
-<!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
-     Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
-     risk IDs. -->
+**Decision:** NO-GO
 
 <!-- Write your justification below this line -->
 
----
+I choose NO-GO for production. R1 and R2 now fail closed under the identified invalid inputs: their regressions failed before the patches and the final suite passes80/80, with typecheck, lint and build successful. R3 remains confirmed6 because24 development-tool findings have not been fully triaged or patched; production-only audit0 does not prove toolchain safety, and a Vite advisory includes localhost exposure. The readiness audit reaches Level2, not3, because security-safeguard evidence is incomplete. R4 automation is verified by the CI runs linked in §7.2; human merge approval still matters. Only isolated fictional coursework verification is permitted. Owner: student maintainer; require dependency exposure/upgrade review and rerun checks before reconsidering release.
 
 ## 10. AI reflection
 
-<!-- 200-300 words, in your own words, without the assistant. Answer all four:
-     1. Which assistant and model did you use, and what context did it receive?
-     2. One useful AI suggestion, and one inaccurate, weak or unverified one.
-     3. What did you personally check, and how did the tests change your decisions?
-     4. Did AGENTS.md improve the process? What should improve next?
-     Worthless: "The AI was very helpful and saved me a lot of time."
-     Worth everything: "Claude (claude-sonnet-5-5) got the README, AGENTS.md and the diff. Its R1,
-     eval on the shares field, was right: test_R1 failed before the fix. Its claim that the tests
-     were flaky was unsupported: ten runs, ten passes." -->
+<!-- Student-authored text provided after factual clarification; only AGENTS.md link formatting corrected. Original in evidence/reflection-student.txt. No independent verification of personal-reading statements is claimed. -->
 
 <!-- Write your reflection below this line -->
 
----
+В работе над SIS 05 использовался инструмент Codex (точная версия в интерфейсе не показана). В качестве контекста он получил текущую кодовую базу, список выявленных ранее рисков и инструкции из файла `AGENTS.md`.
+Самым полезным советом от модели стала идея усилить валидацию входных данных прямо внутри существующего модуля бронирования, не усложняя архитектуру. А вот предложение внедрить новый паттерн проектирования и жёстко запретить дробные минуты мы отклонили: оно не подтверждалось реальными требованиями и могло сломать текущую логику.
+Запуски тестов и повторный аудит безопасности для SIS выполнял AI-агент, поэтому я не приписываю эти действия себе. Лично я изучил конкретные диффы по исправлению R1 и R2, а также свежий отчёт security advisory по пакетам. Цикл red/green наглядно показал ценность строгих проверок: на этапе red по R1 упало 6 тестов, по R2 — 10, после чего код удалось довести до зелёного статуса (итоговое число тестов пока не фиксирую, так как логика R2 ещё может дорабатываться). Кроме того, после изучения нового advisory я пересмотрел оценку R3: нулевой production-only аудит не гарантирует безопасность инструментов сборки, поэтому оставил риск на уровне R3=6 и зафиксировал статус NO-GO до устранения уязвимостей.
+Файл AGENTS.md заметно помог удержать агента в рамках нужных файлов и правил проекта. Дальше я планирую довести до конца настройку CI и закрыть вопросы по dev-зависимостям.
 
 ## 11. AI evidence appendix
 
@@ -474,42 +1117,42 @@ At least **three** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Separately authorized Codex chat-only reviewer;2026-12-06 |
+| Exact model | not displayed; same inherited model family, no different-model claim |
+| Prompt (summary) | No tools/writes/commands/delegation; examine pasted policy, public adapters, validation, AGENTS rules and clearly attributed baseline evidence; propose5+ findings in3+ categories. Exact prompt in evidence/review-prompt.txt; prompt was AI-assisted, not claimed as student's unaided writing |
+| Output I used | Six candidate findings, source/verification steps and UI-reachability limits; raw answer pasted in§5.1 and evidence/review-answer.txt |
+| Problems I found in it | Source acceptance of fractional minutes does not by itself establish a defect; audit counts do not demonstrate exploitability; missing CI is not an observed future omission |
+| Changes I made | Verified scalar/booking probes, treated fractional defect as unsupported, parser confusion/CI omission as plausible; tied confirmed R1/R2 chosen with student's judgment |
+| How I verified it | Strict-compiled fresh probes, new audit/omit-dev audit, actual advisory inspection; initial reviewer file hashes/status unchanged. Student reports personal diff/advisory reading, not command execution |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Same chat-only Codex reviewer follow-up;2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Review student's no-pattern decision; compare Strategy/additional Adapter against the three parser contracts; preserve current call graph; no tools or invented runs. Exact text: evidence/pattern-review-prompt.txt |
+| Output I used | Existing Adapter already isolates normalization; Strategy needs interchangeable selectable formats, extra Adapter needs a new boundary; not warranted now. Raw: evidence/pattern-review-answer.txt |
+| Problems I found in it | Suggested boundary checks were recommendations, not evidence of tests executed by reviewer; future extensibility remains speculative |
+| Changes I made | Kept structure unchanged, documented distinct parser contracts; no pattern refactoring. Student independently chose not to add a new pattern |
+| How I verified it | Opened actual parser lines, parser-probes.txt confirms differing formats; pattern-checks.txt records60 tests plus types/lint/build after documentation decision |
 
 ### 11.3 Exchange 3
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Same chat-only Codex reviewer mitigation follow-up;2026-12-06 |
+| Exact model | not displayed |
+| Prompt (summary) | Propose minimal R1/R2 guards and genuine red/green tests; no new fractional rule or dependency changes; discuss fail-closed tradeoff and a rejected change. Exact: evidence/mitigation-review-prompt.txt |
+| Output I used | Initial finite/day guard, entire-list validation before overlap, distinct invalid-bookings reason and clear legacy message; raw: evidence/mitigation-review-answer.txt |
+| Problems I found in it | Initial proposal did not expose the extra needs_review status later requested by the student. Reviewer did not execute tests; proposed outcome was not counted green |
+| Changes I made | R1 and R2 in separate commits; rejected silent data repair; added student's distinct data-review state in a follow-up, with additional red/green evidence |
+| How I verified it | R1:6 failed then67/67 full green; R2:10 failed then79/79 full green; refinement:2 failed then80/80 full green, plus types/lint/build and explicit diffs |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | Final checker/validator runs and declarations are recorded after execution. The first declaration run had D13 FAIL because row3c lacked a word boundary; corrected to row 3c, with failed output preserved in evidence/validator-first.txt. |
+
+Limitations remain disclosed: no hard reviewer sandbox, no complete independent student rerun, AI-assisted report/prompt formatting, no new mounted-browser test, no configured secret scanner, dependency advisories unresolved. Student-authored reflection was supplied after factual questions; only its accidental external AGENTS.md link was formatted as a filename. Structural check success does not certify authorship, comprehension, grade or production security.
