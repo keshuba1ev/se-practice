@@ -17,7 +17,7 @@ export default function App() {
       <div className="fields"><label htmlFor="start">Start time<input id="start" value={start} maxLength={80} placeholder="11:30" onChange={e => change(() => setStart(e.target.value))} /></label>
       <label htmlFor="duration">Duration (minutes)<input id="duration" value={duration} inputMode="numeric" maxLength={80} onChange={e => change(() => setDuration(e.target.value))} /></label>
       <label htmlFor="now">Current time<input id="now" value={now} maxLength={80} onChange={e => change(() => setNow(e.target.value))} /></label>
-      <label htmlFor="blocked">Room blocked<select id="blocked" value={blocked} onChange={e => change(() => setBlocked(e.target.value))}><option value="no">no</option><option value="yes">yes</option></select></label></div>
+      <label htmlFor="blocked">Room blocked<select aria-label="Room blocked" id="blocked" value={blocked} onChange={e => change(() => setBlocked(e.target.value))}><option value="no">no</option><option value="yes">yes</option></select></label></div>
       <button type="submit">Check availability <span aria-hidden="true">→</span></button>
       <p className="muted">Maximum 120 minutes. Touching an endpoint is allowed.</p>
     </form>

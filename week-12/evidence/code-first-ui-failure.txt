@@ -1,0 +1,52 @@
+ 30% of 2.3 MiB
+2026-12-06T08:41:34.1748392Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-06T08:41:34.1764975Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-06T08:41:34.1774444Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-06T08:41:34.1783939Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-06T08:41:34.1824755Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-06T08:41:34.1842295Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-06T08:41:34.1850017Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-06T08:41:34.2246501Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-06T08:41:34.2248896Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+2026-12-06T08:41:34.3731962Z |                                                                                |   0% of 104.3 MiB
+2026-12-06T08:41:34.4405897Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+2026-12-06T08:41:34.4844357Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+2026-12-06T08:41:34.5232130Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+2026-12-06T08:41:34.5657318Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+2026-12-06T08:41:34.6086245Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+2026-12-06T08:41:34.6519860Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+2026-12-06T08:41:34.6853557Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+2026-12-06T08:41:34.7348581Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+2026-12-06T08:41:34.7690963Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+2026-12-06T08:41:34.8143018Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+2026-12-06T08:41:36.2763598Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+2026-12-06T08:41:36.3265230Z ##[group]Run (cd week-12/app && node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/vite.log 2>&1) &
+2026-12-06T08:41:36.3265956Z [36;1m(cd week-12/app && node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/vite.log 2>&1) &[0m
+2026-12-06T08:41:36.3266429Z [36;1mnode week-12/evidence/capture-code.cjs[0m
+2026-12-06T08:41:36.3294927Z shell: /usr/bin/bash -e {0}
+2026-12-06T08:41:36.3295215Z ##[endgroup]
+2026-12-06T08:42:09.4326846Z locator.selectOption: Timeout 30000ms exceeded.
+2026-12-06T08:42:09.4327369Z Call log:
+2026-12-06T08:42:09.4327895Z   - waiting for getByLabel('Room blocked', { exact: true })
+2026-12-06T08:42:09.4328240Z 
+2026-12-06T08:42:09.4328598Z     at /home/runner/work/se-practice/se-practice/week-12/evidence/capture-code.cjs:23:60 {
+2026-12-06T08:42:09.4329138Z   name: 'TimeoutError'
+2026-12-06T08:42:09.4329464Z }
+2026-12-06T08:42:14.4445524Z ##[error]Process completed with exit code 1.
+2026-12-06T08:42:14.4558381Z Post job cleanup.
+2026-12-06T08:42:14.5283562Z [command]/usr/bin/git version
+2026-12-06T08:42:14.5313249Z git version 2.56.1
+2026-12-06T08:42:14.5337434Z Temporarily overriding HOME='/home/runner/work/_temp/367d4df6-27cb-4870-bd56-ebaa723d3605' before making global git config changes
+2026-12-06T08:42:14.5338613Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:42:14.5342787Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/se-practice/se-practice
+2026-12-06T08:42:14.5368161Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:42:14.5390869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T08:42:14.5546665Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:42:14.5573806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T08:42:14.5735805Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:42:14.5764021Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T08:42:14.6086078Z Cleaning up orphan processes
+2026-12-06T08:42:14.6325536Z Terminate orphan process: pid (3313) (bash)
+2026-12-06T08:42:14.6345059Z Terminate orphan process: pid (3315) (node)
+2026-12-06T08:42:14.6364191Z Terminate orphan process: pid (3330) (esbuild)
+2026-12-06T08:42:14.6406836Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
