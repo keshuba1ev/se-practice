@@ -1,0 +1,94 @@
+{
+  "note": "Instrumentation starts after preliminary instruction and connector discovery; no earlier duration is reconstructed. Exclusive phase intervals, including related tool/model wait. Shared report/comparison time excluded.",
+  "intervals": [
+    {
+      "build": "lowcode",
+      "phase": "setup",
+      "start_epoch": 1796545543.93275,
+      "start_utc": "2026-12-06T08:25:43Z",
+      "end_epoch": 1796545654.9692895,
+      "elapsed_seconds": 111.037
+    },
+    {
+      "build": "code",
+      "phase": "setup",
+      "start_epoch": 1796545654.9692895,
+      "start_utc": "2026-12-06T08:27:34Z",
+      "end_epoch": 1796545955.3329856,
+      "elapsed_seconds": 300.364
+    },
+    {
+      "build": "code",
+      "phase": "setup",
+      "start_epoch": 1796546111.6305382,
+      "start_utc": "2026-12-06T08:35:11Z",
+      "end_epoch": 1796546180.3460743,
+      "elapsed_seconds": 68.716
+    },
+    {
+      "build": "code",
+      "phase": "implementation",
+      "start_epoch": 1796546276.4708664,
+      "start_utc": "2026-12-06T08:37:56Z",
+      "end_epoch": 1796546357.2284083,
+      "elapsed_seconds": 80.758
+    },
+    {
+      "build": "code",
+      "phase": "testing",
+      "start_epoch": 1796546357.2284083,
+      "start_utc": "2026-12-06T08:39:17Z",
+      "end_epoch": 1796546433.2293828,
+      "elapsed_seconds": 76.001
+    },
+    {
+      "build": "lowcode",
+      "phase": "implementation",
+      "start_epoch": 1796546433.2293828,
+      "start_utc": "2026-12-06T08:40:33Z",
+      "end_epoch": 1796546878.740168,
+      "elapsed_seconds": 445.511
+    },
+    {
+      "build": "lowcode",
+      "phase": "testing",
+      "start_epoch": 1796546878.740168,
+      "start_utc": "2026-12-06T08:47:58Z",
+      "end_epoch": 1796547189.3652709,
+      "elapsed_seconds": 310.625
+    },
+    {
+      "build": "code",
+      "phase": "debugging",
+      "start_epoch": 1796547218.4399893,
+      "start_utc": "2026-12-06T08:53:38Z",
+      "end_epoch": 1796547233.5286949,
+      "elapsed_seconds": 15.089
+    },
+    {
+      "build": "code",
+      "phase": "testing",
+      "start_epoch": 1796547233.5286949,
+      "start_utc": "2026-12-06T08:53:53Z",
+      "end_epoch": 1796547271.5550082,
+      "elapsed_seconds": 38.026
+    },
+    {
+      "build": "code",
+      "phase": "debugging",
+      "start_epoch": 1796547464.6582086,
+      "start_utc": "2026-12-06T08:57:44Z",
+      "end_epoch": 1796547464.738323,
+      "elapsed_seconds": 0.08
+    },
+    {
+      "build": "code",
+      "phase": "testing",
+      "start_epoch": 1796547464.738323,
+      "start_utc": "2026-12-06T08:57:44Z",
+      "end_epoch": 1796547469.8799744,
+      "elapsed_seconds": 5.142
+    }
+  ],
+  "active": null
+}

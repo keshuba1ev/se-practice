@@ -1,0 +1,257 @@
+{
+  "commit": "4a07812e10ab789066a2637213e34fe3bee8deca",
+  "utc": "2026-12-06T08:59:10.749Z",
+  "browser": "141.0.7390.37",
+  "observations": [
+    {
+      "id": "T1",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 60,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": true,
+        "reasonCode": "available"
+      },
+      "observed": {
+        "isAvailable": true,
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T2",
+      "input": {
+        "start": "10:30",
+        "durationMinutes": 60,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": false,
+        "reasonCode": "overlap"
+      },
+      "observed": {
+        "isAvailable": false,
+        "reasonCode": "overlap",
+        "message": "Unavailable: this interval overlaps an existing booking."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T3",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 60,
+        "roomBlocked": "yes",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": false,
+        "reasonCode": "room_blocked"
+      },
+      "observed": {
+        "isAvailable": false,
+        "reasonCode": "room_blocked",
+        "message": "Unavailable: this room is blocked."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T4",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 0,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": false,
+        "reasonCode": "invalid_time"
+      },
+      "observed": {
+        "isAvailable": false,
+        "reasonCode": "invalid_time",
+        "message": "Enter valid HH:MM clocks and a positive whole duration within this day; choose yes or no for blocked."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T5",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 121,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": false,
+        "reasonCode": "too_long"
+      },
+      "observed": {
+        "isAvailable": false,
+        "reasonCode": "too_long",
+        "message": "Unavailable: duration must not exceed 120 minutes."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T6",
+      "input": {
+        "start": "08:00",
+        "durationMinutes": 30,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": false,
+        "reasonCode": "past_time"
+      },
+      "observed": {
+        "isAvailable": false,
+        "reasonCode": "past_time",
+        "message": "Unavailable: start must be later than the current time."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T7",
+      "input": {
+        "start": "13:00",
+        "durationMinutes": 60,
+        "roomBlocked": "no",
+        "now": "09:00",
+        "bookings": [
+          {
+            "id": "B1",
+            "start": 600,
+            "end": 660
+          },
+          {
+            "id": "B2",
+            "start": 840,
+            "end": 900
+          }
+        ]
+      },
+      "expected": {
+        "isAvailable": true,
+        "reasonCode": "available"
+      },
+      "observed": {
+        "isAvailable": true,
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking."
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "T8",
+      "before": "B1\n10:00 — 11:00\nB2\n14:00 — 15:00",
+      "after": "B1\n10:00 — 11:00\nB2\n14:00 — 15:00",
+      "verdict": "PASS"
+    }
+  ],
+  "hostile": [
+    {
+      "value": "abc",
+      "reason": "invalid_time",
+      "dialogs": 0,
+      "injectedImages": 0
+    },
+    {
+      "value": "-5",
+      "reason": "invalid_time",
+      "dialogs": 0,
+      "injectedImages": 0
+    },
+    {
+      "value": "<img src=x onerror=alert(1)>",
+      "reason": "invalid_time",
+      "dialogs": 0,
+      "injectedImages": 0
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:4173/",
+    "http://127.0.0.1:4173/assets/index-Dqh2ORhg.js",
+    "http://127.0.0.1:4173/assets/index-CWVDURS7.css"
+  ],
+  "errors": [],
+  "dialogs": []
+}

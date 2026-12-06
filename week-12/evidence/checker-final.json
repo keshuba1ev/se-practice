@@ -1,0 +1,150 @@
+{
+  "ok": true,
+  "counts": {
+    "PASS": 18,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "total": 18,
+  "rows": [
+    {
+      "id": "A1",
+      "title": "app/: source files with the six reason codes",
+      "verdict": "PASS",
+      "message": "22 source files, all six reason codes"
+    },
+    {
+      "id": "A2",
+      "title": "app/ and lowcode/ are clean: no .env, dependencies, nested .git or keys; app/ under 10 MB",
+      "verdict": "PASS",
+      "message": "clean"
+    },
+    {
+      "id": "A3",
+      "title": "lowcode/: an export, or a README saying why there is none",
+      "verdict": "PASS",
+      "message": "2 export file(s), e.g. lowcode/configuration.tsv"
+    },
+    {
+      "id": "E1",
+      "title": "evidence/: a real baseline screenshot (baseline.png)",
+      "verdict": "PASS",
+      "message": "evidence/baseline.png"
+    },
+    {
+      "id": "E2",
+      "title": "evidence/: the code build at desktop and narrow width (code-desktop, code-narrow)",
+      "verdict": "PASS",
+      "message": "desktop and narrow screenshots"
+    },
+    {
+      "id": "E3",
+      "title": "evidence/: a real screenshot of the low-code build (lowcode-...)",
+      "verdict": "PASS",
+      "message": "evidence/lowcode-available.jpg"
+    },
+    {
+      "id": "L1",
+      "title": "report 1: starting point, baseline commit, stack, builder, assistant, model",
+      "verdict": "PASS",
+      "message": "setup recorded"
+    },
+    {
+      "id": "L2",
+      "title": "report 2: version, booking data, expected behaviour, the existing checks",
+      "verdict": "PASS",
+      "message": "baseline frozen, existing checks run"
+    },
+    {
+      "id": "L3",
+      "title": "report 3: user story, SC1-SC6 for both builds, inputs and outputs",
+      "verdict": "PASS",
+      "message": "user story, SC1-SC6 for both builds, eight fields"
+    },
+    {
+      "id": "L4",
+      "title": "report 4: three parts in app/ files, run commands, the prompt as sent, files decided",
+      "verdict": "PASS",
+      "message": "three parts located, the prompt as sent, 9 file(s) decided"
+    },
+    {
+      "id": "L5",
+      "title": "report 5: a free plan, the configuration, what it cannot do, what is simulated",
+      "verdict": "PASS",
+      "message": "free plan, configuration recorded, 3 row(s) on what it cannot do"
+    },
+    {
+      "id": "L6",
+      "title": "report 6: T1-T8 on both sides, expected as in the README, honest verdicts",
+      "verdict": "PASS",
+      "message": "T1-T8 on both sides; code 8/8, low-code 8/8 PASS"
+    },
+    {
+      "id": "L7",
+      "title": "report 7: minutes per phase, counts as in 6, review and versioning, measured and impression",
+      "verdict": "PASS",
+      "message": "four phases timed, counts match, measured kept apart from impressions"
+    },
+    {
+      "id": "L8",
+      "title": "report 8: six security rows on both builds, own systems only",
+      "verdict": "PASS",
+      "message": "six rows on both builds, own systems only"
+    },
+    {
+      "id": "L9",
+      "title": "report 9.1: the six-row matrix, N/8 as in 6, build and repair time as in 7.1",
+      "verdict": "PASS",
+      "message": "six rows with evidence, counts and minutes match"
+    },
+    {
+      "id": "L10",
+      "title": "report 9.2-9.3: the comparison prompt as sent, the answer, 3+ claims labelled",
+      "verdict": "PASS",
+      "message": "prompt as sent, answer pasted, 4 claims labelled"
+    },
+    {
+      "id": "L11",
+      "title": "report 9.4: the recommendation, 40+ words",
+      "verdict": "PASS",
+      "message": "code-based recommended, 105 words"
+    },
+    {
+      "id": "L12",
+      "title": "report 10: the reflection, 80-150 words, naming a test case",
+      "verdict": "PASS",
+      "message": "113 words, a test case named"
+    }
+  ],
+  "measured": {
+    "app_files": 31,
+    "starting_point": "week-11",
+    "baseline_commit": "a7174790887add74a7ee13ff0d9ecd2483f131d7",
+    "cases": 8,
+    "code_pass": 8,
+    "lowcode_pass": 8,
+    "lowcode_simulated": 0,
+    "code_failing": [],
+    "minutes": {
+      "setup": [
+        7,
+        2
+      ],
+      "implementation": [
+        2,
+        8
+      ],
+      "debugging": [
+        1,
+        0
+      ],
+      "testing": [
+        2,
+        6
+      ]
+    },
+    "claims_checked": 4,
+    "recommended": "code-based",
+    "reflection_words": 113
+  }
+}
