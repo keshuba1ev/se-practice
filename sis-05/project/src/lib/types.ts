@@ -16,7 +16,7 @@ export interface Booking {
 
 export type Decision =
   | { ok: true; message: string }
-  | { ok: false; reason: string; message: string };
+  | { ok: false; reason: string; message: string; status?: 'needs_review' };
 
 export interface CheckInput {
   roomId: string;

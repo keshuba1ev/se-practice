@@ -28,7 +28,8 @@ export function checkAvailability(
           ? 'Times must fall within the same day (00:00 to 24:00).'
           : 'Please enter valid start and end times.');
       case 'invalid-bookings':
-        return fail('invalid-bookings', 'Existing booking data is invalid. Availability cannot be determined.');
+        return { ok: false, reason: 'invalid-bookings', status: 'needs_review',
+          message: 'Needs data review: existing booking data is invalid.' };
       case 'reversed-interval':
         return fail('reversed-interval', 'End time must be after the start time.');
       case 'past-start':

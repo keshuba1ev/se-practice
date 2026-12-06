@@ -34,3 +34,7 @@ Room A-101, B1 10:00–11:00, B2 14:00–15:00, explicit now 09:00. Start 11:30 
 ## Safety and verification
 
 Read AGENTS.md first. Dependency versions are locked, not necessarily safe: `npm audit` reports inherited development-tool advisories; an audit failure must be disclosed, never automatically fixed. The fresh production-only audit has no reported advisories, which is not proof of absence of all vulnerabilities. No production release is authorized. Changes require tests, typecheck, lint, build and human diff review before merge.
+
+## Data-review state
+
+For corrupt stored intervals the detailed policy and legacy checkAvailability API return status `needs_review` with reason `invalid-bookings`. This is a data integrity error, not a claim that the room is normally occupied. No record is silently skipped, swapped or clipped. Boolean canBook still returns false to fail closed; its simple return shape cannot represent uncertainty. Consumers needing the distinction must use the detailed result. The current UI's immutable fixtures are valid and do not create this state.

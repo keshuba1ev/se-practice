@@ -1,0 +1,97 @@
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index 70d6e2c..cd0a383 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -34,3 +34,7 @@ Room A-101, B1 10:00–11:00, B2 14:00–15:00, explicit now 09:00. Start 11:30
+ ## Safety and verification
+ 
+ Read AGENTS.md first. Dependency versions are locked, not necessarily safe: `npm audit` reports inherited development-tool advisories; an audit failure must be disclosed, never automatically fixed. The fresh production-only audit has no reported advisories, which is not proof of absence of all vulnerabilities. No production release is authorized. Changes require tests, typecheck, lint, build and human diff review before merge.
++
++## Data-review state
++
++For corrupt stored intervals the detailed policy and legacy checkAvailability API return status `needs_review` with reason `invalid-bookings`. This is a data integrity error, not a claim that the room is normally occupied. No record is silently skipped, swapped or clipped. Boolean canBook still returns false to fail closed; its simple return shape cannot represent uncertainty. Consumers needing the distinction must use the detailed result. The current UI's immutable fixtures are valid and do not create this state.
+diff --git a/sis-05/project/src/lib/availability.ts b/sis-05/project/src/lib/availability.ts
+index 29d24c4..07f28fa 100644
+--- a/sis-05/project/src/lib/availability.ts
++++ b/sis-05/project/src/lib/availability.ts
+@@ -28,7 +28,8 @@ export function checkAvailability(
+           ? 'Times must fall within the same day (00:00 to 24:00).'
+           : 'Please enter valid start and end times.');
+       case 'invalid-bookings':
+-        return fail('invalid-bookings', 'Existing booking data is invalid. Availability cannot be determined.');
++        return { ok: false, reason: 'invalid-bookings', status: 'needs_review',
++          message: 'Needs data review: existing booking data is invalid.' };
+       case 'reversed-interval':
+         return fail('reversed-interval', 'End time must be after the start time.');
+       case 'past-start':
+diff --git a/sis-05/project/src/lib/availabilityPolicy.ts b/sis-05/project/src/lib/availabilityPolicy.ts
+index 51ea303..c7bbbe9 100644
+--- a/sis-05/project/src/lib/availabilityPolicy.ts
++++ b/sis-05/project/src/lib/availabilityPolicy.ts
+@@ -13,8 +13,9 @@ export interface BookingRequest {
+ 
+ export type AvailabilityEvaluation =
+   | { ok: true }
+-  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' | 'invalid-bookings' }
+-  | { ok: false; reason: 'overlap'; booking: BookingInterval };
++  | { ok: false; reason: 'invalid-interval' | 'reversed-interval' | 'past-start' | 'too-long' | 'room-blocked' }
++  | { ok: false; reason: 'overlap'; booking: BookingInterval }
++  | { ok: false; reason: 'invalid-bookings'; status: 'needs_review' };
+ 
+ /** Single pure rule owner; adapters keep their existing public return shapes. */
+ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest): AvailabilityEvaluation {
+@@ -27,7 +28,7 @@ export function evaluateBooking({ start, end, now, blocked, bookings }: BookingR
+   // Reject corrupt schedule data before selecting any overlap; never silently skip or repair it.
+   if (bookings.some(booking => !Number.isFinite(booking.start) || !Number.isFinite(booking.end)
+     || booking.start < 0 || booking.end > 1440 || booking.start >= booking.end)) {
+-    return { ok: false, reason: 'invalid-bookings' };
++    return { ok: false, reason: 'invalid-bookings', status: 'needs_review' };
+   }
+   for (const booking of bookings) {
+     if (start < booking.end && booking.start < end) return { ok: false, reason: 'overlap', booking };
+diff --git a/sis-05/project/src/lib/types.ts b/sis-05/project/src/lib/types.ts
+index f4e7e9b..362f061 100644
+--- a/sis-05/project/src/lib/types.ts
++++ b/sis-05/project/src/lib/types.ts
+@@ -16,7 +16,7 @@ export interface Booking {
+ 
+ export type Decision =
+   | { ok: true; message: string }
+-  | { ok: false; reason: string; message: string };
++  | { ok: false; reason: string; message: string; status?: 'needs_review' };
+ 
+ export interface CheckInput {
+   roomId: string;
+diff --git a/sis-05/project/src/risk-R2.test.ts b/sis-05/project/src/risk-R2.test.ts
+index 4a7f877..f460f7c 100644
+--- a/sis-05/project/src/risk-R2.test.ts
++++ b/sis-05/project/src/risk-R2.test.ts
+@@ -14,7 +14,7 @@ describe('R2 existing-booking boundary', () => {
+     it(`R2 rejects corrupt interval ${index} without mutating data`, () => {
+       const bookings = Object.freeze([Object.freeze(booking)]);
+       const before = structuredClone(bookings);
+-      expect(evaluateBooking({ ...base, bookings })).toEqual({ ok: false, reason: 'invalid-bookings' });
++      expect(evaluateBooking({ ...base, bookings })).toMatchObject({ ok: false, reason: 'invalid-bookings' });
+       expect(canBook({ ...base, bookings })).toBe(false);
+       expect(availabilityReason({ ...base, bookings })).toBe('invalid_time');
+       expect(bookings).toEqual(before);
+@@ -22,13 +22,17 @@ describe('R2 existing-booking boundary', () => {
+   }
+   it('R2 validates the entire list before choosing an overlap', () => {
+     expect(evaluateBooking({ ...base, bookings: [{ start: 700, end: 730 }, { start: NaN, end: 900 }] }))
+-      .toEqual({ ok: false, reason: 'invalid-bookings' });
++      .toMatchObject({ ok: false, reason: 'invalid-bookings' });
+   });
+   it('R2 legacy adapter gives clear existing-data feedback', () => {
+     const result = checkAvailability({ roomId: 'r1', start: 690, end: 750, currentTime: 540 },
+       [{ id: 'r1', name: 'Room A-101', building: 'Fictional', capacity: 40, blocked: false }],
+       [{ id: 'B1', roomId: 'r1', start: NaN, end: 900, bookedBy: 'Fictional fixture' }]);
+-    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', message: 'Existing booking data is invalid. Availability cannot be determined.' });
++    expect(result).toEqual({ ok: false, reason: 'invalid-bookings', status: 'needs_review', message: 'Needs data review: existing booking data is invalid.' });
++  });
++  it('R2 exposes a distinct data-review state from the shared policy', () => {
++    expect(evaluateBooking({ ...base, bookings: [{ start: NaN, end: 900 }] }))
++      .toEqual({ ok: false, reason: 'invalid-bookings', status: 'needs_review' });
+   });
+   it('R2 preserves request-error and blocked-room precedence', () => {
+     expect(evaluateBooking({ ...base, now: NaN, bookings: badIntervals })).toEqual({ ok: false, reason: 'invalid-interval' });

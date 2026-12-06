@@ -5,3 +5,5 @@ Pattern: Новый паттерн не нужен: оставить сущес�
 Main weaknesses selected: invalid now, silently skipped corrupted bookings, missing SIS CI; also missing README. Student accepts fixing R1/R2 first among tied risks; raises plausible R4 to 2x3=6.
 Student initially suggested lowering R3 because production-only audit0; agent challenged this with advisory evidence. Final student response: R3=6, NO-GO для продакшена.
 Additional authorization: разрешаю.
+Student reviewed proposed fail-closed summary but requested an additional distinct data-review status, rather than accepting ordinary Unavailable for corrupted records. Final requested behaviour: Отдельный статус «нужна проверка данных».
+Student reflection supplied in own words; states personal reading of R1/R2 diffs and security advisory, not personal execution of tests.
