@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Campus Event Seat Quote</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/ui.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">FICTIONAL CAMPUS DEMO · NO BOOKING CREATED</p>
+    <h1>Can this request fit?</h1>
+    <p>Check 1–4 seats against the current event numbers. A quote never saves a reservation.</p>
+    <form novalidate>
+      <label>Requested seats<input name="requestedSeats" inputmode="numeric" value="2" autocomplete="off"></label>
+      <label>Event capacity<input name="capacity" inputmode="numeric" value="20" autocomplete="off"></label>
+      <label>Already reserved<input name="reserved" inputmode="numeric" value="15" autocomplete="off"></label>
+      <button type="submit">Calculate quote</button>
+    </form>
+    <h2>Quote result</h2>
+    <p id="result" role="status" aria-live="polite">Enter event numbers, then calculate.</p>
+    <p class="note">Whole decimal numbers only. Capacity: 0–200. No names, payments or personal data.</p>
+  </main>
+</body>
+</html>

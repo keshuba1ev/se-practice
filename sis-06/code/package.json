@@ -1,0 +1,1 @@
+{"name":"campus-seat-quote","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node --check src/validate.js && node --check src/quote.js && node --check src/output.js && node --check src/ui.js"}}

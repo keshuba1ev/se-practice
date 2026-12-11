@@ -1,0 +1,35 @@
+✔ T1 normal (1.598755ms)
+✔ T2 boundary minimum (0.138608ms)
+✔ T3 boundary maximum (0.10013ms)
+✔ T4 boundary insufficient (0.104457ms)
+✔ T5 invalid zero (0.108073ms)
+✔ T6 invalid fractional (0.103606ms)
+✔ T8 error corrupted catalog (0.088684ms)
+✔ T7 repeated quote leaves catalog and request unchanged (0.209886ms)
+✔ invalid lexical request "" (0.199981ms)
+✔ invalid lexical request " 2" (0.187672ms)
+✔ invalid lexical request "2 " (0.135984ms)
+✔ invalid lexical request "+2" (0.124528ms)
+✔ invalid lexical request "-1" (0.068333ms)
+✔ invalid lexical request "2e0" (0.052308ms)
+✔ invalid lexical request "<script>alert(1)</script>" (0.067221ms)
+✔ invalid lexical request "9999999999999999999999999" (0.055213ms)
+✔ invalid catalog capacity "" (0.081152ms)
+✔ invalid catalog capacity "-1" (0.049214ms)
+✔ invalid catalog capacity "201" (0.054862ms)
+✔ invalid catalog capacity "Infinity" (0.058758ms)
+✔ invalid catalog capacity "NaN" (0.05353ms)
+✔ data error has priority over an invalid request (0.084096ms)
+✔ zero capacity is valid but insufficient (0.082975ms)
+✔ leading zero text follows the common contract (0.115924ms)
+✔ finding 4 missing form gives a readable diagnostic rather than throwing (0.938211ms)
+✔ finding 4 missing result creates a visible alert (0.215905ms)
+✔ finding 4 missing input does not attach a broken submission handler (0.197868ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.731289

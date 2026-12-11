@@ -1,0 +1,45 @@
+schema: 1
+assignment: "sis-06"
+student:
+  name: "Keshubayev Abylay"
+  student_id: "24B031847"
+  group: "16:00-19:00 (no group code)"
+  github: "keshuba1ev"
+assistant:
+  tool: "Codex in ChatGPT Work Mode"
+  model: "GPT-6 (system-provided identity; deployment identifier not displayed)"
+app:
+  name: "Campus Event Seat Quote"
+  language: "javascript"
+  lowcode_platform: "Google Sheets"
+  starting_version: "new"
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: "a04d161"
+  known_fails: []
+review_findings:
+  - "finding 1: code/src/quote.js exports quote; reviewer hypothesis unsupported"
+  - "finding 2: T1-T8 now run through the real browser form, not only pure functions"
+  - "finding 4: code/src/ui.js now shows a diagnostic when required markup is missing"
+  - "finding 5: output.js permits inconsistent direct calls, unreachable through quote; deferred"
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

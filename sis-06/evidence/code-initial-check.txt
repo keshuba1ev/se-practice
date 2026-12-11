@@ -1,0 +1,4 @@
+
+> campus-seat-quote@1.0.0 check
+> node --check src/validate.js && node --check src/quote.js && node --check src/output.js && node --check src/ui.js
+

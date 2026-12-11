@@ -1,0 +1,86 @@
+{
+  "note": "Live exclusive phase intervals; preliminary instruction reading/discovery excluded, never reconstructed. Shared reporting/reflection work excluded. Related tool waits within active phase included.",
+  "intervals": [
+    {
+      "build": "code",
+      "phase": "setup",
+      "start": 1797010031.3206124,
+      "utc": "2026-12-11T17:27:11Z",
+      "end": 1797010277.1089177,
+      "seconds": 245.788
+    },
+    {
+      "build": "code",
+      "phase": "implementation",
+      "start": 1797010373.2864134,
+      "utc": "2026-12-11T17:32:53.286416+00:00",
+      "end": 1797010373.327614,
+      "seconds": 0.041
+    },
+    {
+      "build": "code",
+      "phase": "testing",
+      "start": 1797010373.327614,
+      "utc": "2026-12-11T17:32:53.327644+00:00",
+      "end": 1797010374.2535949,
+      "seconds": 0.926
+    },
+    {
+      "build": "lowcode",
+      "phase": "setup",
+      "start": 1797010400.7894897,
+      "utc": "2026-12-11T17:33:20.789491+00:00",
+      "end": 1797010503.913725,
+      "seconds": 103.124
+    },
+    {
+      "build": "lowcode",
+      "phase": "implementation",
+      "start": 1797010677.840678,
+      "utc": "2026-12-11T17:37:57.840679+00:00",
+      "end": 1797010706.9141612,
+      "seconds": 29.073
+    },
+    {
+      "build": "lowcode",
+      "phase": "debugging",
+      "start": 1797010706.9141612,
+      "utc": "2026-12-11T17:38:26.914172+00:00",
+      "end": 1797010720.5898173,
+      "seconds": 13.676
+    },
+    {
+      "build": "lowcode",
+      "phase": "testing",
+      "start": 1797010720.5898173,
+      "utc": "2026-12-11T17:38:40.589827+00:00",
+      "end": 1797010762.8162346,
+      "seconds": 42.226
+    },
+    {
+      "build": "code",
+      "phase": "debugging",
+      "start": 1797010762.8162346,
+      "utc": "2026-12-11T17:39:22.816247+00:00",
+      "end": 1797010803.7267134,
+      "seconds": 40.91
+    },
+    {
+      "build": "code",
+      "phase": "testing",
+      "start": 1797010803.7267134,
+      "utc": "2026-12-11T17:40:03.726724+00:00",
+      "end": 1797010816.2828739,
+      "seconds": 12.556
+    },
+    {
+      "build": "code",
+      "phase": "debugging",
+      "start": 1797011276.461968,
+      "utc": "2026-12-11T17:47:56.461969+00:00",
+      "end": 1797011276.609271,
+      "seconds": 0.147
+    }
+  ],
+  "active": null
+}

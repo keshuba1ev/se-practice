@@ -1,0 +1,9 @@
+Read-only confirmation for the **original source**; I have not called tools, inspected files, or executed tests.
+
+1. **Export mismatch:** Withdrawn as a defect. The original excerpt was ambiguous; confirmation that `quote.js` exports `quote` resolves it.
+2. **Browser testing:** Confirmed original coverage gap. The 24 Node tests did not verify browser integration, module loading, DOM wiring, or CSP enforcement.
+3. **Reserved lexical tests:** Confirmed original testing gap. The shared parser appeared correct, but reserved-specific malformed inputs lacked explicit regression coverage.
+4. **DOM failure handling:** Confirmed original limitation. Missing required elements could throw without a useful user-facing explanation. The main agent reports reproducing the missing-form failure.
+5. **Output invariants:** Confirmed helper-level maintainability limitation. Unsupported status/remainder combinations produce inconsistent outputs, but these combinations are unreachable through the shown `quote` flow.
+
+No confirmed security vulnerability or core quote-calculation defect was identified. This confirmation supplements the archived review.

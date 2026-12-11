@@ -1,0 +1,10 @@
+Case	Requested	Capacity	Reserved	Status	Can reserve	Remaining	Message
+T1	2	20	15	eligible	TRUE	3	Seats can be requested.
+T2	1	20	19	eligible	TRUE	0	Seats can be requested.
+T3	4	20	16	eligible	TRUE	0	Seats can be requested.
+T4	4	20	18	insufficient	FALSE	2	Not enough seats.
+T5	0	20	15	invalid_request	FALSE	5	Request must be 1 to 4 whole seats.
+T6	1.5	20	15	invalid_request	FALSE	5	Request must be 1 to 4 whole seats.
+T7a	2	20	15	eligible	TRUE	3	Seats can be requested.
+T7b	2	20	15	eligible	TRUE	3	Seats can be requested.
+T8	2	20	21	data_error	FALSE		Check event data.

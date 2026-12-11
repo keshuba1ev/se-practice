@@ -1,0 +1,103 @@
+{
+  "observed": [
+    {
+      "id": "T1",
+      "actual": "eligible | true | 3 | Seats can be requested.",
+      "inputs": [
+        "2",
+        "20",
+        "15"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T2",
+      "actual": "eligible | true | 0 | Seats can be requested.",
+      "inputs": [
+        "1",
+        "20",
+        "19"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T3",
+      "actual": "eligible | true | 0 | Seats can be requested.",
+      "inputs": [
+        "4",
+        "20",
+        "16"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T4",
+      "actual": "insufficient | false | 2 | Not enough seats.",
+      "inputs": [
+        "4",
+        "20",
+        "18"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T5",
+      "actual": "invalid_request | false | 5 | Request must be 1 to 4 whole seats.",
+      "inputs": [
+        "0",
+        "20",
+        "15"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T6",
+      "actual": "invalid_request | false | 5 | Request must be 1 to 4 whole seats.",
+      "inputs": [
+        "1.5",
+        "20",
+        "15"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T7a",
+      "actual": "eligible | true | 3 | Seats can be requested.",
+      "inputs": [
+        "2",
+        "20",
+        "15"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T7b",
+      "actual": "eligible | true | 3 | Seats can be requested.",
+      "inputs": [
+        "2",
+        "20",
+        "15"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T8",
+      "actual": "data_error | false | null | Check event data.",
+      "inputs": [
+        "2",
+        "20",
+        "21"
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "injection": {
+    "output": "invalid_request | false | 5 | Request must be 1 to 4 whole seats.",
+    "images": 0
+  },
+  "missingForm": {
+    "diagnostic": true,
+    "errors": []
+  },
+  "failures": []
+}

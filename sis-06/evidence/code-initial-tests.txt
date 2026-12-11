@@ -1,0 +1,32 @@
+✔ T1 normal (1.764305ms)
+✔ T2 boundary minimum (0.137757ms)
+✔ T3 boundary maximum (0.103205ms)
+✔ T4 boundary insufficient (0.120622ms)
+✔ T5 invalid zero (0.121182ms)
+✔ T6 invalid fractional (0.13902ms)
+✔ T8 error corrupted catalog (0.080241ms)
+✔ T7 repeated quote leaves catalog and request unchanged (0.22641ms)
+✔ invalid lexical request "" (0.164307ms)
+✔ invalid lexical request " 2" (0.174923ms)
+✔ invalid lexical request "2 " (0.090055ms)
+✔ invalid lexical request "+2" (0.082113ms)
+✔ invalid lexical request "-1" (0.057166ms)
+✔ invalid lexical request "2e0" (0.054903ms)
+✔ invalid lexical request "<script>alert(1)</script>" (0.056445ms)
+✔ invalid lexical request "9999999999999999999999999" (0.067131ms)
+✔ invalid catalog capacity "" (0.092089ms)
+✔ invalid catalog capacity "-1" (0.04666ms)
+✔ invalid catalog capacity "201" (0.043475ms)
+✔ invalid catalog capacity "Infinity" (0.041483ms)
+✔ invalid catalog capacity "NaN" (0.047532ms)
+✔ data error has priority over an invalid request (0.078719ms)
+✔ zero capacity is valid but insufficient (0.072969ms)
+✔ leading zero text follows the common contract (0.071127ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.588318

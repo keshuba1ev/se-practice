@@ -1,0 +1,4 @@
+Finding 1: named export type = function
+Finding 5: unknown helper output = {"status":"unknown","canReserve":false,"remainingSeats":3}
+Finding 5: inconsistent helper data_error = {"status":"data_error","canReserve":false,"remainingSeats":3,"message":"Check event data."}
+Independent newline hypothesis: {"regex":false,"parsed":null}

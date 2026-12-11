@@ -1,0 +1,37 @@
+Model identity: Codex, based on GPT‑6. The exact deployed model identifier is not available to me.
+
+Read-only review of the pasted source only; I did not execute code or inspect files. Line references below refer to the one-line excerpts.
+
+The validation and quote logic appear to satisfy the stated bounded contract: ASCII digits, field ranges, error priority, and remaining-seat calculations. I found no confirmed security vulnerability or confirmed defect in those calculations.
+
+1. **Potential blocking import/export mismatch — High if the excerpt is literal; unconfirmed**
+   - **Location:** `quote.js:1`, `ui.js:1`
+   - **Evidence:** The description shows `function quote(input)` without an export, while `ui.js` uses `import {quote}`.
+   - **Reproduction:** If that is the actual declaration and no separate export exists, load the page; module initialization fails because `quote.js` does not provide the named export.
+   - **Recommendation:** Verify `export function quote(...)` or an equivalent export exists. This may simply be omitted shorthand in the supplied description; it is not a confirmed defect.
+
+2. **Browser integration has no automated coverage — Medium, confirmed testing gap**
+   - **Location:** `ui.js:1`, `index.html`
+   - **Evidence:** Only pure-function Node tests are reported.
+   - **Reproduction:** A broken module URL, changed input name, or removed `#result` could leave the Node tests passing while the page fails.
+   - **Recommendation:** Add a browser smoke test that loads the page, submits the default values, and verifies `eligible`, `true`, and `3`. Include one invalid-input submission. This also checks module loading and the actual CSP configuration.
+
+3. **Reserved-field lexical rejection is not explicitly tested — Low, confirmed testing gap**
+   - **Location:** `validate.js:1`, Node test suite
+   - **Evidence:** Explicit lexical tests cover requests and capacity, but none are reported for `reserved`.
+   - **Reproduction:** Change reserved parsing to a permissive conversion such as `Number(...)`; the described tests may miss acceptance of values such as whitespace or `2e0`.
+   - **Recommendation:** Add table-driven reserved cases for empty strings, whitespace, signs, fractions, exponent notation, nonstrings, and four-digit values. The current shared parser appears correct; this finding concerns regression coverage.
+
+4. **DOM initialization failures produce no user-visible explanation — Low, confirmed failure-handling limitation**
+   - **Location:** `ui.js:1`
+   - **Evidence:** Both queried elements are used without checks.
+   - **Reproduction:** Remove or rename the form: initialization throws at `form.addEventListener`. Remove `#result`: submission throws when assigning `textContent`.
+   - **Recommendation:** Validate the required elements during initialization and provide a clear diagnostic. With the supplied HTML intact, this failure is not expected.
+
+5. **Output construction accepts inconsistent states — Low, confirmed maintainability limitation; not reachable through the shown quote flow**
+   - **Location:** `output.js:1`
+   - **Evidence:** The exported `output` function accepts any status and remainder without validating their relationship.
+   - **Reproduction:** `output('unknown', 3)` produces an undefined message; `output('data_error', 3)` violates the contract requiring a null remainder.
+   - **Recommendation:** Keep this helper internal or validate its supported statuses and remainder invariants. The existing `quote` call sites appear to supply valid combinations.
+
+Security assessment: `textContent` prevents the shown result rendering from interpreting HTML, the numeric parser rejects script strings, and the stated CSP restricts scripts and connections. No authentication, payment, persistence, or concurrency requirement should be added to this fictional quote-only feature. Actual browser enforcement of the CSP remains unverified.

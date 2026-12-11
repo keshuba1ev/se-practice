@@ -1,0 +1,33 @@
+name: SIS 06 code verification
+on:
+  push:
+    branches: [sis-06]
+    paths: ['sis-06/code/**', 'sis-06/evidence/capture-code.cjs', '.github/workflows/sis06-evidence.yml']
+  pull_request:
+    paths: ['sis-06/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test && npm run check
+        working-directory: sis-06/code
+      - run: npm install --prefix /tmp/visual playwright@1.56.1 && /tmp/visual/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser contract and regression checks
+        run: |
+          (cd sis-06/code && python3 -m http.server 4176 --bind 127.0.0.1 > /tmp/sis06-server.log 2>&1) &
+          node sis-06/evidence/capture-code.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sis06-code-evidence
+          path: |
+            sis-06/evidence/code-*.png
+            sis-06/evidence/code-runtime.json
