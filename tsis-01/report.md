@@ -375,7 +375,7 @@ Agent-assisted implementation decisions; not a claim the owner independently rev
 | Field | Value |
 | --- | --- |
 | Public URL (https://…) | https://abylay-builds.infinityfreeapp.com/ |
-| Final commit | da8026a325ff5eee915fb29864f0ee446c6c671c |
+| Final commit | 26b4999631c85d9e728ed8ea6c9d07396c964128 (profile update); original tagged source da8026a |
 | Release tag | tsis-01-release; published at https://github.com/keshuba1ev/se-practice/releases/tag/tsis-01-release on 2026-12-12 Almaty, points to da8026a. |
 | Launch date | 2026-12-11 |
 | Hosting limitations | Free InfinityFree; provider technical cookies, availability limits and browser checks; no purchased plan. Automatic subdomain HTTPS. |
@@ -419,3 +419,5 @@ Editorial disclosure (outside student reflection): owner supplied the account; A
 
 
 Post-launch profile update (2026-12-12): owner explicitly supplied portrait and confirmed school. Added local portrait.webp (original WebP, no generative editing), localized alt and education in kk/ru/en. Original launch tag remains immutable; this update is a later version. Full-height original image is published; CSS controls layout only. No graduation year or university degree inferred.
+
+Profile verification: 15/15 Node tests passed (evidence/profile-node-tests.txt); CI48856844599 succeeded on26b4999. Public portrait loaded at960px intrinsic width; school text and alt verified in ru/kk/en. Responsive browser suite remains green. Owner authorized school name and photo in chat2026-12-12.
