@@ -21,3 +21,6 @@ test('released static source remains below 150KB',()=>{assert.ok(Buffer.byteLeng
 test('two exact project evidence links and GitHub contact',()=>{for(const suffix of ['week-12/week-12/app','sis-06/sis-06/code'])assert.ok(html.includes('https://github.com/keshuba1ev/se-practice/tree/'+suffix));assert.ok(html.includes('href="https://github.com/keshuba1ev"'));});
 test('English fallback shell and explicit no-JS explanation',()=>{assert.match(html,/<html lang="en">/);assert.ok(html.includes(content.en.intro));assert.match(html,/<noscript>/);});
 test('locale allowlist hash-safe URL and Unicode validation are present',()=>{assert.match(js,/Object\.hasOwn\(content, requested\)/);assert.match(js,/new URL\(location.href\)/);assert.match(js,/\[\.\.\.raw\]\.length > 60/);assert.doesNotMatch(js,/\.hash\s*=/);});
+
+test('search is initially disabled to prevent native GET without JavaScript',()=>{assert.match(html,/id="project-query" disabled/);assert.match(html,/data-i18n="searchButton" disabled/);assert.match(js,/control.disabled = false/);});
+test('privacy supporting content is not a nested complementary landmark',()=>{assert.doesNotMatch(html,/<aside[ >]/);assert.match(html,/class="privacy-note"/);});

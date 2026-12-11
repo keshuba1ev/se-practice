@@ -72,6 +72,12 @@
     "observed": "390px no overflow"
   },
   {
+    "id": "T-15",
+    "category": "deployed-site",
+    "result": "PASS",
+    "observed": "Public HTTPS page rendered,three locales and mobile screenshot captured"
+  },
+  {
     "id": "T-13",
     "category": "browser compatibility",
     "result": "PASS",

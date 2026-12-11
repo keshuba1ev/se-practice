@@ -101,7 +101,7 @@ Non-functional requirements covering all seven qualities:
 | CP2 Design | 2026-12-11 | c1e5faf | none | Original sitemap, wireframes, editable sequence/component diagrams and architecture before code |
 | CP3 Prototype | 2026-12-11 | fe71877 | Public biography supplied | First output committed unchanged |
 | CP4 Quality | 2026-12-11 | ac50329; 6f19ac3 | KK label feedback | Tests, corrected translation/privacy, visible ҚАЗ |
-| CP5 Launch | 2026-12-11 | This report commit | Reflection and human test requested | Live HTTPS and genuine evidence; incomplete items disclosed |
+| CP5 Launch | 2026-12-11 | 39a14fa | Reflection and human test requested | Live HTTPS and genuine evidence; incomplete items disclosed |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -165,8 +165,8 @@ Wireframes were drawn before implementation; these are original low-fidelity lay
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Visitor language/filter flow | sequence | design/visitor-sequence.puml |
-| Static modules and boundaries | component | design/site-components.puml |
+| Behaviour — visitor language/filter flow | sequence | design/visitor-sequence.puml |
+| Structure — static modules and boundaries | component | design/site-components.puml |
 
 ### 4.3 Architecture
 
@@ -280,7 +280,7 @@ Exchange2 IMPLEMENTATION. Save exact prompt + complete response. Immediately bui
 | --- | --- | --- |
 | node --test tests/site.test.mjs | Source contracts, dictionary parity, privacy and module behavior | 12/12 PASS; evidence/site-node-tests-final.txt |
 | Playwright Chromium + Firefox | Fourteen browser assertions | 14/14 PASS; evidence/browser-results.json; CI run 48851157122 |
-| axe-core 4.10.3 | Accessibility in tested local desktop view | No serious/critical violations; one moderate landmark-complementary-is-top-level remains; evidence/axe.json |
+| axe-core 4.10.3 | Accessibility in tested local desktop view | No serious/critical violations at original run; moderate landmark issue identified and later fixed; evidence/axe.json |
 
 ```text
 ✔ three dictionaries contain exactly 50 identical flat keys (1.98683ms)
@@ -375,7 +375,7 @@ Agent-assisted implementation decisions; not a claim the owner independently rev
 | Every navigation path | PASS | Four section anchors present; same-page navigation |
 | Every asset (images, fonts, styles) | PASS | Local stylesheet/modules loaded; no images or remote fonts |
 | Every form | PASS | Search; long-input error and reset |
-| Mobile layout | FAIL | Local 390px passed; final public mobile capture not yet confirmed in this report |
+| Mobile layout | PASS | CI run 48852113676 captured real public 390px screenshot: evidence/launch-mobile.png |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 

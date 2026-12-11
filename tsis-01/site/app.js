@@ -57,3 +57,4 @@ form.addEventListener('reset', event => {
   query.focus();
 });
 setLocale(locale);
+for (const control of form.querySelectorAll("input, button")) control.disabled = false;
