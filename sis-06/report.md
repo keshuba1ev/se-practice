@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Keshubayev Abylay
+**Group:** 16:00–19:00 (no group code)
+**Date:** 2026-12-11
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -11,15 +11,15 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ## 1. Setup
 
-| | |
+| | Campus Event Seat Quote — checks a hypothetical seat request |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
+| Application (name, and what it does in one line) | Quote 1–4 seats without creating reservations |
+| The feature (one line) | new |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | JavaScript ES modules; browser DOM; Node built-in test runner; no dependencies |
+| Code-based stack (language, framework) | Google Sheets, free core spreadsheet features |
+| Low-code platform and plan | Codex in ChatGPT Work Mode |
+| Assistant (tool) | GPT-6 (system-provided model identity) |
+| Exact model (with its version, or `not displayed`) | Linux workspace, cloud Chrome; Node v24.24.0, Python 3.12.16 |
 | Environment (OS, browser, editor, runtime versions) | |
 
 ---
@@ -31,6 +31,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+The user is a volunteer organising a fictional campus demonstration event. Before answering a request for seats, the volunteer needs to know whether the current numbers can support that request. Mental subtraction is easy, but inconsistent handling of empty values, fractional requests and damaged event data can produce a misleading approval. This feature provides one small, repeatable quote rather than a reservation service.
+
+The volunteer enters requested seats, event capacity and seats already reserved. The application validates these values, calculates the unoccupied seats and returns a status, a Boolean permission, a remaining-seat count and a short message. A successful quote subtracts the requested seats hypothetically. An unsuccessful request leaves the original free-seat count visible. Corrupted event data produces a distinct data-error result with no numeric remainder, so the volunteer knows to check the source instead of promising seats.
+
+The code application and the Google Sheets implementation must use identical ranges, decision order and messages. The eight cases below are frozen before either build. All example data describes an invented event. Scope includes single-event arithmetic, invalid-input feedback and repeatability. It excludes saving bookings, identities, payments, concurrency control, authentication and production deployment. Repeating a quote must never change the capacity or the reserved count. The comparison measures this bounded feature only; it does not claim that a spreadsheet is a complete event-management platform.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +44,28 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | Valid requests within free capacity return eligible, true and free minus request | normal | T1–T3 |
+| AC2 | Requests exceeding free capacity return insufficient without changing catalog numbers | normal | T4 |
+| AC3 | Non-integer, empty or out-of-range requests return invalid_request | invalid input | T5–T6 and extra tests |
+| AC4 | Invalid capacity/reserved values or reserved greater than capacity return data_error, false, null | failure | T8 |
+| AC5 | Repeated identical inputs return identical outputs and do not modify inputs | normal | T7 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | Three strings: requestedSeats, capacity, reserved. Exact ASCII decimal digits, length 1–3, no trimming, signs or decimal points. Leading zeros allowed. requestedSeats 1–4; capacity 0–200; reserved 0–capacity. Browser and Sheets cells use text input. |
+| Outputs | status: eligible / insufficient / invalid_request / data_error; canReserve: Boolean; remainingSeats: integer or null; message: exact status message below. Sheets displays null as blank. |
+| Rules | Validate event data first; then request; then insufficient; otherwise eligible. Quote only: never write back capacity or reserved. Remainder is free minus request for eligible, free otherwise, null for data_error. |
+| Error feedback | eligible = Seats can be requested.; insufficient = Not enough seats.; invalid_request = Request must be 1 to 4 whole seats.; data_error = Check event data. |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | 2,20,15 | eligible / true / 3 / Seats can be requested. |
+| 2 | 4,20,18 | insufficient / false / 2 / Not enough seats. |
+| 3 | 2,20,21 | data_error / false / null / Check event data. |
 
 ---
 
@@ -117,8 +124,8 @@ How each part of the contract (§2.3) is configured in the builder.
 | Part | How I configured it |
 | --- | --- |
 | Inputs | |
-| Rules | |
-| Outputs | |
+| Rules | Validate event data first; then request; then insufficient; otherwise eligible. Quote only: never write back capacity or reserved. Remainder is free minus request for eligible, free otherwise, null for data_error. |
+| Outputs | status: eligible / insufficient / invalid_request / data_error; canReserve: Boolean; remainingSeats: integer or null; message: exact status message below. Sheets displays null as blank. |
 | Sample data | |
 | Expressions | |
 
@@ -143,14 +150,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 2,20,15 | eligible / true / 3 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T2 | boundary | 1,20,19 | eligible / true / 0 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T3 | boundary | 4,20,16 | eligible / true / 0 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T4 | boundary | 4,20,18 | insufficient / false / 2 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T5 | invalid | 0,20,15 | invalid_request / false / 5 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T6 | invalid | 1.5,20,15 | invalid_request / false / 5 | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T7 | repeated | T1 twice, unchanged inputs | eligible / true / 3 both times; capacity20/reserved15 unchanged | Not run yet | NOT RUN | Not run yet | NOT RUN |
+| T8 | error | 2,20,21 | data_error / false / null | Not run yet | NOT RUN | Not run yet | NOT RUN |
 
 ---
 
@@ -368,4 +375,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | | |
 
-Baseline checkpoint: new project; no implementation files exist yet.
+Baseline checkpoint: new project; 9e73a09. Contract and test expectations committed before either build; observed results initially NOT RUN.

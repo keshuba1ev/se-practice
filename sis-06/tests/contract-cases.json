@@ -1,0 +1,50 @@
+[
+  {
+    "id": "T1",
+    "category": "normal",
+    "input": "2,20,15",
+    "expected": "eligible / true / 3"
+  },
+  {
+    "id": "T2",
+    "category": "boundary",
+    "input": "1,20,19",
+    "expected": "eligible / true / 0"
+  },
+  {
+    "id": "T3",
+    "category": "boundary",
+    "input": "4,20,16",
+    "expected": "eligible / true / 0"
+  },
+  {
+    "id": "T4",
+    "category": "boundary",
+    "input": "4,20,18",
+    "expected": "insufficient / false / 2"
+  },
+  {
+    "id": "T5",
+    "category": "invalid",
+    "input": "0,20,15",
+    "expected": "invalid_request / false / 5"
+  },
+  {
+    "id": "T6",
+    "category": "invalid",
+    "input": "1.5,20,15",
+    "expected": "invalid_request / false / 5"
+  },
+  {
+    "id": "T7",
+    "category": "repeated",
+    "input": "T1 twice, unchanged inputs",
+    "expected": "eligible / true / 3 both times; capacity20/reserved15 unchanged"
+  },
+  {
+    "id": "T8",
+    "category": "error",
+    "input": "2,20,21",
+    "expected": "data_error / false / null"
+  }
+]
