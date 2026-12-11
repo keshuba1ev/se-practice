@@ -11,6 +11,7 @@ const path=require('node:path');
   const actual=await page.locator('#result').innerText();const inputs=await page.locator('input').evaluateAll(xs=>xs.map(x=>x.value));const pass=actual===expected&&JSON.stringify(inputs)===JSON.stringify([request,capacity,reserved]);observed.push({id,actual,inputs,verdict:pass?'PASS':'FAIL'});if(!pass)failures.push(id);
   if(id==='T1'||id==='T8')await page.screenshot({path:path.join(dir,`code-${id.toLowerCase()}.png`)});
  }
+ await page.getByLabel('Already reserved',{exact:true}).fill('15');
  await page.getByLabel('Requested seats',{exact:true}).fill('<img src=x onerror=alert(1)>');await page.getByRole('button',{name:'Calculate quote'}).click();
  const injection={output:await page.locator('#result').innerText(),images:await page.locator('#result img').count()};if(injection.images||!injection.output.startsWith('invalid_request'))failures.push('XSS');
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(dir,'code-mobile.png')});

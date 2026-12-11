@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> campus-seat-quote@1.0.0 check
+> node --check src/validate.js && node --check src/quote.js && node --check src/output.js && node --check src/ui.js
+
