@@ -35,7 +35,7 @@ export const content = {
     "projectOneTitle": "SmartCampus",
     "projectOneText": "A learning project exploring a campus-oriented application. The repository shows the implemented scope.",
     "projectTwoTitle": "SeatQuote",
-    "projectTwoText": "A learning project exploring a seat quotation application. The repository shows the implemented scope.",
+    "projectTwoText": "A learning calculator that checks whether a request for 1–4 seats fits the remaining capacity. It creates no reservation.",
     "projectLink": "View project source",
     "aiDisclosure": "Built with AI assistance; implementation should be assessed from the linked source.",
     "learningTitle": "The next chapter",
@@ -47,7 +47,7 @@ export const content = {
     "contactText": "My public GitHub profile is the contact route for this notebook.",
     "github": "Open GitHub profile",
     "privacyTitle": "Privacy by design",
-    "privacyText": "This site has no analytics, cookies, accounts or message form. Project search runs locally; no search text is submitted. GitHub has its own privacy policy.",
+    "privacyText": "This application adds no analytics or tracking storage and collects no messages. Search runs locally. The hosting provider may use technical cookies; GitHub has its own privacy policy.",
     "footer": "Made as an original learning notebook.",
     "noScript": "JavaScript is disabled. English content and all source/contact links remain available; language switching and search need JavaScript."
   },
@@ -87,7 +87,7 @@ export const content = {
     "projectOneTitle": "SmartCampus",
     "projectOneText": "Учебный проект приложения для кампуса. Реализованные возможности представлены в репозитории.",
     "projectTwoTitle": "SeatQuote",
-    "projectTwoText": "Учебный проект приложения для расчёта предложения по местам. Реализованные возможности представлены в репозитории.",
+    "projectTwoText": "Учебный калькулятор: проверяет, помещается ли запрос на 1–4 места в оставшуюся вместимость. Бронирование не создаётся.",
     "projectLink": "Исходный код проекта",
     "aiDisclosure": "Создано с помощью AI; реализацию следует оценивать по исходному коду.",
     "learningTitle": "Следующая глава",
@@ -99,7 +99,7 @@ export const content = {
     "contactText": "Мой публичный профиль GitHub — способ связаться со мной через этот дневник.",
     "github": "Открыть профиль GitHub",
     "privacyTitle": "Забота о приватности",
-    "privacyText": "На сайте нет аналитики, cookies, аккаунтов и формы сообщений. Поиск работает локально: запросы никуда не отправляются. У GitHub своя политика конфиденциальности.",
+    "privacyText": "Приложение не добавляет аналитику и хранилище отслеживания, не собирает сообщения. Поиск локальный. Хостинг может использовать технические cookies; у GitHub своя политика конфиденциальности.",
     "footer": "Создано как оригинальный учебный дневник.",
     "noScript": "JavaScript отключён. Английский текст и ссылки на код и контакты доступны; смена языка и поиск требуют JavaScript."
   },
@@ -139,7 +139,7 @@ export const content = {
     "projectOneTitle": "SmartCampus",
     "projectOneText": "Кампусқа арналған қолданбаны зерттейтін оқу жобасы. Іске асырылған мүмкіндіктер репозиторийде көрсетілген.",
     "projectTwoTitle": "SeatQuote",
-    "projectTwoText": "Орындарға баға ұсынысын есептеу қолданбасын зерттейтін оқу жобасы. Іске асырылған мүмкіндіктер репозиторийде көрсетілген.",
+    "projectTwoText": "Оқу калькуляторы: 1–4 орынға сұраудың қалған сыйымдылыққа сыятынын тексереді. Орын брондалмайды.",
     "projectLink": "Жобаның бастапқы коды",
     "aiDisclosure": "AI көмегімен жасалған; іске асырылуын бастапқы код арқылы бағалаңыз.",
     "learningTitle": "Келесі тарау",
@@ -151,7 +151,7 @@ export const content = {
     "contactText": "Осы күнделік арқылы байланысу үшін менің ашық GitHub профилімді пайдаланыңыз.",
     "github": "GitHub профилін ашу",
     "privacyTitle": "Құпиялықты сақтау",
-    "privacyText": "Сайтта аналитика, cookies, аккаунттар және хабарлама формасы жоқ. Іздеу жергілікті орындалады: сұрау ешқайда жіберілмейді. GitHub өз құпиялық саясатын қолданады.",
+    "privacyText": "Қолданба аналитика мен бақылау қоймасын қоспайды, хабарламаларды жинамайды. Іздеу жергілікті орындалады. Хостинг техникалық cookies қолдануы мүмкін; GitHub өз құпиялық саясатын қолданады.",
     "footer": "Түпнұсқа оқу күнделігі ретінде жасалған.",
     "noScript": "JavaScript өшірулі. Ағылшын мәтіні, код пен байланыс сілтемелері қолжетімді; тіл ауыстыру мен іздеуге JavaScript қажет."
   }

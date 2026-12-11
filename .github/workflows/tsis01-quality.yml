@@ -1,0 +1,30 @@
+name: TSIS01 quality
+on:
+  push:
+    branches: [tsis-01]
+    paths: ['tsis-01/site/**', 'tsis-01/evidence/capture-site.cjs', '.github/workflows/tsis01-quality.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tsis-01/tests/site.test.mjs
+      - run: npm install --prefix /tmp/visual playwright@1.56.1 axe-core@4.10.3 && /tmp/visual/node_modules/.bin/playwright install --with-deps chromium firefox
+      - run: |
+          (cd tsis-01/site && python3 -m http.server 4180 --bind 127.0.0.1 >/tmp/tsis-site.log 2>&1) &
+          node tsis-01/evidence/capture-site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tsis01-quality
+          path: |
+            tsis-01/evidence/local-*.png
+            tsis-01/evidence/axe.json
+            tsis-01/evidence/browser-results.json

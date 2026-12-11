@@ -6,11 +6,10 @@ const count = document.querySelector('#result-count');
 const cards = [...document.querySelectorAll('[data-project]')];
 const requested = new URL(location.href).searchParams.get('lang');
 let locale = Object.hasOwn(content, requested) ? requested : 'en';
-let hasValidationError = false;
 
 function filterProjects() {
   const raw = query.value;
-  hasValidationError = [...raw].length > 60;
+  const hasValidationError = [...raw].length > 60;
   query.setAttribute('aria-invalid', String(hasValidationError));
   error.textContent = hasValidationError ? content[locale].searchError : '';
   const needle = raw.trim().toLocaleLowerCase(locale);
