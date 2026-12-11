@@ -1,0 +1,4 @@
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+
+Project file list: week-13/app/src/campusAvailability.ts, week-13/app/src/campusAvailability.test.ts, week-13/app/src/validation.ts, week-13/app/src/booking.ts, week-13/app/src/lib/availabilityPolicy.ts, week-13/app/src/App.tsx, week-13/app/AGENTS.md.
+Test command: cd week-13/app && npm test. Additional required checks: npm run typecheck; npm run lint; npm run build. Issue #19 is linked to #18. This is a task design, not an agent run.

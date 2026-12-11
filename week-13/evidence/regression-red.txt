@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/week13-feature/week-13/app
+
+ ✓ src/campusAvailability.test.ts (22 tests) 9ms
+ ❯ src/durationFeedback.test.ts (3 tests | 2 failed) 17ms
+   × C3: 121 minutes is too_long and explains 120, entered duration and next action 14ms
+     → expected 'Unavailable: duration must not exceed…' to be '121 minutes is too long: a booking ca…' // Object.is equality
+   ✓ C2: duration 120 remains available 0ms
+   × C3: feedback reflects another valid over-limit duration 1ms
+     → expected 'Unavailable: duration must not exceed…' to be '122 minutes is too long: a booking ca…' // Object.is equality
+ ✓ src/explain.test.ts (17 tests) 16ms
+ ✓ src/booking.test.ts (21 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/durationFeedback.test.ts > C3: 121 minutes is too_long and explains 120, entered duration and next action
+AssertionError: expected 'Unavailable: duration must not exceed…' to be '121 minutes is too long: a booking ca…' // Object.is equality
+
+Expected: "121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less."
+Received: "Unavailable: duration must not exceed 120 minutes."
+
+ ❯ src/durationFeedback.test.ts:9:25
+      7|  expect(result.reasonCode).toBe('too_long');
+      8|  expect(result.isAvailable).toBe(false);
+      9|  expect(result.message).toBe('121 minutes is too long: a booking can l…
+       |                         ^
+     10|  expect(JSON.stringify(CONTRACT_BOOKINGS)).toBe(before);
+     11| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/durationFeedback.test.ts > C3: feedback reflects another valid over-limit duration
+AssertionError: expected 'Unavailable: duration must not exceed…' to be '122 minutes is too long: a booking ca…' // Object.is equality
+
+Expected: "122 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less."
+Received: "Unavailable: duration must not exceed 120 minutes."
+
+ ❯ src/durationFeedback.test.ts:16:74
+     14| });
+     15| it('C3: feedback reflects another valid over-limit duration',()=>{
+     16|  expect(checkCampusAvailability({...input,durationMinutes:122}).messag…
+       |                                                                          ^
+     17| });
+     18| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 61 passed (63)
+   Start at  23:04:35
+   Duration  789ms (transform 336ms, setup 0ms, collect 564ms, tests 50ms, environment 1ms, prepare 355ms)
+

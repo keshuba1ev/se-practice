@@ -1,0 +1,84 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v3.2.4 /workspace/scratch/ab26a17e9871/week13-work/week-13/app
+
+stdout | src/week13-cases.temp.test.ts > C1–C7 fixed dataset observation
+{"id":"C1","isAvailable":false,"reasonCode":"invalid_time","message":"Enter valid HH:MM clocks and a positive whole duration within this day; choose yes or no for blocked."}
+{"id":"C2","isAvailable":true,"reasonCode":"available","message":"Available: this interval does not overlap a booking."}
+{"id":"C3","isAvailable":false,"reasonCode":"too_long","message":"Unavailable: duration must not exceed 120 minutes."}
+{"id":"C4","isAvailable":false,"reasonCode":"overlap","message":"Unavailable: this interval overlaps an existing booking."}
+{"id":"C5","isAvailable":false,"reasonCode":"room_blocked","message":"Unavailable: this room is blocked."}
+{"id":"C6","isAvailable":true,"reasonCode":"available","message":"Available: this interval does not overlap a booking."}
+{"id":"C7","reasonCode":"unchanged","message":"[{\"id\":\"B1\",\"start\":600,\"end\":660},{\"id\":\"B2\",\"start\":840,\"end\":900}]"}
+
+ ✓ src/week13-cases.temp.test.ts > C1–C7 fixed dataset observation 2ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T1: available 2ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T2: overlap 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T3: room_blocked 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T4: invalid_time 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T5: too_long 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T6: past_time 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T7: available 0ms
+ ✓ src/campusAvailability.test.ts > fixed common contract > T8: unchanged bookings after T1–T7 1ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration abc 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration -5 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration <img src=x onerror=alert(1)> 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration  0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration 1.5 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration 1.5 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration NaN 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration Infinity 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects duration null 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects a malformed clock 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC2: rejects crossing midnight before too_long 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC1: equal now is past_time before blocked 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC2: too_long precedes blocked 0ms
+ ✓ src/campusAvailability.test.ts > SC6: validation and rule order > SC6: rejects unknown blocked value 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T01 AC4 touching after 1ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T02 AC1 starts now 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T03 AC1 zero duration 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T04 AC1 reversed 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T05 AC1 past day end 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T06 AC2 exactly 120 minutes 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T07 AC2 121 minutes 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T08 AC4 touching before 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T09 AC4 partial overlap 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T10 AC4 contains existing booking 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T11 AC4 inside existing booking 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T12 AC4 identical interval 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T13 AC3 blocked 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > T14 AC4 empty bookings 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > AC5 accepted check preserves existing booking data 1ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > X1 AC1 ending exactly at midnight 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > X2 AC4 overlap with the second existing booking 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > E1 AC1 first future minute is permitted 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > E2 AC4 gap touches both existing bookings 0ms
+ ✓ src/booking.test.ts > canBook: fixed acceptance criteria > E3 AC5 repeated accepted checks keep all data unchanged 0ms
+ ✓ src/booking.test.ts > R2 AC4 AC5: boolean and UI adapters share one pure policy 1ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E1 F1 F2: touching endpoint remains available and is explained 3ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E2 F1 F2: overlap remains unavailable and the explanation names overlap 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E3 F1 F2: blocked room uses the deterministic room_blocked reason 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E4 F1 F3: reversed valid clock values are explained as invalid_time 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E5 F1 F2: past_time comes from the checker and remains unavailable 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E6 F3: empty label rejects before calling the adapter 1ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E7 F3: 500-character label is rejected before the adapter 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E8 F4: never-answering adapter falls back exactly at the bounded timeout 3ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > E9 F4: throwing adapter produces fallback and preserves the result 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F2: a contradictory output is rejected rather than overriding a status 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F2: invented time and booking details produce only the deterministic fallback 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F3: malformed clock values and inconsistent reason/status are rejected 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F2: untrusted markup and overlong model output are rejected 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F1: duration and midnight reasons preserve booking rules 0ms
+ ✓ src/explain.test.ts > explanation contract and deterministic decisions > F3: adapter sees only frozen contract fields and cannot obey label instructions 0ms
+ ✓ src/explain.test.ts > V1 F3: impossible available intervals reject before adapter invocation 0ms
+ ✓ src/explain.test.ts > V2 F2: changing getter is read once and only validated text is returned 0ms
+
+ Test Files  4 passed (4)
+      Tests  61 passed (61)
+   Start at  23:03:17
+   Duration  468ms (transform 270ms, setup 0ms, collect 401ms, tests 27ms, environment 1ms, prepare 486ms)
+

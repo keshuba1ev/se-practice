@@ -1,0 +1,48 @@
+name: Week 13 baseline and feature evidence
+on:
+  push:
+    branches: [week-13]
+    paths: ['week-13/evidence/capture-workflow.cjs', '.github/workflows/week13-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e08a9739f65199be31af5145b06b36109859704f
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: de4602e8881e75782109e25957a180419cbb9435
+          path: feature
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts && npm test && npm run typecheck && npm run lint && npm run build
+        working-directory: baseline/week-13/app
+      - name: Verify feature using identical locked dependencies
+        run: |
+          ln -s "$GITHUB_WORKSPACE/baseline/week-13/app/node_modules" feature/week-13/app/node_modules
+          cd feature/week-13/app
+          npm test && npm run typecheck && npm run lint && npm run build
+      - run: npm install --prefix /tmp/visual playwright@1.56.1 && /tmp/visual/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run C1-C7 on both built pages
+        run: |
+          (cd baseline/week-13/app && npm run preview -- --host 127.0.0.1 --port 4177 --strictPort > /tmp/w13-before.log 2>&1) &
+          (cd feature/week-13/app && npm run preview -- --host 127.0.0.1 --port 4178 --strictPort > /tmp/w13-after.log 2>&1) &
+          node week-13/evidence/capture-workflow.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week13-browser-evidence
+          path: |
+            week-13/evidence/before.png
+            week-13/evidence/after.png
+            week-13/evidence/browser-cases.json

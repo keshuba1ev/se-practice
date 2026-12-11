@@ -1,0 +1,41 @@
+schema: 1
+week: "13"
+student:
+  name: "Keshubayev Abylay"
+  student_id: "24B031847"
+  github: "keshuba1ev"
+assistant:
+  tool: "Codex in ChatGPT Work Mode"
+  model: "GPT-6 (deployment identifier not displayed)"
+project:
+  starting_point: "week-12"
+  baseline_commit: "e08a9739f65199be31af5145b06b36109859704f"
+  language: "ts"
+workflow:
+  issues: [18, 19]
+  pull_request: 20
+  reviewer: "not provided"
+  reviewed_pr: "not performed"
+  decision: "no-merge"
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 1
+checker:
+  pass: 16
+  fail: 5
+  error: 0
+  commit: "b8cf4a3"
+  known_fails: [A1, L1, L4, L7, L8]
+review_findings:
+  - "C3: too_long is unchanged; feature feedback now names121,120 and the next action"
+  - "Issue #19: regression red2 failures became63/63 green after the message-only fix"
+  - "Gate 5: no human approval exists, so PR #20 is NO MERGE and remains open"
+  - "campusAvailability.ts: numeric interpolation is not evidence of a secret leak"
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,166 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 16,
+    "FAIL": 5,
+    "ERROR": 0
+  },
+  "total": 21,
+  "rows": [
+    {
+      "id": "A1",
+      "title": "app/: a test for 121 that checks too_long and a message naming 120",
+      "verdict": "FAIL",
+      "message": "no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4)"
+    },
+    {
+      "id": "A2",
+      "title": "app/README.md: how to set it up and the test command",
+      "verdict": "PASS",
+      "message": "app/README.md: setup and tests"
+    },
+    {
+      "id": "A3",
+      "title": "app/.gitignore: .env and a generated folder",
+      "verdict": "PASS",
+      "message": "app/.gitignore: .env and generated files"
+    },
+    {
+      "id": "A4",
+      "title": "app/ is clean: no .env, dependencies, nested .git or keys; under 10 MB",
+      "verdict": "PASS",
+      "message": "clean"
+    },
+    {
+      "id": "E1",
+      "title": "evidence/: a real screenshot of the issues (issues.png)",
+      "verdict": "PASS",
+      "message": "evidence/issues.jpg"
+    },
+    {
+      "id": "E2",
+      "title": "evidence/: the 121-minute message before and after (before, after)",
+      "verdict": "PASS",
+      "message": "before and after"
+    },
+    {
+      "id": "E3",
+      "title": "evidence/: a real screenshot of the PR conversation (pr-...)",
+      "verdict": "PASS",
+      "message": "evidence/pr-no-review.jpg"
+    },
+    {
+      "id": "D1",
+      "title": "evidence/fix.diff: app/ only, at most 6 files, a test line with 121, no key",
+      "verdict": "PASS",
+      "message": "2 file(s) in app/, the regression test added"
+    },
+    {
+      "id": "L1",
+      "title": "report 1: starting point, baseline commit, stack, test command, three usernames, AI chat",
+      "verdict": "FAIL",
+      "message": "section 1 needs: your reviewer's username as a GitHub username (letters, digits, hyphens), the classmate's username as a GitHub username (letters, digits, hyphens)"
+    },
+    {
+      "id": "L2",
+      "title": "report 2: README and .gitignore recorded, .env verified ignored, the baseline tests run",
+      "verdict": "PASS",
+      "message": ".env verified ignored, the baseline tests run"
+    },
+    {
+      "id": "L3",
+      "title": "report 3: two issues, complete, numbered and linked",
+      "verdict": "PASS",
+      "message": "issues #18 and #19, complete and linked"
+    },
+    {
+      "id": "L4",
+      "title": "report 4: the branch, commits referencing an issue, files in app/, the message before and after",
+      "verdict": "FAIL",
+      "message": "section 4.3: \"app/src/durationFeedback.test.ts\" is not a file in app/"
+    },
+    {
+      "id": "L5",
+      "title": "report 5: C1-C7 before and after, reason codes unchanged, C3's message new, the suite run",
+      "verdict": "PASS",
+      "message": "C1-C7 before and after, codes unchanged, 7/7 PASS"
+    },
+    {
+      "id": "L6",
+      "title": "report 6: the PR into week-13 in your repo, four headings, both issues linked",
+      "verdict": "PASS",
+      "message": "PR #20 into week-13, four headings, both issues"
+    },
+    {
+      "id": "L7",
+      "title": "report 7.1: the review received: a classmate, 2+ comments answered, a justified decision",
+      "verdict": "FAIL",
+      "message": "section 7.1 needs: the reviewer's GitHub username; 2+ substantive comments (5+ words) with your answer and what changed (found 0); one answer after **Decision:** - approve, request changes or reject"
+    },
+    {
+      "id": "L8",
+      "title": "report 7.2: the review given: a classmate's PR, 2+ comments, a justified decision",
+      "verdict": "FAIL",
+      "message": "section 7.2 needs: the URL of the PR you reviewed; 2+ substantive comments (5+ words) with the author's answer (found 0); one answer after **Decision:** - approve, request changes or reject"
+    },
+    {
+      "id": "L9",
+      "title": "report 8: the AI review read-only, three reviewers, 3+ findings classified",
+      "verdict": "PASS",
+      "message": "read-only, three reviewers, 3 findings, 1 confirmed"
+    },
+    {
+      "id": "L10",
+      "title": "report 9.1-9.2: the deck's agent-task prompt as sent, the nine-row task",
+      "verdict": "PASS",
+      "message": "the deck's prompt as sent, a bounded nine-row task"
+    },
+    {
+      "id": "L11",
+      "title": "report 9.3: five gates, the decision consistent with them, the history",
+      "verdict": "PASS",
+      "message": "five gates, NO MERGE, history pasted"
+    },
+    {
+      "id": "L12",
+      "title": "report 9.4: the evidence trace, consistent with sections 3-7",
+      "verdict": "PASS",
+      "message": "issue, branch, commits, PR, reviewer and status agree with sections 3-9"
+    },
+    {
+      "id": "L13",
+      "title": "report 10: the reflection, 80-150 words, naming an issue, a case or a comment",
+      "verdict": "PASS",
+      "message": "126 words, specific"
+    }
+  ],
+  "measured": {
+    "app_files": 32,
+    "diff_files": 2,
+    "starting_point": "week-12",
+    "baseline_commit": "e08a9739f65199be31af5145b06b36109859704f",
+    "github": "keshuba1ev",
+    "reviewer": null,
+    "reviewee": null,
+    "issues": [
+      18,
+      19
+    ],
+    "branch": "fix/duration-feedback",
+    "commits": [
+      "f07553b",
+      "de4602e"
+    ],
+    "cases": 7,
+    "cases_pass": 7,
+    "pull_request": 20,
+    "reviewed_by": null,
+    "review_received": null,
+    "reviewed_pr": null,
+    "findings": 3,
+    "findings_confirmed": 1,
+    "decision": "no-merge",
+    "merge_commit": null,
+    "reflection_words": 126
+  }
+}

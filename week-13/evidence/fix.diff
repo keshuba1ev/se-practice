@@ -1,0 +1,36 @@
+diff --git a/week-13/app/src/campusAvailability.ts b/week-13/app/src/campusAvailability.ts
+index 8583d91..b56c61a 100644
+--- a/week-13/app/src/campusAvailability.ts
++++ b/week-13/app/src/campusAvailability.ts
+@@ -19,5 +19,7 @@ export interface AvailabilityOutput { isAvailable: boolean; reasonCode: Availabi
+ export function checkCampusAvailability(input: FormInput): AvailabilityOutput {
+   const valid = validateInput(input);
+   const reasonCode = valid ? availabilityReason({ ...valid, bookings: CONTRACT_BOOKINGS }) : 'invalid_time';
+-  return { isAvailable: reasonCode === 'available', reasonCode, message: MESSAGES[reasonCode] };
++  return { isAvailable: reasonCode === 'available', reasonCode, message: reasonCode === 'too_long' && valid
++    ? `${valid.end - valid.start} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.`
++    : MESSAGES[reasonCode] };
+ }
+diff --git a/week-13/app/src/durationFeedback.test.ts b/week-13/app/src/durationFeedback.test.ts
+new file mode 100644
+index 0000000..4f847db
+--- /dev/null
++++ b/week-13/app/src/durationFeedback.test.ts
+@@ -0,0 +1,17 @@
++import { expect, it } from 'vitest';
++import { checkCampusAvailability, CONTRACT_BOOKINGS } from './campusAvailability';
++const input={start:'11:30',durationMinutes:121,roomBlocked:'no',now:'09:00'};
++it('C3: 121 minutes is too_long and explains 120, entered duration and next action',()=>{
++ const before=JSON.stringify(CONTRACT_BOOKINGS);
++ const result=checkCampusAvailability(input);
++ expect(result.reasonCode).toBe('too_long');
++ expect(result.isAvailable).toBe(false);
++ expect(result.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.');
++ expect(JSON.stringify(CONTRACT_BOOKINGS)).toBe(before);
++});
++it('C2: duration 120 remains available',()=>{
++ expect(checkCampusAvailability({...input,durationMinutes:120}).reasonCode).toBe('available');
++});
++it('C3: feedback reflects another valid over-limit duration',()=>{
++ expect(checkCampusAvailability({...input,durationMinutes:122}).message).toBe('122 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.');
++});
