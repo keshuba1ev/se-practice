@@ -19,5 +19,7 @@ export interface AvailabilityOutput { isAvailable: boolean; reasonCode: Availabi
 export function checkCampusAvailability(input: FormInput): AvailabilityOutput {
   const valid = validateInput(input);
   const reasonCode = valid ? availabilityReason({ ...valid, bookings: CONTRACT_BOOKINGS }) : 'invalid_time';
-  return { isAvailable: reasonCode === 'available', reasonCode, message: MESSAGES[reasonCode] };
+  return { isAvailable: reasonCode === 'available', reasonCode, message: reasonCode === 'too_long' && valid
+    ? `${valid.end - valid.start} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.`
+    : MESSAGES[reasonCode] };
 }
