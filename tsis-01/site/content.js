@@ -49,7 +49,10 @@ export const content = {
     "privacyTitle": "Privacy by design",
     "privacyText": "This application adds no analytics or tracking storage and collects no messages. Search runs locally. The hosting provider may use technical cookies; GitHub has its own privacy policy.",
     "footer": "Made as an original learning notebook.",
-    "noScript": "JavaScript is disabled. English content and all source/contact links remain available; language switching and search need JavaScript."
+    "noScript": "JavaScript is disabled. English content and all source/contact links remain available; language switching and search need JavaScript.",
+    "educationTitle": "Education",
+    "educationText": "Graduate of Nazarbayev Intellectual School of Physics and Mathematics in Semey.",
+    "portraitAlt": "Portrait of Abylay Keshubayev"
   },
   "ru": {
     "title": "Абылай Кешубаев — Учебный дневник",
@@ -101,7 +104,10 @@ export const content = {
     "privacyTitle": "Забота о приватности",
     "privacyText": "Приложение не добавляет аналитику и хранилище отслеживания, не собирает сообщения. Поиск локальный. Хостинг может использовать технические cookies; у GitHub своя политика конфиденциальности.",
     "footer": "Создано как оригинальный учебный дневник.",
-    "noScript": "JavaScript отключён. Английский текст и ссылки на код и контакты доступны; смена языка и поиск требуют JavaScript."
+    "noScript": "JavaScript отключён. Английский текст и ссылки на код и контакты доступны; смена языка и поиск требуют JavaScript.",
+    "educationTitle": "Образование",
+    "educationText": "Выпускник Назарбаев Интеллектуальной школы физико-математического направления города Семей.",
+    "portraitAlt": "Портрет Абылая Кешубаева"
   },
   "kk": {
     "title": "Абылай Кешубаев — Оқу күнделігі",
@@ -153,6 +159,9 @@ export const content = {
     "privacyTitle": "Құпиялықты сақтау",
     "privacyText": "Қолданба аналитика мен бақылау қоймасын қоспайды, хабарламаларды жинамайды. Іздеу жергілікті орындалады. Хостинг техникалық cookies қолдануы мүмкін; GitHub өз құпиялық саясатын қолданады.",
     "footer": "Түпнұсқа оқу күнделігі ретінде жасалған.",
-    "noScript": "JavaScript өшірулі. Ағылшын мәтіні, код пен байланыс сілтемелері қолжетімді; тіл ауыстыру мен іздеуге JavaScript қажет."
+    "noScript": "JavaScript өшірулі. Ағылшын мәтіні, код пен байланыс сілтемелері қолжетімді; тіл ауыстыру мен іздеуге JavaScript қажет.",
+    "educationTitle": "Білім",
+    "educationText": "Семей қаласындағы физика-математика бағытындағы Назарбаев Зияткерлік мектебінің түлегі.",
+    "portraitAlt": "Абылай Кешубаевтың портреті"
   }
 };

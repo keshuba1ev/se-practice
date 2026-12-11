@@ -113,14 +113,14 @@ Non-functional requirements covering all seven qualities:
 | Projects Smart Campus and Seat Quote | implemented | implemented | implemented | Own course repository and actual implemented projects | Describe truthfully as learning work with AI help |
 | Learning direction/future plans | implemented | implemented | implemented | Owner supplied public facts; broader claims omitted | No claims of completed qualifications |
 | Contact/privacy text | implemented | implemented | implemented | Original content | GitHub link only; no email/phone |
-| Photography,icons,certificates | n/a | n/a | n/a | None used | No third-party image or document permission required |
+| Owner portrait | same photo | same photo | same photo | Owner-uploaded photo; authorized2026-12-12 | User explicitly requested publication; original image, CSS presentation |
 
 ### 3.2 Personal details
 
 | Detail | Decision | Why |
 | --- | --- | --- |
 | Name/GitHub profile | public | Owner supplied biography and authorized personal site |
-| Education/major/high school | omitted | Only publish exact confirmed wording,otherwise omit |
+| School | public | Owner confirmed NIS Physics and Mathematics, Semey; no graduation year or degree inferred |
 | Student identifier | omitted | Prohibited on website and subdomain |
 | Phone,address,grades,documents | omitted | Unnecessary and prohibited; no actual values recorded here |
 | Other people's names/photos | omitted | No consent and no need |
@@ -416,3 +416,6 @@ The checker is structural: a PASS does not prove full human translation review, 
 
 
 Editorial disclosure (outside student reflection): owner supplied the account; AI corrected attribution, kk terminology and scope. It is not claimed to be wholly without AI assistance.
+
+
+Post-launch profile update (2026-12-12): owner explicitly supplied portrait and confirmed school. Added local portrait.webp (original WebP, no generative editing), localized alt and education in kk/ru/en. Original launch tag remains immutable; this update is a later version. Full-height original image is published; CSS controls layout only. No graduation year or university degree inferred.

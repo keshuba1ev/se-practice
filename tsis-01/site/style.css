@@ -345,3 +345,13 @@ body {
 
 }
 
+
+/* Owner-approved portrait and education, added after launch. */
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,310px); gap:3rem; align-items:center; }
+.hero-copy { min-width:0; }
+.hero h1 { font-size:clamp(3rem,5.6vw,5rem); }
+.portrait-frame { margin:0; align-self:center; transform:rotate(2deg); background:var(--white); padding:.65rem; border:1px solid var(--line); box-shadow:10px 12px 0 #182e4010; }
+.portrait-frame img { display:block; width:100%; height:auto; aspect-ratio:3 / 4; object-fit:cover; object-position:35% center; }
+.portrait-frame figcaption { font-size:.65rem; letter-spacing:.17em; padding:.65rem .2rem .1rem; color:var(--ink); }
+.education { border-left:3px solid var(--accent); padding:.2rem 0 .2rem 1.2rem; margin:1.8rem 0; }
+@media(max-width:760px) { .hero { grid-template-columns:1fr; gap:2rem; } .portrait-frame { width:min(100%,290px); justify-self:center; } }

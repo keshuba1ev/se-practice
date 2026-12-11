@@ -1,4 +1,4 @@
-import { content } from './content.js?v=release2';
+import { content } from './content.js?v=profile4';
 const query = document.querySelector('#project-query');
 const form = document.querySelector('#search-form');
 const error = document.querySelector('#search-error');
@@ -31,6 +31,9 @@ function setLocale(next) {
   document.querySelector('meta[name="description"]').content = text.description;
   for (const element of document.querySelectorAll('[data-i18n]')) {
     element.textContent = text[element.dataset.i18n];
+  }
+  for (const image of document.querySelectorAll("[data-i18n-alt]")) {
+    image.alt = text[image.dataset.i18nAlt];
   }
   query.placeholder = text.searchPlaceholder;
   document.querySelector('.languages').setAttribute('aria-label', text.language);

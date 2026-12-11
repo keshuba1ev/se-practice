@@ -9,7 +9,7 @@ const js=readFileSync(path.join(site,'app.js'),'utf8');
 const dictSource=readFileSync(path.join(site,'content.js'),'utf8');
 const content=JSON.parse(dictSource.replace('export const content = ','').replace(/;\s*$/,''));
 const source=readdirSync(site).filter(x=>/\.(html|css|js)$/.test(x)).map(x=>readFileSync(path.join(site,x),'utf8')).join('\n');
-test('three dictionaries contain exactly 50 identical flat keys',()=>{assert.deepEqual(Object.keys(content).sort(),['en','kk','ru']);for(const d of Object.values(content)){assert.equal(Object.keys(d).length,50);assert.deepEqual(Object.keys(d),Object.keys(content.en));assert.ok(Object.values(d).every(v=>typeof v==='string'&&v.length));}});
+test('three dictionaries contain exactly 53 identical flat keys',()=>{assert.deepEqual(Object.keys(content).sort(),['en','kk','ru']);for(const d of Object.values(content)){assert.equal(Object.keys(d).length,53);assert.deepEqual(Object.keys(d),Object.keys(content.en));assert.ok(Object.values(d).every(v=>typeof v==='string'&&v.length));}});
 test('metadata navigation buttons and validation are translated',()=>{for(const k of ['title','description','navAbout','navProjects','searchButton','resetButton','searchError']){assert.notEqual(content.en[k],content.ru[k]);assert.notEqual(content.en[k],content.kk[k]);}});
 test('UTF-8 Kazakh letters survive source decoding',()=>{assert.ok(/[әғқңөұүі]/i.test(dictSource));assert.ok(!source.includes('\ufffd'));assert.match(html,/<meta charset="utf-8">/);});
 test('no prohibited identifier patterns or private contact fields',()=>{assert.doesNotMatch(source,/\b\d{12}\b|\+7[\s(-]*\d|mailto:|type=["'](?:email|tel)/i);});
@@ -24,3 +24,5 @@ test('locale allowlist hash-safe URL and Unicode validation are present',()=>{as
 
 test('search is initially disabled to prevent native GET without JavaScript',()=>{assert.match(html,/id="project-query" disabled/);assert.match(html,/data-i18n="searchButton" disabled/);assert.match(js,/control.disabled = false/);});
 test('privacy supporting content is not a nested complementary landmark',()=>{assert.doesNotMatch(html,/<aside[ >]/);assert.match(html,/class="privacy-note"/);});
+
+test("owner portrait has dimensions, local asset and translated alt",()=>{assert.ok(existsSync(path.join(site,"portrait.webp")));assert.match(html,/src="portrait.webp" width="960" height="1280" alt="[^"]+"/);for(const d of Object.values(content))assert.ok(d.educationText&&d.portraitAlt);assert.match(js,/image.alt = text/);});
