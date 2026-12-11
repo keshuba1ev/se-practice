@@ -339,6 +339,7 @@ Scope modification from the generic answer: use the real existing campusAvailabi
 Actual git log --oneline --graph -n12 on week-13 after the no-merge decision:
 
 ```text
+* b8cf4a3 week-13: document evidence and preserve NO MERGE for missing human review
 * 9c26b07 week-13: preserve red-green logs and compare baseline with feature in CI
 * e08a973 week-13: baseline with README and .gitignore
 * 4e8a0cd week-01: manual solution for marks statistics
@@ -368,7 +369,7 @@ Both issues remain open because their feature has not passed the human gate. The
 | L7 | No classmate comments or approval occurred; GitHub reviews list is empty. |
 | L8 | No classmate PR was supplied; reciprocal student review was not performed. |
 
-The validator also fails its workflow-completeness check D12 because reviewer and reviewed_pr cannot truthfully be valid identifiers without a classmate. This is disclosed separately; submission.yml known_fails accepts course-checker IDs only. NO MERGE passes the gate check but does not complete the missing collaboration. No actual test failure remains on the feature branch.
+The validator also fails its workflow-completeness check D12 because reviewer and reviewed_pr cannot truthfully be valid identifiers without a classmate. This is disclosed separately; submission.yml known_fails accepts course-checker IDs only. NO MERGE passes the gate check but does not complete the missing collaboration. No actual test failure remains on the feature branch. Final measured course checker:16 PASS,5 FAIL,0 ERROR; declaration validator:13 PASS,1 FAIL(D12). Full unedited outputs are evidence/checker-final.txt and evidence/validator-final.txt.
 
 ## 10. Reflection
 

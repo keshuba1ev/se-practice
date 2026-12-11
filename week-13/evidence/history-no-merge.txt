@@ -1,3 +1,4 @@
+* b8cf4a3 week-13: document evidence and preserve NO MERGE for missing human review
 * 9c26b07 week-13: preserve red-green logs and compare baseline with feature in CI
 * e08a973 week-13: baseline with README and .gitignore
 * 4e8a0cd week-01: manual solution for marks statistics

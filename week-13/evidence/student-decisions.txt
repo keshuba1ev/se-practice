@@ -1,0 +1,5 @@
+User decisions,2026-12-11:
+Proceed without classmate, despite explanation that human review remains incomplete; NO MERGE.
+AI-review classifications explicitly accepted: security unsupported, performance unverified, tests confirmed.
+Background-agent specification explicitly accepted:10-minute isolated test-only task; no secrets/production/deploy/dependency changes/merge; return diff/logs/draft PR; stop on red dependency. Plan only.
+Student supplied reflection and requested proofreading; original and lightly edited versions are retained.
