@@ -1,0 +1,5 @@
+Files ready: site/index.html, style.css, app.js, content.js, README.md and AGENTS.md. This is the first usable prototype; no post-generation fixes, refactoring, commits, or modifications to supplied report/design/tests were made.
+
+The complete generated implementation is preserved in these six files [code omitted here; first unchanged prototype commit hash to be supplied by the coordinating agent]. It includes a warm cream/navy/orange original learning-notebook layout, useful English fallback, 50 matching translation keys per language, owner-approved biography, two AI-assisted learning projects, GitHub-only contact, URL locale with retained anchor, metadata switching, and local Unicode-aware validation/search/reset. It uses no packages, photos, remote fonts, cookies, localStorage, or unsafe HTML rendering.
+
+No executed test or deployment result is claimed at this stage. Preserve this output unchanged for CP3 before the separate testing/debugging/refactoring exchanges.
