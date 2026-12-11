@@ -1,0 +1,17 @@
+@startuml
+package "Static personal learning notebook" {
+ component "index.html\nsemantic shell + English fallback" as HTML
+ component "style.css\nresponsive original layout" as CSS
+ component "app.js\nlocale + local filter" as Controller
+ component "content.js\nkk / ru / en dictionaries" as Content
+ HTML --> CSS : presentation
+ HTML --> Controller : enhancement
+ Controller --> Content : complete text keys
+}
+cloud "GitHub profile / project source" as GitHub
+HTML --> GitHub : user-selected external links
+note bottom of Controller
+No database, login, analytics,
+cookies or contact submission.
+end note
+@enduml

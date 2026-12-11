@@ -97,8 +97,8 @@ Non-functional requirements covering all seven qualities:
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | recorded after push | Public content and host account requested | Requirements,stories,backlog and privacy draft before any code |
-| CP2 Design | not reached | not reached | none | Pending sitemap/wireframes/UML before implementation |
+| CP1 Requirements | 2026-12-11 | 927cb4e | Public content and host account requested | Requirements,stories,backlog and privacy draft before any code |
+| CP2 Design | 2026-12-11 | recorded after push | none | Original sitemap, wireframes, editable sequence/component diagrams and architecture before code |
 | CP3 Prototype | not reached | not reached | none | Pending first unchanged AI output |
 | CP4 Quality | not reached | not reached | none | Pending executed tests and review |
 | CP5 Launch | not reached | not reached | none | Pending actual HTTPS launch; no launch claim |
@@ -144,50 +144,48 @@ Proposed contact is the owner's public GitHub profile only, pending confirmation
 
 ### 4.1 Sitemap and wireframes
 
-```text
-(paste here)
-```
+Single page index.html: #about → #projects → #learning → #contact. The same sections exist for kk,ru,en. Language is a query parameter; the anchor remains the current section.
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.svg |
+| Mobile | design/wireframe-mobile.svg |
+
+Wireframes were drawn before implementation; these are original low-fidelity layouts, not screenshots of a completed page.
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Visitor language/filter flow | sequence | design/visitor-sequence.puml |
+| Static modules and boundaries | component | design/site-components.puml |
 
 ### 4.3 Architecture
 
-| | |
+| Field | Value |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | index.html semantic shell; style.css; app.js; content.js dictionaries |
+| Navigation | Anchor links on one page, with skip link and visible focus |
+| Language switching | Allowed kk/ru/en query value; preserve location.hash, update dictionary targets, html lang and metadata |
+| Storage | No cookies, analytics, localStorage, database or submitted contact data; current locale is visible in URL |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Original learning-notebook layout with system fonts and no photos | Portfolio template, remote font and portrait | Less visual decoration, but original structure, no copyright/photo issues and fewer requests |
+| 2 | One semantic page with shared dictionary keys | Three copied HTML pages or a framework | Less duplicated layout and anchor preservation; JavaScript is needed for non-English enhancement, so English fallback must remain useful |
+| 3 | Local project-search form and GitHub contact | Backend contact form | Demonstrates validation without collecting personal data; cannot send messages from the site |
+
+These are agent-assisted design proposals consistent with the user's budget/privacy constraints; owner confirmation of content and choices is recorded separately.
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | Original CSS/HTML, no template/framework/icons/images; browser-provided system fonts | No third-party assets redistributed |
 
----
+PlantUML files are editable design source. Toolchain packages used later for testing are not shipped in site/.
 
 ## 5. Task 4 — vibe-coded implementation
 
