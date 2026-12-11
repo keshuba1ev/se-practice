@@ -6,11 +6,11 @@ PASS   D3   student.student_id                                                  
 PASS   D4   student.github                                                              student.github: keshuba1ev
 PASS   D5   assistant.tool                                                              assistant.tool: Codex in ChatGPT Work Mode
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: GPT-6 (deployment identifier not displayed)
-PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://abylay-builds.infinityfreeapp.com/ at 6f19ac3b2218268e9b2e2f91320654e5dd09c737, tag not published, kk, ru, en
+PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://abylay-builds.infinityfreeapp.com/ at da8026a325ff5eee915fb29864f0ee446c6c671c, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 18/8/0, a run now gives 18/8/0
-PASS   D10  checker.commit                                                              checker.commit: 6f19ac3
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'L4', 'L6', 'L11', 'L13', 'L15', 'W4']
+PASS   D9   checker numbers match a run made now                                        declared 25/1/0, a run now gives 25/1/0
+PASS   D10  checker.commit                                                              checker.commit: da8026a
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['L15']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 PASS   D14  honesty block answered                                                      honesty block answered

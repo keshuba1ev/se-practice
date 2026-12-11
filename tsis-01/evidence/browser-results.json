@@ -57,7 +57,7 @@
     "id": "T-10",
     "category": "accessibility",
     "result": "PASS",
-    "observed": "landmark-complementary-is-top-level"
+    "observed": "No violations"
   },
   {
     "id": "T-11",

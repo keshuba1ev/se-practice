@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-11T18:48:10.795Z",
+  "timestamp": "2026-12-11T19:05:57.985Z",
   "url": "http://127.0.0.1:4180/?lang=en#projects",
   "toolOptions": {
     "reporter": "v1"
@@ -485,6 +485,18 @@
       "nodes": []
     },
     {
+      "id": "landmark-complementary-is-top-level",
+      "impact": null,
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "description": "Ensure the complementary landmark or aside is at top level",
+      "help": "Aside should not be contained in another landmark",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/landmark-complementary-is-top-level?application=axeAPI",
+      "nodes": []
+    },
+    {
       "id": "marquee",
       "impact": null,
       "tags": [
@@ -813,7 +825,7 @@
             }
           ],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -865,7 +877,7 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -1021,7 +1033,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -1218,7 +1230,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -1254,7 +1266,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -1362,7 +1374,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -1574,7 +1586,7 @@
             }
           ],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -1610,7 +1622,7 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -1718,7 +1730,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -2052,7 +2064,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -2116,7 +2128,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -2308,7 +2320,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -2438,7 +2450,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -2474,7 +2486,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -2582,7 +2594,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -2685,7 +2697,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -2724,7 +2736,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -3116,7 +3128,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -3666,7 +3678,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -4441,7 +4453,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -4767,7 +4779,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -4853,7 +4865,7 @@
                   },
                   {
                     "ancestry": [
-                      "html > body > main:nth-child(3) > section:nth-child(5) > aside:nth-child(2) > h3:nth-child(1)"
+                      "html > body > main:nth-child(3) > section:nth-child(5) > div:nth-child(2) > h3:nth-child(1)"
                     ],
                     "level": 3
                   }
@@ -5152,7 +5164,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -5215,7 +5227,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -5281,7 +5293,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<footer><p data-i18n=\"footer\">Made as an original learning notebook.</p></footer>",
+          "html": "<footer>\n<p data-i18n=\"footer\">Made as an original learning notebook.</p>\n</footer>",
           "target": [
             "footer"
           ]
@@ -5376,7 +5388,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<footer><p data-i18n=\"footer\">Made as an original learning notebook.</p></footer>",
+          "html": "<footer>\n<p data-i18n=\"footer\">Made as an original learning notebook.</p>\n</footer>",
           "target": [
             "footer"
           ]
@@ -5500,7 +5512,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -5647,7 +5659,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<footer><p data-i18n=\"footer\">Made as an original learning notebook.</p></footer>",
+          "html": "<footer>\n<p data-i18n=\"footer\">Made as an original learning notebook.</p>\n</footer>",
           "target": [
             "footer"
           ]
@@ -6058,7 +6070,7 @@
             }
           ],
           "impact": null,
-          "html": "<ul class=\"learning-list\"><li data-i18n=\"learningOne\">Build practical applications</li><li data-i18n=\"learningTwo\">Review and test AI-generated code</li><li data-i18n=\"learningThree\">Improve architecture and accessibility</li></ul>",
+          "html": "<ul class=\"learning-list\">\n<li data-i18n=\"learningOne\">Build practical applications</li>\n<li data-i18n=\"learningTwo\">Review and test AI-generated code</li>\n<li data-i18n=\"learningThree\">Improve architecture and accessibility</li>\n</ul>",
           "target": [
             "ul"
           ]
@@ -6230,7 +6242,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -6433,7 +6445,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<nav aria-label=\"About · Projects · Learning · Contact\"><a data-i18n=\"navAbout\" href=\"#about\">About</a><a data-i18n=\"navProjects\" href=\"#projects\">Projects</a><a data-i18n=\"navLearning\" href=\"#learning\">Learning</a><a data-i18n=\"navContact\" href=\"#contact\">Contact</a></nav>",
+          "html": "<nav aria-label=\"About · Projects · Learning · Contact\">\n<a data-i18n=\"navAbout\" href=\"#about\">About</a>\n<a data-i18n=\"navProjects\" href=\"#projects\">Projects</a>\n<a data-i18n=\"navLearning\" href=\"#learning\">Learning</a>\n<a data-i18n=\"navContact\" href=\"#contact\">Contact</a>\n</nav>",
           "target": [
             "nav"
           ]
@@ -6573,7 +6585,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -6733,7 +6745,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"actions\"><a data-i18n=\"viewProjects\" class=\"button\" href=\"#projects\">Explore projects</a><a data-i18n=\"contactAction\" href=\"https://github.com/keshuba1ev\">Find me on GitHub</a></div>",
+          "html": "<div class=\"actions\">\n<a data-i18n=\"viewProjects\" class=\"button\" href=\"#projects\">Explore projects</a>\n<a data-i18n=\"contactAction\" href=\"https://github.com/keshuba1ev\">Find me on GitHub</a>\n</div>",
           "target": [
             ".actions"
           ]
@@ -6833,7 +6845,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"section-heading\"><span class=\"number\">01</span><h2 data-i18n=\"aboutTitle\" id=\"about-title\">A little context</h2></div>",
+          "html": "<div class=\"section-heading\">\n<span class=\"number\">01</span>\n<h2 data-i18n=\"aboutTitle\" id=\"about-title\">A little context</h2>\n</div>",
           "target": [
             "#about > .section-heading"
           ]
@@ -6933,7 +6945,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<article><h3 data-i18n=\"experienceTitle\">Practical experience</h3><p data-i18n=\"experienceText\">One year in ICT technical support at IoT Exponenta.</p></article>",
+          "html": "<article>\n<h3 data-i18n=\"experienceTitle\">Practical experience</h3>\n<p data-i18n=\"experienceText\">One year in ICT technical support at IoT Exponenta.</p>\n</article>",
           "target": [
             ".facts > article:nth-child(1)"
           ]
@@ -6993,7 +7005,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<article><h3 data-i18n=\"awardTitle\">A milestone</h3><p data-i18n=\"awardText\">Third place at AI HACKATHON TURKISTAN 2025.</p></article>",
+          "html": "<article>\n<h3 data-i18n=\"awardTitle\">A milestone</h3>\n<p data-i18n=\"awardText\">Third place at AI HACKATHON TURKISTAN 2025.</p>\n</article>",
           "target": [
             ".facts > article:nth-child(2)"
           ]
@@ -7053,7 +7065,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<article><h3 data-i18n=\"workTitle\">What I build now</h3><p data-i18n=\"workText\">I currently build commissioned CRMs, Telegram bots, websites and landing pages.</p></article>",
+          "html": "<article>\n<h3 data-i18n=\"workTitle\">What I build now</h3>\n<p data-i18n=\"workText\">I currently build commissioned CRMs, Telegram bots, websites and landing pages.</p>\n</article>",
           "target": [
             "article:nth-child(3)"
           ]
@@ -7133,7 +7145,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"section-heading\"><span class=\"number\">02</span><h2 data-i18n=\"projectsTitle\" id=\"projects-title\">Selected learning projects</h2></div>",
+          "html": "<div class=\"section-heading\">\n<span class=\"number\">02</span>\n<h2 data-i18n=\"projectsTitle\" id=\"projects-title\">Selected learning projects</h2>\n</div>",
           "target": [
             "#projects > .section-heading"
           ]
@@ -7273,7 +7285,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"project-query\" name=\"q\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
+          "html": "<input id=\"project-query\" type=\"search\" placeholder=\"Try campus or quote\" aria-describedby=\"search-hint search-error\" aria-invalid=\"false\" style=\"\">",
           "target": [
             "#project-query"
           ]
@@ -7673,7 +7685,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"section-heading\"><span class=\"number\">03</span><h2 data-i18n=\"learningTitle\" id=\"learning-title\">The next chapter</h2></div>",
+          "html": "<div class=\"section-heading\">\n<span class=\"number\">03</span>\n<h2 data-i18n=\"learningTitle\" id=\"learning-title\">The next chapter</h2>\n</div>",
           "target": [
             "#learning > .section-heading"
           ]
@@ -7753,7 +7765,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<ul class=\"learning-list\"><li data-i18n=\"learningOne\">Build practical applications</li><li data-i18n=\"learningTwo\">Review and test AI-generated code</li><li data-i18n=\"learningThree\">Improve architecture and accessibility</li></ul>",
+          "html": "<ul class=\"learning-list\">\n<li data-i18n=\"learningOne\">Build practical applications</li>\n<li data-i18n=\"learningTwo\">Review and test AI-generated code</li>\n<li data-i18n=\"learningThree\">Improve architecture and accessibility</li>\n</ul>",
           "target": [
             "ul"
           ]
@@ -7853,9 +7865,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><h2 data-i18n=\"contactTitle\" id=\"contact-title\">Let’s connect</h2><p data-i18n=\"contactText\">My public GitHub profile is the contact route for this notebook.</p><a data-i18n=\"github\" class=\"button\" href=\"https://github.com/keshuba1ev\">Open GitHub profile</a></div>",
+          "html": "<div>\n<h2 data-i18n=\"contactTitle\" id=\"contact-title\">Let’s connect</h2>\n<p data-i18n=\"contactText\">My public GitHub profile is the contact route for this notebook.</p>\n<a data-i18n=\"github\" class=\"button\" href=\"https://github.com/keshuba1ev\">Open GitHub profile</a>\n</div>",
           "target": [
-            "#contact > div"
+            "#contact > div:nth-child(1)"
           ]
         },
         {
@@ -7933,9 +7945,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<aside><h3 data-i18n=\"privacyTitle\">Privacy by design</h3><p data-i18n=\"privacyText\">This application adds no analytics or tracking storage and collects no messages. Search runs locally. The hosting provider may use technical cookies; GitHub has its own privacy policy.</p></aside>",
+          "html": "<div class=\"privacy-note\">",
           "target": [
-            "aside"
+            ".privacy-note"
           ]
         },
         {
@@ -7993,7 +8005,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<footer><p data-i18n=\"footer\">Made as an original learning notebook.</p></footer>",
+          "html": "<footer>\n<p data-i18n=\"footer\">Made as an original learning notebook.</p>\n</footer>",
           "target": [
             "footer"
           ]
@@ -8081,7 +8093,7 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">KK</button>",
+          "html": "<button type=\"button\" data-lang=\"kk\" lang=\"kk\" aria-pressed=\"false\">ҚАЗ</button>",
           "target": [
             "button[data-lang=\"kk\"]"
           ]
@@ -8126,40 +8138,5 @@
     }
   ],
   "incomplete": [],
-  "violations": [
-    {
-      "id": "landmark-complementary-is-top-level",
-      "impact": "moderate",
-      "tags": [
-        "cat.semantics",
-        "best-practice"
-      ],
-      "description": "Ensure the complementary landmark or aside is at top level",
-      "help": "Aside should not be contained in another landmark",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/landmark-complementary-is-top-level?application=axeAPI",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "landmark-is-top-level",
-              "data": {
-                "role": null
-              },
-              "relatedNodes": [],
-              "impact": "moderate",
-              "message": "The null landmark is contained in another landmark."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "moderate",
-          "html": "<aside><h3 data-i18n=\"privacyTitle\">Privacy by design</h3><p data-i18n=\"privacyText\">This application adds no analytics or tracking storage and collects no messages. Search runs locally. The hosting provider may use technical cookies; GitHub has its own privacy policy.</p></aside>",
-          "target": [
-            "aside"
-          ],
-          "failureSummary": "Fix any of the following:\n  The null landmark is contained in another landmark."
-        }
-      ]
-    }
-  ]
+  "violations": []
 }

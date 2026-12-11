@@ -1,0 +1,15 @@
+The cause is `site/index.html:2`: the search form contains an enabled input named `q` and a submit button. Only the handler in `site/app.js:49–52` calls `preventDefault()`. If the module never loads, native HTML form behavior sends `q` in a GET request to the current page. The noscript message explains the limitation but does not prevent submission.
+
+Use progressive enhancement:
+
+1. Wrap the search input and buttons in a `<fieldset disabled>` in the initial HTML. Add a localized notice that search requires JavaScript.
+2. Attach the existing submit/reset handlers.
+3. Initialize the locale successfully.
+4. Only then enable the fieldset and hide the notice.
+5. Remove the input’s `name="q"` as additional protection against accidental serialization; the script reads its value directly.
+
+Keep the English introduction, project cards, navigation and GitHub links outside the disabled fieldset. They remain useful if JavaScript fails. With no module, search stays visibly unavailable and cannot submit typed query text.
+
+Verify with JavaScript disabled and again with `app.js` blocked: search controls must remain disabled, English content and links must work, and no query request should occur. With JavaScript enabled, test a match, empty query, reset and a 61-code-point query in all three languages; filtering must remain local and the URL must retain its section fragment.
+
+This is a source-based diagnosis and proposed fix. No edits or browser tests were performed in this exchange.

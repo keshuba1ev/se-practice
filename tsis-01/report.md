@@ -109,10 +109,10 @@ Non-functional requirements covering all seven qualities:
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Introduction/learning focus | planned | planned | planned | Owner supplied/confirmed facts only | Owner supplied public facts in chat |
-| Projects Smart Campus and Seat Quote | planned | planned | planned | Own course repository and actual implemented projects | Describe truthfully as learning work with AI help |
-| Learning direction/future plans | planned | planned | planned | Owner confirmation pending | No claims of completed qualifications |
-| Contact/privacy text | planned | planned | planned | Original content | GitHub link only; no email/phone |
+| Introduction/learning focus | implemented | implemented | implemented | Owner supplied/confirmed facts only | Owner supplied public facts in chat |
+| Projects Smart Campus and Seat Quote | implemented | implemented | implemented | Own course repository and actual implemented projects | Describe truthfully as learning work with AI help |
+| Learning direction/future plans | implemented | implemented | implemented | Owner supplied public facts; broader claims omitted | No claims of completed qualifications |
+| Contact/privacy text | implemented | implemented | implemented | Original content | GitHub link only; no email/phone |
 | Photography,icons,certificates | n/a | n/a | n/a | None used | No third-party image or document permission required |
 
 ### 3.2 Personal details
@@ -175,7 +175,7 @@ Wireframes were drawn before implementation; these are original low-fidelity lay
 | Page or component structure | index.html semantic shell; style.css; app.js; content.js dictionaries |
 | Navigation | Anchor links on one page, with skip link and visible focus |
 | Language switching | Allowed kk/ru/en query value; preserve location.hash, update dictionary targets, html lang and metadata |
-| Storage | No cookies, analytics, localStorage, database or submitted contact data; current locale is visible in URL |
+| Storage | Application adds no cookies, analytics, localStorage, database or submitted contact data; host may use technical cookies; current locale is visible in URL |
 
 ### 4.4 Design decisions
 
@@ -278,9 +278,9 @@ Exchange2 IMPLEMENTATION. Save exact prompt + complete response. Immediately bui
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| node --test tests/site.test.mjs | Source contracts, dictionary parity, privacy and module behavior | 12/12 PASS; evidence/site-node-tests-final.txt |
-| Playwright Chromium + Firefox | Fourteen browser assertions | 14/14 PASS; evidence/browser-results.json; CI run 48851157122 |
-| axe-core 4.10.3 | Accessibility in tested local desktop view | No serious/critical violations at original run; moderate landmark issue identified and later fixed; evidence/axe.json |
+| node --test tests/site.test.mjs | Source contracts, dictionary parity, privacy and module behavior | 14/14 PASS after review fixes; evidence/site-node-tests-postdeadline.txt; original 12/12 output retained |
+| Playwright Chromium + Firefox | Fourteen browser assertions | 15/15 PASS plus safe-fallback assertions; evidence/browser-results.json; final CI run 48854352605 |
+| axe-core 4.10.3 | Accessibility in tested local desktop view | Final CI 48854352605: no axe violations after landmark fix; evidence/axe.json |
 
 ```text
 ✔ three dictionaries contain exactly 50 identical flat keys (1.98683ms)
@@ -310,10 +310,11 @@ Raw outputs are preserved in evidence/, not rewritten here. Automated accessibil
 
 ### 7.4 Manual user test
 
-No other-person usability test was completed. Owner reported KK label; visible label corrected to ҚАЗ. This does not satisfy the required other-person test.
+Owner reported a friend tested the live site in Chrome on the owner’s laptop. This is owner-supplied manual evidence, not an assistant-observed session. Owner also requested a clearer visible Kazakh label, changed to ҚАЗ.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
+| Friend (owner-reported), laptop Chrome | Click buttons, search, change languages, open GitHub profile | All tried controls clickable; search worked, languages changed and GitHub opened | No defect reported by friend; earlier owner label feedback changed KK to ҚАЗ |
 
 ### 7.5 Security and dependability
 
@@ -339,7 +340,20 @@ No other-person usability test was completed. Owner reported KK label; visible l
 
 ### 8.2 The agentic review
 
-The separate agent reached its usage limit during testing. A complete independent review exchange was NOT obtained. Main assistant inspected generated content, text sinks, locale state and test output; this is self-review, not an invented independent review prompt or response. Two complete exchanges are preserved, below the required six. Debugging/refactoring work is real but not represented as additional fresh exchanges.
+The original session hit a usage limit. On 2026-12-12 Almaty the authorized separate agent resumed read-only; this review is explicitly AFTER the deadline. Exact prompt and complete answer: evidence/ai-stage-3-prompt.txt and -answer.txt.
+
+```text
+User asks finish TSIS now after deadline, current timestamps only. Resume if quota permits. Read-only REVIEW exchange: inspect /workspace/scratch/ab26a17e9871/tsis01-work/tsis-01/site plus report FR/NFR/AC, README and AGENTS. Review requirements, security, accessibility, maintainability. Return 3+ concrete findings with severity,file,line,evidence,verification and minimal fix. No edits or commands modifying files. Distinguish confirmed versus hypotheses. This is actual post-deadline review, not retroactive evidence. Exact prompt is this message; full response will be preserved.
+
+```
+
+| Finding | Verification and action |
+| --- | --- |
+| Search can submit q via GET without JavaScript — medium, confirmed | Native enabled form required preventDefault. Initially disabled controls and removed name serialization; runtime JS-disabled/module-blocked assertions passed in CI 48854352605. |
+| Nested complementary landmark — low, confirmed | Original axe finding verified. Replaced aside with div; final axe rerun records actual remaining findings. |
+| Missing 200% zoom evidence — confirmed gap | 390px reflow is not browser zoom. Actual 200% zoom NOT RUN; NFR-01 partially verified only. |
+| One-line HTML/CSS — low, confirmed | Formatting separate commit da8026a; original prototype preserved; regression checks passed. |
+| Language switching can change search matches — hypothesis/product decision | Current matching follows translated visible content. No stability guarantee was specified; left unchanged. |
 
 ### 8.3 Suggestions and decisions
 
@@ -361,11 +375,11 @@ Agent-assisted implementation decisions; not a claim the owner independently rev
 | Field | Value |
 | --- | --- |
 | Public URL (https://…) | https://abylay-builds.infinityfreeapp.com/ |
-| Final commit | 6f19ac3b2218268e9b2e2f91320654e5dd09c737 |
-| Release tag | Local tsis-01-release exists; remote tag NOT published (Git CLI authentication unavailable). |
+| Final commit | da8026a325ff5eee915fb29864f0ee446c6c671c |
+| Release tag | tsis-01-release; published at https://github.com/keshuba1ev/se-practice/releases/tag/tsis-01-release on 2026-12-12 Almaty, points to da8026a. |
 | Launch date | 2026-12-11 |
 | Hosting limitations | Free InfinityFree; provider technical cookies, availability limits and browser checks; no purchased plan. Automatic subdomain HTTPS. |
-| Known limitations | Missing other-person user test, incomplete six-exchange workflow, independent review and human reflection; translations not fully owner-reviewed; no remote release tag. |
+| Known limitations | Postdeadline fixes/review/tag disclosed; translations not fully owner-reviewed; reflection below is owner text edited for factual accuracy; 200% zoom not executed. |
 
 ### 9.2 Checks on the deployed site
 
@@ -381,17 +395,24 @@ Agent-assisted implementation decisions; not a claim the owner independently rev
 
 | Check | Why it stays |
 | --- | --- |
-| W4 | site/AGENTS.md does not cover: conventions |
-| E1 | no real screenshot evidence/launch-mobile.png |
-| A1 | 2 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: testing, debugging, refactoring, review |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L6 | section 4.2: the two diagram files |
-| L11 | section 7.4: a test with another person: what they tried, found, and what you corrected |
-| L13 | section 8.2: the review prompt (15+ words) |
-| L15 | section 10: 47 words, the task asks for 400-600 | Additional substantive gaps remain even if a structural check passes: no independent review, remote release tag, full owner translation review or public mobile confirmation.
+| L15 | Owner reflection remains below400words; factual AI edits disclosed. |
+
+The checker is structural: a PASS does not prove full human translation review, an unassisted reflection, or actual200% zoom. Final source fixes and four exchanges/tag were completed after the deadline; original predeadline commits remain intact.
 
 ## 10. Reflection
 
 <!-- Write your reflection below this line -->
 
-Not completed. The supplied draft spoke from an AI perspective and attributed deployment and checks to the owner without support. It has not been rewritten by the assistant as a purported independent student reflection. The owner must provide an authentic 400–600-word account. This requirement remains incomplete.
+Цели и распределение ролей
+Начиная работу над этим TSIS, я ставил перед собой цель получить готовый, опубликованный по защищённому протоколу HTTPS веб-прототип с достоверным содержанием и корректным переводом. Всю техническую реализацию — генерацию структуры, настройку окружения, прогон тестов и финальный деплой проекта — выполнял AI-агент. Однако из-за большого объёма задач его отдельная сессия достигла лимита и прервалась. Моя роль заключалась в том, чтобы обеспечить проект проверенным исходным материалом (в частности, я лично предоставил текст биографии) и провести финальный ручной аудит уже развёрнутого сайта перед сдачей работы.
+
+Что я проверил лично и какие ошибки обнаружил
+После того как сайт открылся по HTTPS, я вручную просмотрел доступные разделы, проверил отображение блоков, работу навигации и качество текстового наполнения. При вычитке биографического раздела и сопоставлении языковых версий я обратил внимание на подпись «KK». Это правильный код казахского языка, но для посетителя подпись «ҚАЗ» оказалась понятнее. Этот случай показал, что даже технически допустимые обозначения требуют проверки удобства интерфейса.
+
+Помимо проверки основной страницы и биографии, я пока не могу подтвердить полную вычитку всех языковых версий — на данный момент мой личный аудит охватил именно главный экран и биографический блок. Ошибочным оказалось ожидание, что после успешной публикации и базовых тестов агента контент не потребует ручной редакторской ревизии.
+
+Выводы и следующие улучшения
+Главный урок этого TSIS заключается в том, что автоматизация настройки, тестирования и деплоя не гарантирует точность содержания. AI-агент ускоряет работу с инфраструктурой и кодом, но его результат всё равно требует проверки человеком. В будущем я планирую разделить процесс на два этапа: сначала фиксировать тексты и переводы в отдельном чек-листе, а после публикации проводить сверку каждой языковой версии по заранее составленному списку, не полагаясь исключительно на завершённый деплой.
+
+
+Editorial disclosure (outside student reflection): owner supplied the account; AI corrected attribution, kk terminology and scope. It is not claimed to be wholly without AI assistance.

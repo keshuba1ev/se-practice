@@ -10,8 +10,8 @@ assistant:
   model: "GPT-6 (deployment identifier not displayed)"
 site:
   url: "https://abylay-builds.infinityfreeapp.com/"
-  final_commit: "6f19ac3b2218268e9b2e2f91320654e5dd09c737"
-  release_tag: "not published"
+  final_commit: "da8026a325ff5eee915fb29864f0ee446c6c671c"
+  release_tag: "tsis-01-release"
   launch_date: "2026-12-11"
   languages: [kk, ru, en]
   authentication: none
@@ -22,13 +22,13 @@ counts:
   acceptance_criteria: 6
   tests: 15
   tests_passed: 15
-  exchanges: 2
+  exchanges: 6
 checker:
-  pass: 18
-  fail: 8
+  pass: 25
+  fail: 1
   error: 0
-  commit: 6f19ac3
-  known_fails: ["W4", "E1", "A1", "L4", "L6", "L11", "L13", "L15"]
+  commit: da8026a
+  known_fails: [L15]
 review_findings:
   - "site/content.js: Kazakh SeatQuote description corrected from price to capacity"
   - "site/content.js: hosting-cookie privacy statement qualified"

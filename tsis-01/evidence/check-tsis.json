@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 18,
-    "FAIL": 8,
+    "PASS": 25,
+    "FAIL": 1,
     "ERROR": 0
   },
   "total": 26,
@@ -28,8 +28,8 @@
     {
       "id": "W4",
       "title": "site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria",
-      "verdict": "FAIL",
-      "message": "site/AGENTS.md does not cover: conventions"
+      "verdict": "PASS",
+      "message": "site/AGENTS.md covers scope, commands, conventions, acceptance criteria"
     },
     {
       "id": "W5",
@@ -58,8 +58,8 @@
     {
       "id": "E1",
       "title": "evidence/: launch screenshots, desktop and mobile",
-      "verdict": "FAIL",
-      "message": "no real screenshot evidence/launch-mobile.png"
+      "verdict": "PASS",
+      "message": "desktop and mobile launch screenshots"
     },
     {
       "id": "E2",
@@ -70,8 +70,8 @@
     {
       "id": "A1",
       "title": "ai-evidence.md: 6+ complete exchanges covering the six phases",
-      "verdict": "FAIL",
-      "message": "2 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: testing, debugging, refactoring, review"
+      "verdict": "PASS",
+      "message": "6 exchanges, all six phases"
     },
     {
       "id": "L1",
@@ -94,8 +94,8 @@
     {
       "id": "L4",
       "title": "report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5",
-      "verdict": "FAIL",
-      "message": "section 2.5: the date, the commit hash and what changed for CP5"
+      "verdict": "PASS",
+      "message": "6 backlog items in 2 iterations; five checkpoints"
     },
     {
       "id": "L5",
@@ -106,8 +106,8 @@
     {
       "id": "L6",
       "title": "report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse",
-      "verdict": "FAIL",
-      "message": "section 4.2: the two diagram files"
+      "verdict": "PASS",
+      "message": "sitemap, wireframes, diagrams, architecture, 3 decisions, reuse"
     },
     {
       "id": "L7",
@@ -136,8 +136,8 @@
     {
       "id": "L11",
       "title": "report 7.3-7.4: automated checks with output; a test with another person",
-      "verdict": "FAIL",
-      "message": "section 7.4: a test with another person: what they tried, found, and what you corrected"
+      "verdict": "PASS",
+      "message": "3 automated, 1 user test(s)"
     },
     {
       "id": "L12",
@@ -148,26 +148,26 @@
     {
       "id": "L13",
       "title": "report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected",
-      "verdict": "FAIL",
-      "message": "section 8.2: the review prompt (15+ words)"
+      "verdict": "PASS",
+      "message": "context, review prompt, 3 / 2 / 1"
     },
     {
       "id": "L14",
       "title": "report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site",
       "verdict": "PASS",
-      "message": "https://abylay-builds.infinityfreeapp.com/, commit 6f19ac3b2218268e9b2e2f91320654e5dd09c737, deployed checks recorded"
+      "message": "https://abylay-builds.infinityfreeapp.com/, commit da8026a325ff5eee915fb29864f0ee446c6c671c, deployed checks recorded"
     },
     {
       "id": "L15",
       "title": "report 10: the reflection, 400-600 words",
       "verdict": "FAIL",
-      "message": "section 10: 47 words, the task asks for 400-600"
+      "message": "section 10: 294 words, the task asks for 400-600"
     }
   ],
   "measured": {
     "url": "https://abylay-builds.infinityfreeapp.com/",
-    "final_commit": "6f19ac3b2218268e9b2e2f91320654e5dd09c737",
-    "release_tag": "Local tsis-01-release exists; remote tag NOT published (Git CLI authentication unavailable).",
+    "final_commit": "da8026a325ff5eee915fb29864f0ee446c6c671c",
+    "release_tag": "tsis-01-release; published at https://github.com/keshuba1ev/se-practice/releases/tag/tsis-01-release on 2026-12-12 Almaty, points to da8026a.",
     "site_files": 6,
     "instruction_file": "site/AGENTS.md",
     "languages": [
@@ -184,7 +184,7 @@
       "kk",
       "ru"
     ],
-    "exchanges": 2,
+    "exchanges": 6,
     "functional_requirements": 8,
     "nonfunctional_requirements": 7,
     "user_stories": 6,
@@ -202,6 +202,6 @@
     "suggestions_accepted": 3,
     "suggestions_corrected": 2,
     "suggestions_rejected": 1,
-    "reflection_words": 47
+    "reflection_words": 294
   }
 }

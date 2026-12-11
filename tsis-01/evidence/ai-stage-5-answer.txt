@@ -1,0 +1,17 @@
+The 14 Node checks establish source assertions. CI run `48852113676` provides runtime evidence for the earlier version; its 15 checks do not verify the subsequent fixes.
+
+Run these regressions against the updated source:
+
+| Scenario | Exact steps | Expected result |
+| --- | --- | --- |
+| JavaScript disabled | Create a browser context with `javaScriptEnabled: false`; open the page; inspect all three search controls; attempt to focus/use them. | Input, Search and Reset stay disabled. English biography, both project cards, navigation and GitHub links remain usable. |
+| Module blocked | Keep JavaScript enabled; abort requests matching `**/app.js*`; reload. | Same safe fallback. Controls remain disabled even though `<noscript>` is absent. Any explanation intended for module failure must therefore exist outside `<noscript>`. |
+| No query submission | In each failure scenario, record document requests after initial loading. Attempt Enter in the search area and click Search. | No search-triggered document request, URL change or `q` parameter. Disabled controls provide the primary protection; removing `name="q"` provides additional protection. |
+| Normal filtering | Load successfully; wait until controls become enabled; search `SmartCampus`, then submit an empty query. | One card, then two cards; matching localized counts; no document navigation or search network request. |
+| Validation and reset | Submit 61 Unicode code points, including a separate case of 61 emoji; inspect error and `aria-invalid`; reset. | Localized error and `aria-invalid="true"`; reset empties input, clears error, sets `aria-invalid="false"` and restores both cards. |
+| Three languages | Repeat normal filtering, validation and reset in `kk`, `ru`, `en`; switch language at `#projects`. | Translated labels/count/error, correct metadata and `html.lang`, preserved fragment, enabled controls. |
+| Privacy landmark fix | Run axe against the updated contact section. | The former `landmark-complementary-is-top-level` finding disappears; report all remaining findings by actual severity. |
+
+A screenshot shows one captured state. A 390px viewport demonstrates a particular layout width. Neither establishes browser behavior at **200% zoom**, where text size, effective viewport, wrapping and control reachability can change. Verify actual browser zoom at 200%, then inspect navigation, search, validation and contact for clipping, overlap, lost content and inaccessible controls. Record the browser, starting viewport and observed result.
+
+No files were modified and no tests were executed in this exchange.

@@ -1,7 +1,7 @@
 # AI Usage Disclosure — TSIS 01
 
-Codex / GPT-6 in ChatGPT Work Mode generated requirements drafts, design sources, prototype, translations, tests, edits and report. Separate agent completed two exchanges, then reached usage limit. Main assistant completed technical checks and deployment using user-authorized hosting session. No extra subscription, tokens, domain or host plan was purchased; existing ChatGPT access was used.
+Codex / GPT-6 in ChatGPT Work Mode generated planning/design drafts, original site, translations, tests, corrections and technical report. Six actual exchanges with an authorized separate agent are preserved: two before deadline and four after midnight Almaty on 12 December. No backdating or invented execution.
 
-Owner supplied biography facts and language-label feedback. Complete owner translation review, other-person test, independent agent review and independent 400–600-word reflection are not completed. These are disclosed gaps. No claim that the owner ran agent commands. No private student data appears in site/. No third-party photos or people are published. Hosting credentials are not stored in this folder. Exact prompts/responses and real test outputs are preserved. Agent-assisted decisions require owner understanding before defence.
+Owner supplied public biography, checked main screen/biography and reported KK-label feedback. A friend’s Chrome test was reported by owner. Full owner translation review is NOT completed. Reflection is owner-supplied text with AI factual editing, not wholly unassisted. AI ran commands, browser tests and deployment. No added paid subscription or hosting/domain purchase; existing ChatGPT access used. No credentials in repository and no private identifiers in public site. No third-party images/people published.
 
-Date: 2026-12-11. Prepared by AI; not an independent student signature.
+Final source release da8026a; tag and fixes after deadline. Original predeadline state preserved. Remaining limitation: actual200% browser zoom not executed. Understand the code and evidence before defence; assistant-generated report is disclosed.
