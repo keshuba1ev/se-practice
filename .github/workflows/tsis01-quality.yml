@@ -26,5 +26,7 @@ jobs:
           name: tsis01-quality
           path: |
             tsis-01/evidence/local-*.png
+            tsis-01/evidence/launch-*.png
+            tsis-01/evidence/lang-*.png
             tsis-01/evidence/axe.json
             tsis-01/evidence/browser-results.json

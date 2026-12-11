@@ -1,4 +1,4 @@
-import { content } from './content.js';
+import { content } from './content.js?v=release2';
 const query = document.querySelector('#project-query');
 const form = document.querySelector('#search-form');
 const error = document.querySelector('#search-error');
