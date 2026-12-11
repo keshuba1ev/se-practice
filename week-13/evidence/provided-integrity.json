@@ -1,0 +1,14 @@
+{
+  "README.md": {
+    "unchanged": true,
+    "sha256": "fedbf1ada7e57976110758d42c893e4d3537e59a32b1726d9626acb303612f0c"
+  },
+  "tests/check_workflow.py": {
+    "unchanged": true,
+    "sha256": "9f92c6e6bd89c9b7bf4fa6cab87d36027a803d70b47d8bfa281717ed32ede2fb"
+  },
+  "tests/validate_submission.py": {
+    "unchanged": true,
+    "sha256": "c9989b796749ea1e479c92bf72a4285a5bbf9297453eae571966845ec12b11e6"
+  }
+}

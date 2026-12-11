@@ -1,0 +1,16 @@
+{
+  "baseline": "e08a9739f65199be31af5145b06b36109859704f",
+  "feature": "de4602e8881e75782109e25957a180419cbb9435",
+  "ci_run": 48843857051,
+  "conclusion": "success",
+  "reviews": [],
+  "decision": "no-merge",
+  "source_unchanged": {
+    "src/booking.ts": true,
+    "src/lib/availabilityPolicy.ts": true,
+    "src/validation.ts": true,
+    "src/App.tsx": true,
+    "package.json": true,
+    "package-lock.json": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "results": {
+    "before": [
+      {
+        "id": "C1",
+        "reasonCode": "invalid_time",
+        "message": "Enter valid HH:MM clocks and a positive whole duration within this day; choose yes or no for blocked.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C2",
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking.",
+        "isAvailable": "true"
+      },
+      {
+        "id": "C3",
+        "reasonCode": "too_long",
+        "message": "Unavailable: duration must not exceed 120 minutes.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C4",
+        "reasonCode": "overlap",
+        "message": "Unavailable: this interval overlaps an existing booking.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C5",
+        "reasonCode": "room_blocked",
+        "message": "Unavailable: this room is blocked.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C6",
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking.",
+        "isAvailable": "true"
+      },
+      {
+        "id": "C7",
+        "reasonCode": "unchanged",
+        "message": "B1\n10:00 — 11:00\nB2\n14:00 — 15:00"
+      }
+    ],
+    "after": [
+      {
+        "id": "C1",
+        "reasonCode": "invalid_time",
+        "message": "Enter valid HH:MM clocks and a positive whole duration within this day; choose yes or no for blocked.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C2",
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking.",
+        "isAvailable": "true"
+      },
+      {
+        "id": "C3",
+        "reasonCode": "too_long",
+        "message": "121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C4",
+        "reasonCode": "overlap",
+        "message": "Unavailable: this interval overlaps an existing booking.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C5",
+        "reasonCode": "room_blocked",
+        "message": "Unavailable: this room is blocked.",
+        "isAvailable": "false"
+      },
+      {
+        "id": "C6",
+        "reasonCode": "available",
+        "message": "Available: this interval does not overlap a booking.",
+        "isAvailable": "true"
+      },
+      {
+        "id": "C7",
+        "reasonCode": "unchanged",
+        "message": "B1\n10:00 — 11:00\nB2\n14:00 — 15:00"
+      }
+    ]
+  },
+  "failures": []
+}
