@@ -421,3 +421,5 @@ Editorial disclosure (outside student reflection): owner supplied the account; A
 Post-launch profile update (2026-12-12): owner explicitly supplied portrait and confirmed school. Added local portrait.webp (original WebP, no generative editing), localized alt and education in kk/ru/en. Original launch tag remains immutable; this update is a later version. Full-height original image is published; CSS controls layout only. No graduation year or university degree inferred.
 
 Profile verification: 15/15 Node tests passed (evidence/profile-node-tests.txt); CI48856844599 succeeded on26b4999. Public portrait loaded at960px intrinsic width; school text and alt verified in ru/kk/en. Responsive browser suite remains green. Owner authorized school name and photo in chat2026-12-12.
+
+Owner-confirmed education update2026-12-12: third-year bachelor’s student, KBTU, School of Information Technology and Engineering, Information Systems program. Added in all three languages; no graduation year or completed university degree claimed.

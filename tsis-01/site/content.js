@@ -51,7 +51,7 @@ export const content = {
     "footer": "Made as an original learning notebook.",
     "noScript": "JavaScript is disabled. English content and all source/contact links remain available; language switching and search need JavaScript.",
     "educationTitle": "Education",
-    "educationText": "Graduate of Nazarbayev Intellectual School of Physics and Mathematics in Semey.",
+    "educationText": "Graduate of Nazarbayev Intellectual School of Physics and Mathematics in Semey. I am a third-year bachelor’s student at the Kazakh-British Technical University (KBTU), School of Information Technology and Engineering, studying Information Systems.",
     "portraitAlt": "Portrait of Abylay Keshubayev"
   },
   "ru": {
@@ -106,7 +106,7 @@ export const content = {
     "footer": "Создано как оригинальный учебный дневник.",
     "noScript": "JavaScript отключён. Английский текст и ссылки на код и контакты доступны; смена языка и поиск требуют JavaScript.",
     "educationTitle": "Образование",
-    "educationText": "Выпускник Назарбаев Интеллектуальной школы физико-математического направления города Семей.",
+    "educationText": "Выпускник Назарбаев Интеллектуальной школы физико-математического направления города Семей. Студент 3 курса бакалавриата Казахстанско-Британского технического университета (КБТУ), Школа информационных технологий и инженерии, образовательная программа «Информационные системы».",
     "portraitAlt": "Портрет Абылая Кешубаева"
   },
   "kk": {
@@ -161,7 +161,7 @@ export const content = {
     "footer": "Түпнұсқа оқу күнделігі ретінде жасалған.",
     "noScript": "JavaScript өшірулі. Ағылшын мәтіні, код пен байланыс сілтемелері қолжетімді; тіл ауыстыру мен іздеуге JavaScript қажет.",
     "educationTitle": "Білім",
-    "educationText": "Семей қаласындағы физика-математика бағытындағы Назарбаев Зияткерлік мектебінің түлегі.",
+    "educationText": "Семей қаласындағы физика-математика бағытындағы Назарбаев Зияткерлік мектебінің түлегі. Қазақстан-Британ техникалық университетінің (ҚБТУ) Ақпараттық технологиялар және инженерия мектебінде «Ақпараттық жүйелер» бағдарламасы бойынша бакалавриаттың 3-курсында оқимын.",
     "portraitAlt": "Абылай Кешубаевтың портреті"
   }
 };

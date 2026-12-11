@@ -1,4 +1,4 @@
-import { content } from './content.js?v=profile4';
+import { content } from './content.js?v=education5';
 const query = document.querySelector('#project-query');
 const form = document.querySelector('#search-form');
 const error = document.querySelector('#search-error');
