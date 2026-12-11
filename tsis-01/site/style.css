@@ -355,3 +355,7 @@ body {
 .portrait-frame figcaption { font-size:.65rem; letter-spacing:.17em; padding:.65rem .2rem .1rem; color:var(--ink); }
 .education { border-left:3px solid var(--accent); padding:.2rem 0 .2rem 1.2rem; margin:1.8rem 0; }
 @media(max-width:760px) { .hero { grid-template-columns:1fr; gap:2rem; } .portrait-frame { width:min(100%,290px); justify-self:center; } }
+
+.experience-summary { border-top:2px solid var(--ink); padding:1rem 0 0; margin-top:2rem; }
+.experience-summary h3 { margin:0 0 .6rem; }
+.experience-summary p { max-width:85ch; margin:0; }
