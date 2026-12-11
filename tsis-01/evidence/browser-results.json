@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T-01",
+    "category": "navigation",
+    "result": "PASS",
+    "observed": "English identity title"
+  },
+  {
+    "id": "T-02",
+    "category": "navigation",
+    "result": "PASS",
+    "observed": "All four navigation links clicked"
+  },
+  {
+    "id": "T-03",
+    "category": "language switching",
+    "result": "PASS",
+    "observed": "kk metadata/anchor state"
+  },
+  {
+    "id": "T-04",
+    "category": "language switching",
+    "result": "PASS",
+    "observed": "ru metadata/anchor state"
+  },
+  {
+    "id": "T-05",
+    "category": "language switching",
+    "result": "PASS",
+    "observed": "en metadata/anchor state"
+  },
+  {
+    "id": "T-06",
+    "category": "forms",
+    "result": "PASS",
+    "observed": "One matching card"
+  },
+  {
+    "id": "T-07",
+    "category": "error handling",
+    "result": "PASS",
+    "observed": "61-character query rejected"
+  },
+  {
+    "id": "T-08",
+    "category": "forms",
+    "result": "PASS",
+    "observed": "Reset restores both"
+  },
+  {
+    "id": "T-09",
+    "category": "links",
+    "result": "PASS",
+    "observed": "Four expected GitHub anchors"
+  },
+  {
+    "id": "T-10",
+    "category": "accessibility",
+    "result": "PASS",
+    "observed": "landmark-complementary-is-top-level"
+  },
+  {
+    "id": "T-11",
+    "category": "responsive layout",
+    "result": "PASS",
+    "observed": "1280px no overflow"
+  },
+  {
+    "id": "T-12",
+    "category": "responsive layout",
+    "result": "PASS",
+    "observed": "390px no overflow"
+  },
+  {
+    "id": "T-13",
+    "category": "browser compatibility",
+    "result": "PASS",
+    "observed": "Firefox loads module and heading"
+  },
+  {
+    "id": "T-14",
+    "category": "error handling",
+    "result": "PASS",
+    "observed": "[]"
+  }
+]
