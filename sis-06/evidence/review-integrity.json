@@ -1,0 +1,13 @@
+{
+  "review_mode": "separate chat-only, tools forbidden; no tool calls recorded",
+  "reviewed_source_commit": "80974b99eeaaf0ab60ee71ae643cf9951f61e3a9",
+  "export_actual": "export function quote(input)",
+  "source_files_at_review": {
+    "src/validate.js": "a0414addc031e7907e53ab0cf91f140dbf12ab3fc90edac933be5e4cfc9b331b",
+    "src/quote.js": "0f494a418e137eee657ee4435d5e0cd8520d9e893b540e9f9f416799ece49e81",
+    "src/output.js": "1c49de560c18c996df32d5e1e6dcdb03cb6f4113b486c7f3009e5ee0ca6353f5",
+    "src/ui.js": "afc0de9108986ceac441e22ea1bf88505e06fa2807af8ca4f5a6b77d3e71cc29",
+    "index.html": "2b9155aab8992af57ab766367eece31e56e74a97a99afbd54921834e6da3c925",
+    "test/quote.test.js": "12185f4f340fded58ced73257e07f224d732f0622e6d0af7983f052a5e577bf0"
+  }
+}

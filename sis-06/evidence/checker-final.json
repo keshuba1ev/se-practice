@@ -1,0 +1,164 @@
+{
+  "ok": true,
+  "counts": {
+    "PASS": 22,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "total": 22,
+  "rows": [
+    {
+      "id": "C1",
+      "title": "code/: source files and a README with the run commands",
+      "verdict": "PASS",
+      "message": "7 source files, run commands in code/README.md"
+    },
+    {
+      "id": "C2",
+      "title": "code/ and lowcode/ are clean: no .env, dependencies, nested .git or keys; code/ under 10 MB",
+      "verdict": "PASS",
+      "message": "clean"
+    },
+    {
+      "id": "C3",
+      "title": "lowcode/: an export, or a README saying why there is none",
+      "verdict": "PASS",
+      "message": "1 export file(s), e.g. lowcode/formulas.tsv"
+    },
+    {
+      "id": "E1",
+      "title": "evidence/: a real screenshot of the code-based version (code-...)",
+      "verdict": "PASS",
+      "message": "evidence/code-mobile.png (+2 more)"
+    },
+    {
+      "id": "E2",
+      "title": "evidence/: a real screenshot of the low-code version (lowcode-...)",
+      "verdict": "PASS",
+      "message": "evidence/lowcode-results.jpg"
+    },
+    {
+      "id": "L1",
+      "title": "report 1: application, feature, starting version, stacks, assistant, model, environment",
+      "verdict": "PASS",
+      "message": "setup recorded"
+    },
+    {
+      "id": "L2",
+      "title": "report 2.1: user, problem, feature and scope, 150-250 words",
+      "verdict": "PASS",
+      "message": "221 words"
+    },
+    {
+      "id": "L3",
+      "title": "report 2.2: 4-6 acceptance criteria with kinds, invalid input and failure included",
+      "verdict": "PASS",
+      "message": "5 criteria, invalid input and failure included"
+    },
+    {
+      "id": "L4",
+      "title": "report 2.3: the contract and 3+ examples with expected results",
+      "verdict": "PASS",
+      "message": "contract and 3 examples"
+    },
+    {
+      "id": "L5",
+      "title": "report 3: validation, logic and output in code/ files; run commands; prompts, edits, decisions",
+      "verdict": "PASS",
+      "message": "three parts located, commands, 6 record rows"
+    },
+    {
+      "id": "L6",
+      "title": "report 4: a free platform, the configuration, restrictions, what is simulated",
+      "verdict": "PASS",
+      "message": "free plan, configuration, 4 restriction(s)"
+    },
+    {
+      "id": "L7",
+      "title": "report 5: 8+ cases in the five categories, both sides, honest verdicts",
+      "verdict": "PASS",
+      "message": "8 cases, five categories; code 8/8, low-code 8/8 PASS"
+    },
+    {
+      "id": "L8",
+      "title": "report 6.1: a read-only review prompt naming the five areas, and the answer",
+      "verdict": "PASS",
+      "message": "read-only prompt with the five areas, answer pasted"
+    },
+    {
+      "id": "L9",
+      "title": "report 6.2: 5+ findings, each checked and labelled",
+      "verdict": "PASS",
+      "message": "5 findings, 4 confirmed"
+    },
+    {
+      "id": "L10",
+      "title": "report 6.3-6.4: two confirmed findings fixed, diffs and re-tests",
+      "verdict": "PASS",
+      "message": "2 fix(es) with diffs and re-tests"
+    },
+    {
+      "id": "L11",
+      "title": "report 7.1-7.2: the threat model and the five inspection areas",
+      "verdict": "PASS",
+      "message": "threat model and five areas inspected"
+    },
+    {
+      "id": "L12",
+      "title": "report 7.3-7.4: SAST, DAST, SCA; agent permissions and prompt injection",
+      "verdict": "PASS",
+      "message": "SAST, DAST, SCA; agent permissions reviewed"
+    },
+    {
+      "id": "L13",
+      "title": "report 8.1: minutes per phase, for both versions",
+      "verdict": "PASS",
+      "message": "four phases timed for both"
+    },
+    {
+      "id": "L14",
+      "title": "report 8.2-8.3: the six-row matrix, pass counts as in 5; the selection",
+      "verdict": "PASS",
+      "message": "six rows with evidence, pass counts match, code-based selected"
+    },
+    {
+      "id": "L15",
+      "title": "report 9: the summary and a release decision that follows the rule",
+      "verdict": "PASS",
+      "message": "summary filled, ready-with-conditions"
+    },
+    {
+      "id": "L16",
+      "title": "report 10: the reflection, 150-200 words, and the next improvement",
+      "verdict": "PASS",
+      "message": "161 words, next improvement named"
+    },
+    {
+      "id": "L17",
+      "title": "report 11: 2+ complete AI exchanges",
+      "verdict": "PASS",
+      "message": "2 complete exchanges"
+    }
+  ],
+  "measured": {
+    "code_files": 10,
+    "lowcode_files": [
+      "lowcode/README.md",
+      "lowcode/formulas.tsv"
+    ],
+    "starting_version": "new",
+    "description_words": 221,
+    "acceptance_criteria": 5,
+    "test_cases": 8,
+    "code_pass": 8,
+    "lowcode_pass": 8,
+    "code_failing": [],
+    "findings": 5,
+    "findings_confirmed": 4,
+    "fixes": 2,
+    "selected": "code-based",
+    "release": "ready-with-conditions",
+    "reflection_words": 161,
+    "exchanges": 2
+  }
+}

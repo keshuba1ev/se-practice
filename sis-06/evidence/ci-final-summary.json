@@ -1,0 +1,11 @@
+{
+  "run_id": 48840322073,
+  "head_sha": "a04d1617275f0755911b861d1048d3bd77c513a0",
+  "job_id": 150178208369,
+  "conclusion": "success",
+  "node_tests": 27,
+  "common_cases": 8,
+  "common_code_pass": 8,
+  "common_lowcode_pass": 8,
+  "browser_failures": []
+}

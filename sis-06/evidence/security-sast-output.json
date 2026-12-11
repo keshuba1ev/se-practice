@@ -1,0 +1,14 @@
+{
+  "scope": "own code/src and index.html only",
+  "limitations": "Pattern checks miss semantic vulnerabilities, dependencies and hosted platform internals.",
+  "checks": {
+    "no HTML interpretation sinks": true,
+    "no dynamic code execution": true,
+    "no client network clients": true,
+    "no inline event attributes": true,
+    "CSP connection restriction present": true,
+    "CSP script restriction present": true,
+    "no secret-shaped source keys": true
+  },
+  "issues": 0
+}
