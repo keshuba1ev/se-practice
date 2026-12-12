@@ -1,0 +1,43 @@
+schema: 1
+assignment: "tsis-01"
+student:
+  name: "Keshubayev Abylay"
+  student_id: "24B031847"
+  group: "16:00–19:00"
+  github: "keshuba1ev"
+assistant:
+  tool: "Codex in ChatGPT Work Mode"
+  model: "GPT-6 (deployment identifier not displayed)"
+site:
+  url: "https://abylay-builds.infinityfreeapp.com/"
+  final_commit: "da8026a325ff5eee915fb29864f0ee446c6c671c"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-11"
+  languages: [kk, ru, en]
+  authentication: none
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 15
+  tests_passed: 15
+  exchanges: 6
+checker:
+  pass: 25
+  fail: 1
+  error: 0
+  commit: da8026a
+  known_fails: [L15]
+review_findings:
+  - "site/content.js: Kazakh SeatQuote description corrected from price to capacity"
+  - "site/content.js: hosting-cookie privacy statement qualified"
+  - "site/app.js: global validation flag moved into local filter scope"
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: yes
+  ai_usage_disclosed: yes

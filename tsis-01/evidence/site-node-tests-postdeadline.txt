@@ -1,0 +1,22 @@
+✔ three dictionaries contain exactly 50 identical flat keys (1.810013ms)
+✔ metadata navigation buttons and validation are translated (0.186912ms)
+✔ UTF-8 Kazakh letters survive source decoding (0.344709ms)
+✔ no prohibited identifier patterns or private contact fields (0.235895ms)
+✔ semantic landmarks skip link and explicit search label (0.378208ms)
+✔ no secret markers unsafe sinks network calls or tracking storage (0.474904ms)
+✔ all internal anchors have targets (0.240641ms)
+✔ script stylesheet and imported dictionary exist (0.27891ms)
+✔ released static source remains below 150KB (0.23297ms)
+✔ two exact project evidence links and GitHub contact (0.330477ms)
+✔ English fallback shell and explicit no-JS explanation (0.17983ms)
+✔ locale allowlist hash-safe URL and Unicode validation are present (0.221393ms)
+✔ search is initially disabled to prevent native GET without JavaScript (0.135944ms)
+✔ privacy supporting content is not a nested complementary landmark (0.122885ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.318713

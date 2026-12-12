@@ -1,0 +1,14 @@
+@startuml
+actor Visitor
+participant Page
+participant "Locale controller" as Locale
+participant "Content dictionary" as Content
+Visitor -> Page: Open #projects?lang=en
+Page -> Locale: Resolve allowed language
+Locale -> Content: Read matching text keys
+Content --> Page: Labels, metadata, project copy
+Visitor -> Locale: Choose kk or ru
+Locale -> Page: Preserve hash, update lang and title
+Visitor -> Page: Submit local project query
+Page --> Visitor: Matching cards or localized error
+@enduml

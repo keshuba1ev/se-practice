@@ -1,0 +1,7 @@
+Ready. Reviewed requirements, architecture, wireframes and UML; no implementation or report changes made.
+
+Use one original learning-notebook page with About, Projects, Learning and Contact anchors. Map approved identity, student interest, one year of ICT support at IoT Exponenta and third place at AI HACKATHON TURKISTAN 2025 into About. Describe current commissioned CRM, Telegram bot and website work without client names, outcomes or invented metrics. Projects contain SmartCampus and SeatQuote as the owner's learning work with explicit AI-assistance disclosure and verified repository links. Keep aspirations separate from completed qualifications.
+
+Use shared kk/ru/en dictionaries for content, labels, validation, title and description. Preserve the current anchor during switching. Publish GitHub keshuba1ev as the sole contact; collect nothing. Exclude photos, identifiers, school/degree claims, secrets and third-party assets. Owner publication permission covers only the supplied facts; translations still need human review.
+
+Prioritize truthful copy, complete translations, navigation, empty/matching/61-character searches, 390px/1280px overflow, keyboard focus, safe text rendering and static payload size. Record hosting and human-test gaps honestly.

@@ -1,0 +1,22 @@
+Format `index.html` and `style.css` into readable, consistently indented source. This is sufficient for the current site; a framework or additional dependency would add little value.
+
+Keep the existing responsibilities separate:
+
+- **`index.html`**: semantic sections, accessible controls and useful English fallback. Put each section and component on readable lines.
+- **`style.css`**: group existing rules into foundation, navigation, sections, search/cards, responsive layout and print rules. Preserve selector order because it affects the cascade.
+- **`content.js`**: retain the three matching flat dictionaries and stable keys. Formatting must not alter translations.
+- **`app.js`**: retain local search and locale behavior. Keep handlers attached and locale initialization completed before enabling search controls.
+
+Preserve the original prototype commit `fe71877335c1df780300a2edf9af4ba74b91889d`. Make formatting a separate commit so reviewers can distinguish it from the functional fixes. Do not rewrite that historical checkpoint.
+
+During formatting, preserve IDs, anchors, classes, `data-*` attributes, ARIA relationships, URL handling, cache-version suffixes and stylesheet declaration order. Keep search disabled initially and retain the privacy `<div>` replacement. Avoid inserting whitespace inside inline text where it changes visible spacing. Do not rename translation keys, rewrite copy, add components or change filtering semantics in this refactor.
+
+Verification should establish:
+
+1. A reviewed diff containing only intended formatting changes.
+2. Passing existing source checks, dictionary parity and unchanged decoded translation values.
+3. Browser checks for language/metadata/fragment preservation, filtering/reset/validation and keyboard access.
+4. JS-disabled and module-blocked fallback checks.
+5. Before/after screenshots at the same desktop/mobile dimensions, plus an actual 200% zoom check.
+
+No files were edited and no checks were executed in this exchange.
